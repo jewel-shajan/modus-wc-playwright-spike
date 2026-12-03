@@ -6,4 +6,6 @@ Update a test only when that diff makes the old assertion wrong: a renamed story
 
 Write `playwright_automation/.agent/heal-notes.md` in every case. Say which tests you changed and which you left, and why.
 
+A file listed under "Tests changed" must be written to disk before you finish. The note records the edit. It does not replace it. If that file is still unchanged, the heal did not happen.
+
 Do not add `test.skip`, `test.fixme`, or `test.fail` to hide a failure. Do not edit `src/` or `.github/`.
