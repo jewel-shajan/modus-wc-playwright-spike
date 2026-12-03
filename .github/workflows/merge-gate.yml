@@ -57,17 +57,22 @@ jobs:
             exit 1
           fi
 
+  # Playwright spike: Trimble merge-gate still runs lint, build:ci, and unit tests above.
+  # Framework integration jobs need Artifactory tokens and are out of scope here.
   build-angular-integration:
+    if: github.repository != 'jewel-shajan/modus-wc-playwright-spike'
     uses: ./.github/workflows/build-angular.yml
     secrets:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   build-react-integration:
+    if: github.repository != 'jewel-shajan/modus-wc-playwright-spike'
     uses: ./.github/workflows/build-react.yml
     secrets:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   build-vue-integration:
+    if: github.repository != 'jewel-shajan/modus-wc-playwright-spike'
     uses: ./.github/workflows/build-vue.yml
     secrets:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
