@@ -157,6 +157,7 @@ jobs:
       pull-requests: read
     outputs:
       changed: ${{ steps.collect.outputs.changed }}
+      outcome: ${{ steps.collect.outputs.outcome }}
     steps:
       - name: Checkout pull request head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -166,7 +167,13 @@ jobs:
           persist-credentials: false
 
       - name: Fetch base branch
-        run: git fetch origin "${{ needs.decide.outputs.base_ref }}"
+        env:
+          GIT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git remote set-url origin "https://x-access-token:${GIT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch origin "${{ needs.decide.outputs.base_ref }}"
+          git remote set-url origin "https://github.com/${GITHUB_REPOSITORY}.git"
 
       - name: Download the failure list
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
@@ -222,8 +229,12 @@ jobs:
       - name: Load the heal prompt from the default branch
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GIT_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          git remote set-url origin "https://x-access-token:${GIT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch origin "${DEFAULT_BRANCH}"
+          git remote set-url origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git show "origin/${DEFAULT_BRANCH}:.github/prompts/playwright-heal.md" > "$RUNNER_TEMP/heal-prompt.md"
 
       - name: Heal failing tests
@@ -236,11 +247,47 @@ jobs:
           agent -p --force --trust --sandbox disabled --model composer-2.5 --output-format text \
             "$(cat "$RUNNER_TEMP/heal-prompt.md")" | tee "$RUNNER_TEMP/heal.log"
 
+      - name: Save files named in the heal note
+        if: success()
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+        run: |
+          set -euo pipefail
+          notes=playwright_automation/.agent/heal-notes.md
+          if [ ! -f "$notes" ]; then
+            echo "No heal note."
+            exit 0
+          fi
+          mapfile -t named < <(grep -oE 'playwright_automation/(tests|pages|specs|assertions|fixtures)/[A-Za-z0-9._/-]+' "$notes" | sort -u)
+          if [ "${#named[@]}" -eq 0 ]; then
+            echo "The heal note names no test file."
+            exit 0
+          fi
+          missing=()
+          for path in "${named[@]}"; do
+            if [ -z "$(git status --porcelain -- "$path")" ]; then
+              missing+=("$path")
+            fi
+          done
+          if [ "${#missing[@]}" -eq 0 ]; then
+            echo "Named files are already saved."
+            exit 0
+          fi
+          printf '%s\n' "${missing[@]}"
+          agent -p --force --trust --sandbox disabled --model composer-2.5 --output-format text \
+            "You named these files in playwright_automation/.agent/heal-notes.md but they are unchanged on disk: ${missing[*]}. Write those edits to disk now. The note is not the edit. Keep every other rule in the heal prompt.
+
+          $(cat "$RUNNER_TEMP/heal-prompt.md")" | tee "$RUNNER_TEMP/heal-save.log"
+
       - name: Collect the heal patch
         id: collect
         if: always()
         run: |
           set -euo pipefail
+          finish() {
+            echo "changed=$1" >> "$GITHUB_OUTPUT"
+            echo "outcome=$2" >> "$GITHUB_OUTPUT"
+          }
           mkdir -p heal-sync
           if [ -f playwright_automation/.agent/heal-notes.md ]; then
             cp playwright_automation/.agent/heal-notes.md heal-sync/notes.md
@@ -265,24 +312,29 @@ jobs:
               printf '%s\n' "$disallowed"
             } > heal-sync/block.txt
             git reset -q
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            finish false blocked
             exit 0
           fi
           if git diff --cached --quiet; then
             echo "No test edits."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            outcome=unchanged
+            if [ -f heal-sync/notes.md ] && grep -qE 'playwright_automation/(tests|pages|specs|assertions|fixtures)/[A-Za-z0-9._/-]+' heal-sync/notes.md; then
+              echo "The heal note named a test file, but that file was not saved." > heal-sync/block.txt
+              outcome=edit-not-saved
+            fi
+            finish false "$outcome"
             exit 0
           fi
           if git diff --cached -U0 -- '*.spec.ts' | grep -E '^\+.*test\.(skip|fixme|fail)'; then
             echo "The heal hid a failure with skip, fixme, or fail." > heal-sync/block.txt
             git reset -q
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            finish false blocked
             exit 0
           fi
           git diff --cached --binary > heal-sync/patch.diff
           git diff --cached --name-only > heal-sync/files.txt
           git reset -q
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          finish true saved
 
       - name: Upload the heal patch
         if: always()
@@ -360,6 +412,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      issues: write
       pull-requests: write
       statuses: write
     steps:
@@ -423,11 +476,12 @@ jobs:
       - name: Comment and set the heal status
         if: needs.decide.outputs.pr != ''
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.BOT_PAT || github.token }}
           PR: ${{ needs.decide.outputs.pr }}
           SHA: ${{ needs.decide.outputs.head_sha }}
           REASON: ${{ needs.decide.outputs.reason }}
           CHANGED: ${{ needs.heal.outputs.changed }}
+          OUTCOME: ${{ needs.heal.outputs.outcome }}
           HEAL_RESULT: ${{ needs.heal.result }}
           HEAL_URL: ${{ steps.push.outputs.url }}
           PUSH: ${{ steps.push.outcome }}
@@ -435,36 +489,62 @@ jobs:
           set -euo pipefail
           if [ "$PUSH" = "success" ]; then
             state=pending
-            body="## Playwright heal is waiting for review
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal is waiting for review
 
-          Run 1 failed. The failing tests were updated and the rerun passed. The update is in ${HEAL_URL}. It is not on this pull request. jewel-shajan or Kavin-Trimble reviews that diff. Chromium stays red until it is merged."
+          Run 1 failed. The failing tests were updated and the rerun passed. The update is in ${HEAL_URL}. It is not on this pull request. jewel-shajan or Kavin-Trimble reviews that diff. Chromium stays red until it is merged.
+          EOF
           elif [ "$CHANGED" = "true" ]; then
             state=failure
-            body="## Playwright heal did not open a review
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal did not open a review
 
-          Run 1 failed and a test update was attempted. The rerun did not pass, so nothing was published. The original failure still stands."
+          Run 1 failed and a test update was attempted. The rerun did not pass, so nothing was published. The original failure still stands.
+          EOF
           elif [ "$REASON" = "heal" ] && [ "$HEAL_RESULT" != "success" ]; then
             state=failure
-            body="## Playwright heal did not finish
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal did not finish
 
-          Run 1 failed. The heal step did not finish, so no tests were changed."
+          Run 1 failed. The heal step did not finish, so no tests were changed.
+          EOF
           elif [ "$REASON" = "already-healed" ]; then
             state=failure
-            body="## Playwright heal stopped
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal stopped
 
-          This commit is already a heal attempt. Run 1 failed again, and a second heal was not started."
+          This commit is already a heal attempt. Run 1 failed again, and a second heal was not started.
+          EOF
+          elif [ "$OUTCOME" = "edit-not-saved" ]; then
+            state=failure
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal did not save the test edit
+
+          Run 1 failed. The heal note named a test file, but that file was not saved. No review pull request was opened. Chromium stays red.
+          EOF
+          elif [ "$OUTCOME" = "blocked" ]; then
+            state=failure
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal rejected the edit
+
+          Run 1 failed. The heal changed a file it is not allowed to change, or it hid a failure. Nothing was published.
+          EOF
           elif [ "$REASON" = "heal" ]; then
             state=failure
-            body="## Playwright heal left the tests unchanged
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal left the tests unchanged
 
-          Run 1 failed. The failures still describe the expected behavior, so the tests were not changed. This is a product failure, not a stale test."
+          Run 1 failed. The failures still describe the expected behavior, so the tests were not changed. This is a product failure, not a stale test.
+          EOF
           else
             state=failure
-            body="## Playwright heal did not change tests
+            cat > "$RUNNER_TEMP/heal-comment.md" << EOF
+          ## Playwright heal did not change tests
 
-          Run 1 failed before a functional test result was available (${REASON}). No tests were changed. Chromium stays red."
+          Run 1 failed before a functional test result was available (${REASON}). No tests were changed. Chromium stays red.
+          EOF
           fi
-          gh pr comment "$PR" --body "$body"
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/heal-comment.md"
           gh api "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" \
             -f state="$state" \
             -f context="playwright-heal" \
