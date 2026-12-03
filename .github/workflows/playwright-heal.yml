@@ -17,7 +17,15 @@ on:
     workflows: ["Playwright"]
     types: [completed]
 
-permissions: {}
+# workflow_run keeps the token read-only when the top of the file grants nothing.
+# Job permissions alone did not let the result comment post.
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  issues: write
+  pull-requests: write
+  statuses: write
 
 concurrency:
   group: playwright-heal-${{ github.event.workflow_run.head_sha }}
@@ -253,29 +261,22 @@ jobs:
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
         run: |
           set -euo pipefail
-          notes=playwright_automation/.agent/heal-notes.md
-          if [ ! -f "$notes" ]; then
-            echo "No heal note."
+          saved=$(
+            git status --porcelain -- \
+              playwright_automation/tests \
+              playwright_automation/pages \
+              playwright_automation/specs \
+              playwright_automation/assertions \
+              playwright_automation/fixtures
+          )
+          if [ -n "$saved" ]; then
+            echo "Test files already changed."
+            printf '%s\n' "$saved"
             exit 0
           fi
-          mapfile -t named < <(grep -oE 'playwright_automation/(tests|pages|specs|assertions|fixtures)/[A-Za-z0-9._/-]+' "$notes" | sort -u)
-          if [ "${#named[@]}" -eq 0 ]; then
-            echo "The heal note names no test file."
-            exit 0
-          fi
-          missing=()
-          for path in "${named[@]}"; do
-            if [ -z "$(git status --porcelain -- "$path")" ]; then
-              missing+=("$path")
-            fi
-          done
-          if [ "${#missing[@]}" -eq 0 ]; then
-            echo "Named files are already saved."
-            exit 0
-          fi
-          printf '%s\n' "${missing[@]}"
+          echo "No test file was saved. Asking for the file write."
           agent -p --force --trust --sandbox disabled --model composer-2.5 --output-format text \
-            "You named these files in playwright_automation/.agent/heal-notes.md but they are unchanged on disk: ${missing[*]}. Write those edits to disk now. The note is not the edit. Keep every other rule in the heal prompt.
+            "No Playwright test file changed. If playwright_automation/.agent/heal-notes.md lists a file under Tests changed, write that edit to disk now. A note is not the edit. If no test should change, leave every test file as it is. Keep every other rule in the heal prompt.
 
           $(cat "$RUNNER_TEMP/heal-prompt.md")" | tee "$RUNNER_TEMP/heal-save.log"
 
@@ -304,7 +305,7 @@ jobs:
             {
               git diff --name-only
               git ls-files --others --exclude-standard
-            } | sed '/^$/d' | sort -u
+            } | sed '/^$/d' | grep -v -E '^(playwright_automation/\.agent/|heal-sync/)' | sort -u || true
           )
           if [ -n "$disallowed" ]; then
             {
@@ -476,7 +477,8 @@ jobs:
       - name: Comment and set the heal status
         if: needs.decide.outputs.pr != ''
         env:
-          GH_TOKEN: ${{ secrets.BOT_PAT || github.token }}
+          BOT_PAT: ${{ secrets.BOT_PAT }}
+          GH_TOKEN_FALLBACK: ${{ github.token }}
           PR: ${{ needs.decide.outputs.pr }}
           SHA: ${{ needs.decide.outputs.head_sha }}
           REASON: ${{ needs.decide.outputs.reason }}
@@ -544,8 +546,18 @@ jobs:
           Run 1 failed before a functional test result was available (${REASON}). No tests were changed. Chromium stays red.
           EOF
           fi
-          gh pr comment "$PR" --body-file "$RUNNER_TEMP/heal-comment.md"
-          gh api "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" \
+          post() {
+            GH_TOKEN="$1" gh pr comment "$PR" --body-file "$RUNNER_TEMP/heal-comment.md"
+          }
+          if [ -n "${BOT_PAT:-}" ] && post "$BOT_PAT"; then
+            token="$BOT_PAT"
+          elif post "$GH_TOKEN_FALLBACK"; then
+            token="$GH_TOKEN_FALLBACK"
+          else
+            echo "The heal comment was rejected."
+            exit 1
+          fi
+          GH_TOKEN="$token" gh api "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" \
             -f state="$state" \
             -f context="playwright-heal" \
             -f description="Playwright autoheal for this commit"

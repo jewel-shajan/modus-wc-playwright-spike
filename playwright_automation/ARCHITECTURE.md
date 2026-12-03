@@ -348,7 +348,7 @@ This workflow runs from `main` when the Playwright workflow fails on a pull requ
 | Step | What it does |
 | --- | --- |
 | Decide | Reads the Chromium JUnit report. A functional failure can be healed once. A commit whose message is `test: heal Playwright failures` is not healed again. A missing report, a fork, or a performance-only failure stops here. |
-| Heal | The Cursor agent may edit only the Playwright test folders. It updates a test when this pull request made the old assertion wrong. A file named in the heal note must be saved on disk. It leaves the test red when the assertion is still the correct behavior, and it must not add `test.skip`, `test.fixme`, or `test.fail` to hide a failure. |
+| Heal | The Cursor agent may edit only the Playwright test folders. It updates a test when this pull request made the old assertion wrong. A file named in the heal note must be saved on disk. If no test file changed, the agent is asked once more to write it. It leaves the test red when the assertion is still the correct behavior, and it must not add `test.skip`, `test.fixme`, or `test.fail` to hide a failure. |
 | Verify | Applies the patch with no secrets, typechecks, and reruns the changed spec files. |
 | Publish | Opens a review pull request onto a `playwright-heal/` branch. It does not update the pull request head. `jewel-shajan` or `Kavin-Trimble` reviews that diff. The `playwright-heal` status stays pending until then. It is a failure when the tests were left unchanged, when a named file was not saved, or when the edit was rejected. |
 
