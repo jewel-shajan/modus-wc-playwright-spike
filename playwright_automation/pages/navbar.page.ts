@@ -15,7 +15,7 @@ export const NAVBAR_BUTTONS = {
   ai: 'AI assistant',
   apps: 'Apps',
   help: 'Help',
-  mainMenu: 'Main menu',
+  mainMenu: 'Open menu',
   notifications: 'Notifications',
   search: 'Search',
   user: 'User profile',
