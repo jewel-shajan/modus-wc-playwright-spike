@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { splitMissingTests } from './component-graph.js';
-import { parseLinkedIssueNumber, unscopedPaths } from './git-context.js';
+import {
+  needsFullRun,
+  parseLinkedIssueNumber,
+  unscopedPaths,
+} from './git-context.js';
 import {
   parseCsvRecords,
   sheetRowsForTag,
@@ -123,6 +127,21 @@ describe('parseCsvRecords', () => {
     );
     assert.equal(records.length, 2);
     assert.equal(records[1][2], 'line one\nline two');
+  });
+});
+
+describe('generated svg output', () => {
+  it('does not force a full run and is not an unscoped path', () => {
+    const paths = [
+      'src/components/modus-wc-navbar/modus-wc-navbar.tsx',
+      'src/svg-assets/generated/logo-svg-data.ts',
+    ];
+    assert.equal(needsFullRun(paths), false);
+    assert.deepEqual(unscopedPaths(paths), []);
+  });
+
+  it('still treats a hand-written svg asset as shared', () => {
+    assert.equal(needsFullRun(['src/svg-assets/logo.svg']), true);
   });
 });
 

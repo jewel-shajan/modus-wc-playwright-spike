@@ -201,7 +201,7 @@ A new component is a new folder under `tests/components/<name>/`, a page object,
 | Slotted content | `BaseStorybookPage.slot(name)` locates `[slot="name"]` anywhere below the host. This is needed because light-DOM hosts such as the navbar re-parent slotted nodes. | `base.page.ts` |
 | Component readiness | `waitForStoryReady()`: `whenDefined(tag)`, then `componentOnReady()` on the host and every nested Stencil component, then light-DOM images and fonts. Waiting on the host alone left composites such as the navbar half rendered. | `fixtures/storybook.ts` |
 | Nested shadow roots | `ShadowDomParent` stories (`*-shadow-host`) wrap the component in another shadow root. `page.locator('<tag>-shadow-host').locator('<component>')` pierces it. To prove the component is inside the root, a test asserts that a child combinator (`host > component`) matches nothing, because `>` does not cross a shadow boundary. Theme checks use `shadowHost.locator('div[data-theme]')`. | `base.page.ts`, `*/shadow-dom.spec.ts` |
-| Props not settable by URL | `setProp()` writes the DOM property. Enum and select URL args are ignored by the stories, so that write is what the prop tests use. One test per component calls `setPropViaControls()`, which emits `updateStoryArgs` and fails if the host property does not change. | `fixtures/storybook.ts`, `base.page.ts` |
+| Props not settable by URL | `setProp()` writes the DOM property. Enum and select URL args are ignored by the stories, so that write is what the prop tests use. A control is wired only when the story `render` reads `args` and sets them on the component. `setPropViaControls()` runs for those controls, on a story that wires them, and fails if the host property does not change. A story that hardcodes its markup is not a Controls test. The assertion reads the values in that story. | `fixtures/storybook.ts`, `base.page.ts` |
 | Events | `expectHostEvent` arms a listener on the host, runs the action, and returns the captured event or rejects after a timeout. Tests read `checked` or `detail` from the result. | `assertions/events.ts` |
 | CSS tokens | Read via `getComputedStyle`. `readDeclaredCssToken` walks `cssRules` for the last rule that sets the token on the host. The Switch radius check accepts a rule that names the token when the computed radius is `0px`, which is what a native checkbox reports. | `assertions/css-token.ts` |
 
@@ -259,7 +259,7 @@ The story-ready clock includes navigation in the test process. The update clock 
 
 1. Build the URL with `storyUrl(id, args, theme)`; `page.goto`.
 2. `waitForStoryReady(page, tag)`.
-3. If a prop is needed, `setProp` writes it on the host. The Controls-channel test calls `setPropViaControls` instead.
+3. If a prop is needed, `setProp` writes it on the host. `setPropViaControls` is used only when that story's `render` wires the control from `args`.
 4. Interact and assert (web-first `expect`; `expectHostEvent` for events; `expect.poll` for tokens).
 5. On failure, Playwright keeps trace, screenshot and video.
 
@@ -467,13 +467,13 @@ These are boundaries of the package. Each one has a place in the design above, s
 
 | Boundary | Where it is handled |
 | --- | --- |
-| Stories ignore enum and select URL args. String and boolean args still arrive through the URL. | Prop tests call `setProp` (a DOM write). One test per component calls `setPropViaControls` and fails if the Controls channel drops the change. |
+| Stories ignore enum and select URL args. String and boolean args still arrive through the URL. | Prop tests call `setProp` (a DOM write). `setPropViaControls` runs only for a control the story wires into the component. A hardcoded story is asserted from its own markup. |
 | Performance numbers are hang checks (`8000` ms to open a story, `1000` ms to paint an update). The update clock is inside the page. | `chromium-perf`, one worker, `continue-on-error`. `test:browsers` does not run them. |
 | A changed component with no test folder does not fail the pull-request check. | The check warns. QA `verify` runs with `PLAYWRIGHT_REQUIRE_TESTS=1` and fails. Failing the pull-request check would block the job that writes the tests. |
 | Pull requests run Chromium. Firefox and WebKit run on the nightly and on a manual dispatch. | `playwright.yml` |
 | `agent:apply` is a local command. CI does not run it, because it writes `test.fixme` stubs. | The sync prompt. Removals in CI are edits the agent makes, then `verify` runs them. |
 | A master sheet drives `remove` only when it has an id column and an obsolete marker. The parser keeps a quoted line break inside one cell. | `plan.ts`, `master-sheet.ts`, `npm run test:unit` |
-| A file that is not a component, not shared, and not a doc or a test forces the full suite when it appears in a diff. Markdown, unit specs, snapshots, `src/components.d.ts`, and files under `playwright_automation/{tests,pages,specs}` do not. | `unscopedPaths()` |
+| A file that is not a component, not shared, and not a doc or a test forces the full suite when it appears in a diff. Markdown, unit specs, snapshots, `src/components.d.ts`, `src/svg-assets/generated/`, and files under `playwright_automation/{tests,pages,specs}` do not. | `unscopedPaths()` |
 | Tests do not download the Navbar avatar. The story file still points at a remote image for people using Storybook. | `hermeticImages` |
 | The sync job and the heal job can run shell commands. Each token is read-only and each patch is limited to the test folders. | `verify` has no secrets. `publish` does not run the tests. A push without `BOT_PAT` uses the default token, which does not start other workflows. |
 | A failed Chromium run is healed only when this pull request made the old assertion wrong. The update waits on a review pull request. A product failure stays red, and that heal status is a failure. | `playwright-heal.yml`. One attempt per commit. |
