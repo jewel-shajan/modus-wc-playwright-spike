@@ -14,7 +14,7 @@ name: Playwright heal
 
 on:
   workflow_run:
-    workflows: ["Playwright"]
+    workflows: ['Playwright']
     types: [completed]
 
 # workflow_run keeps the token read-only when the top of the file grants nothing.

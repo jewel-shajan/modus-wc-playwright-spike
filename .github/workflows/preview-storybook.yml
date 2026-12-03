@@ -41,8 +41,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Build components
+        run: npm run build:ci
+
+      # Same as Playwright CI: full `npm run build` also runs wireit lint, which
+      # merge-gate already covers and can fail the preview job independently.
       - name: Build Storybook
-        run: npm run build
+        run: npx storybook build
 
       # We need to copy the CSS so it can be served by Storybook.
       - name: Copy CSS file
