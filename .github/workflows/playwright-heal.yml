@@ -550,14 +550,28 @@ jobs:
             GH_TOKEN="$1" gh pr comment "$PR" --body-file "$RUNNER_TEMP/heal-comment.md"
           }
           if [ -n "${BOT_PAT:-}" ] && post "$BOT_PAT"; then
-            token="$BOT_PAT"
+            :
           elif post "$GH_TOKEN_FALLBACK"; then
-            token="$GH_TOKEN_FALLBACK"
+            :
           else
             echo "The heal comment was rejected."
             exit 1
           fi
-          GH_TOKEN="$token" gh api "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" \
-            -f state="$state" \
-            -f context="playwright-heal" \
-            -f description="Playwright autoheal for this commit"
+          # Commit status is a workflow permission. A personal token that can
+          # open the review pull request often cannot set it.
+          set_status() {
+            GH_TOKEN="$1" gh api "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" \
+              -f state="$state" \
+              -f context="playwright-heal" \
+              -f description="Playwright autoheal for this commit"
+          }
+          if set_status "$GH_TOKEN_FALLBACK"; then
+            :
+          elif [ -n "${BOT_PAT:-}" ] && set_status "$BOT_PAT"; then
+            :
+          elif [ "$state" = "pending" ]; then
+            echo "The review pull request is open. The heal status was not set."
+          else
+            echo "The heal status was not set."
+            exit 1
+          fi

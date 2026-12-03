@@ -32,13 +32,24 @@ function safeRef(ref: string): string {
   return ref;
 }
 
+/** Build output. `npm run build:ci` rewrites it, so it is not a scope signal. */
+const GENERATED_SCOPE_NOISE = /^src\/svg-assets\/generated\//;
+
+function withoutGeneratedNoise(paths: string[]): string[] {
+  return paths
+    .map((filePath) => filePath.replace(/\\/g, '/'))
+    .filter((filePath) => !GENERATED_SCOPE_NOISE.test(filePath));
+}
+
 export function loadChangedFilePaths(): string[] {
   const pr = prNumberFromEnv();
   if (pr) {
     try {
-      return run('gh', ['pr', 'diff', pr, '--name-only'])
-        .split(/\r?\n/)
-        .filter(Boolean);
+      return withoutGeneratedNoise(
+        run('gh', ['pr', 'diff', pr, '--name-only'])
+          .split(/\r?\n/)
+          .filter(Boolean)
+      );
     } catch (error) {
       console.warn(
         `gh pr diff ${pr} failed, falling back to git diff: ${errorText(error)}`
@@ -64,7 +75,7 @@ export function loadChangedFilePaths(): string[] {
   collect(['diff', '--name-only']);
   collect(['diff', '--name-only', '--cached']);
 
-  return [...paths];
+  return withoutGeneratedNoise([...paths]);
 }
 
 /**
@@ -78,6 +89,7 @@ export function loadChangedFilePaths(): string[] {
  * - `src/styles/` holds the theme variables and global CSS, and
  *   `src/providers/` the theme and shadow-DOM providers.
  * - `src/icons/` and `src/svg-assets/` feed the icon and logo components.
+ *   `src/svg-assets/generated/` is build output and is left out.
  * - `.storybook/` and `stencil.config.ts` change how the stories are built.
  * - The root and package manifests change the dependency versions.
  * - The shared test code: fixtures, assertions, the base page object, the
@@ -85,13 +97,14 @@ export function loadChangedFilePaths(): string[] {
  *
  * `src/components.d.ts` is left out on purpose. It is regenerated whenever any
  * component prop changes, so it would force a full run on almost every PR.
+ * `src/svg-assets/generated/` is the same kind of output.
  */
 export const SHARED_PATH_PATTERNS: readonly RegExp[] = [
   /^src\/components\/(base-component|constants|svg-id-prefix|types|utils)\.ts$/,
   /^src\/styles\//,
   /^src\/providers\//,
   /^src\/icons\//,
-  /^src\/svg-assets\//,
+  /^src\/svg-assets\/(?!generated\/)/,
   /^\.storybook\//,
   /^stencil\.config\.ts$/,
   /^package(-lock)?\.json$/,
@@ -124,6 +137,7 @@ const COMPONENT_FILE = /^src\/components\/modus-wc-[a-z0-9-]+\//;
  */
 const SCOPED_OR_IGNORED: readonly RegExp[] = [
   /^src\/components\.d\.ts$/,
+  /^src\/svg-assets\/generated\//,
   /(?:^|\/)__snapshots__\//,
   /\.md$/i,
   /\.spec\.tsx?$/,

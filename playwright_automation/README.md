@@ -138,7 +138,7 @@ Install browsers once: `npx --prefix playwright_automation playwright install ch
 
 A new component copies `pages/<name>.page.ts` and the spec files under `tests/components/<name>/`: stories, props, a11y, css, shadow-dom, show-code, performance. Every test runs; there is no tag to add. Run Chromium. Fix the product or delete the case. Do not leave a red test in the suite.
 
-`name` on Logo is a Storybook select. The iframe ignores enum and select URL args. Page-object `setX` methods write the DOM property. One test per component calls `setPropViaControls` and fails when the Controls channel does not apply a changed value.
+`name` on Logo is a Storybook select. The iframe ignores enum and select URL args. Page-object `setX` methods write the DOM property. `setPropViaControls` runs only for a control the story wires from `args`. A story that hardcodes its markup is asserted from that story, not through Controls.
 
 ## Conventions
 
