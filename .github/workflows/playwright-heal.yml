@@ -14,7 +14,7 @@ name: Playwright heal
 
 on:
   workflow_run:
-    workflows: ["Playwright"]
+    workflows: ['Playwright']
     types: [completed]
 
 permissions: {}
