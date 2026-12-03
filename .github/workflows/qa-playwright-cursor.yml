@@ -30,8 +30,13 @@ name: QA Playwright
 # - Environment qa-review: required reviewers are jewel-shajan and Kavin-Trimble.
 #   Either one may approve the deployment.
 #
-# Branch protection on main must require merge-gate, spellcheck, a11y-check,
-# chromium, the qa-playwright status, and a successful qa-review deployment.
+# This comment is only for creating or updating tests. A later note
+# "Testing completed — ready to merge" does not match this trigger and does
+# not start Cursor. Do not put both phrases in one comment.
+#
+# The sync gate requires merge-gate, spellcheck, a11y-check, chromium, and
+# qa-approval. Other checks (framework builds, Storybook preview) do not block
+# it. qa-playwright is not required to merge until branch protection says so.
 # The prompt and the report script are read from the default branch, not the PR branch.
 
 on:
@@ -113,6 +118,13 @@ jobs:
             echo "Comment does not ask for QA."
             finish
           fi
+          if grep -Eq 'ready[[:space:]]+to[[:space:]]+merge|testing[[:space:]]+completed' "$RUNNER_TEMP/comment.txt"; then
+            echo "Comment mixes QA sync with a merge handoff."
+            report=true
+            reason=mixed-comment
+            detail="This comment asks for QA sync and also says testing is finished. Comment \`ready for QA\` only when tests should be created or updated. Comment \`Testing completed — ready to merge\` on its own when heal is done or not needed and Chromium is already green. That second comment does not start this workflow."
+            finish
+          fi
 
           load_pr() {
             if ! gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid,headRefName,baseRefName,headRepository \
@@ -171,13 +183,12 @@ jobs:
               seen[$1] { next }
               {
                 seen[$1] = 1
+                if (!($1 in required)) next
                 status = $2
                 conclusion = $3
                 if (status == "queued" || status == "in_progress" || status == "waiting" || status == "pending" || status == "requested") {
                   print "pending  " $1
-                } else if (conclusion == "success") {
-                  next
-                } else if (($1 in required) || (conclusion != "skipped" && conclusion != "neutral")) {
+                } else if (conclusion != "success") {
                   print "failed   " $1 " (" conclusion ")"
                 }
               }
@@ -191,7 +202,7 @@ jobs:
             printf '%s\n' "$blocking"
             report=true
             reason=checks-not-green
-            detail=$(printf '%s\n' "\`ready for QA\` waits until QA Approval has succeeded on \`${head_sha}\` and every other check is green, except \`qa-playwright\`. These checks are still blocking:" "" "$blocking")
+            detail=$(printf '%s\n' "\`ready for QA\` waits until QA Approval has succeeded on \`${head_sha}\` and these checks are green: \`merge-gate\`, \`spellcheck\`, \`a11y-check\`, and \`chromium\`. These are still blocking:" "" "$blocking")
             finish
           fi
 
@@ -693,7 +704,7 @@ jobs:
             missing-allowlist)
               detail="Set the Actions variable \`QA_REQUEST_LOGINS\` (or \`QA_GITHUB_LOGINS\`) to the GitHub usernames that may comment \`ready for QA\` (comma-separated)."
               ;;
-            not-allowlisted|checks-not-green)
+            not-allowlisted|checks-not-green|mixed-comment)
               detail="$DETAIL"
               ;;
             missing-api-key)
@@ -706,7 +717,7 @@ jobs:
               detail="${DETAIL:-The QA sync did not start (${REASON}).}"
               ;;
           esac
-          if [ "$REASON" = "not-allowlisted" ] || [ "$REASON" = "checks-not-green" ]; then
+          if [ "$REASON" = "not-allowlisted" ] || [ "$REASON" = "checks-not-green" ] || [ "$REASON" = "mixed-comment" ]; then
             title="## QA Playwright did not start"
           else
             title="## QA Playwright FAILED"
@@ -720,7 +731,7 @@ jobs:
           } > "$RUNNER_TEMP/qa-comment.md"
           gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/qa-comment.md"
           # A refused handoff is not a test result. Leave any existing qa-playwright status alone.
-          if [ "$REASON" = "not-allowlisted" ] || [ "$REASON" = "checks-not-green" ]; then
+          if [ "$REASON" = "not-allowlisted" ] || [ "$REASON" = "checks-not-green" ] || [ "$REASON" = "mixed-comment" ]; then
             exit 1
           fi
           if [ -n "$HEAD_SHA" ]; then

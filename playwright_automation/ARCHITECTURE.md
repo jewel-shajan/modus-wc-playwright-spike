@@ -443,7 +443,16 @@ Job permissions, secrets, and the patch rules are in §6.7. The sequence is:
 5. The agent edits tests. The diff guard limits the paths. `verify` runs the patched tests with no secrets. A changed component without tests fails it.
 6. `publish` pushes the patch, posts the comment, and sets the `qa-playwright` status. That push is a new commit, so `qa-approval` asks for approval of the new commit again.
 
-`qa-playwright` is not a required check on `main`. A pull request can merge without that status. The workflow comment describes the intended rule: `merge-gate`, `spellcheck`, `a11y-check`, `chromium`, `qa-playwright`, and a successful `qa-review` deployment. `SPIKE-REPORT-1449.md` §8 still lists adding `qa-playwright` to branch protection, after one green run on `main`, as a remaining admin step.
+Use one comment for one job:
+
+| Comment | When | What runs |
+| --- | --- | --- |
+| `ready for QA` | Tests still need to be created or updated from the plan | Cursor sync, then verify, then a commit on the pull request |
+| `Testing completed — ready to merge` | Heal is merged or was not needed, and Chromium is already green | Nothing. It is a note for the reviewer. GitHub merge still waits on the required checks |
+
+Do not put both phrases in one comment. The sync job refuses that mix and does not edit tests. `ready for QA` starts only when `merge-gate`, `spellcheck`, `a11y-check`, `chromium`, and `qa-approval` are green. A red framework build or Storybook preview does not block it.
+
+`qa-playwright` is not a required check on `main`. A pull request can merge without that status. Add it to branch protection after one green run on `main` if every pull request should carry synced tests. `SPIKE-REPORT-1449.md` §8 still lists that admin step.
 
 ---
 
