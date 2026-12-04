@@ -69,7 +69,7 @@ The 20 Nov table below is kept as the record of that pass. The current code is a
 | H1 | Done | `setProp` writes the DOM property. `setPropViaControls` is one test per component and has no fallback. Enum URL args are still ignored by the stories. |
 | H2 | Done | Functional tests use 4 CI workers. The update clock is inside the page. Performance is `chromium-perf`, non-blocking, and excluded from `test:browsers`. The story-ready clock still includes navigation and only catches a hang. |
 | H3 | Done | Specs use `toBeChecked`, `toBeDisabled`, and `toHaveAccessibleName`. `expectHostEvent` returns the event and tests read `checked`. |
-| H4 | Done | Shared files force a full run. A changed component with no tests is blocking in QA verify and a warning on the pull-request check. The pull-request check includes up to three graph parents. |
+| H4 | Done | Shared files force a full run. A changed component with no tests is blocking in QA verify and a warning on the pull-request check. The pull-request check includes every `reverseImpact` component that uses the change. |
 | H5 | Done | Zero `tsc` errors. `npm run typecheck` runs in both workflows. |
 | H6 | Done | AST removal, strict issue linking, exact sheet matching, `remove` rows, and `NEED CLARIFICATION`. `npm run test:unit` covers those paths. A quoted CSV cell that contains a newline still breaks the row. |
 | M1 | Done | `waitForStoryReady` waits for Storybook, the host, nested Stencil components, images, and fonts. |

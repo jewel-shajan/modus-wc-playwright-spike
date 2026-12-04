@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { splitMissingTests } from './component-graph.js';
+import { resolveScope, splitMissingTests } from './component-graph.js';
 import {
   needsFullRun,
   parseLinkedIssueNumber,
@@ -156,6 +156,27 @@ describe('unscopedPaths', () => {
       ]),
       ['eslint.config.js']
     );
+  });
+});
+
+describe('resolveScope', () => {
+  it('runs the changed component and every component that uses it', () => {
+    const scope = resolveScope(['modus-wc-logo'], { includeParents: true });
+    assert.deepEqual(scope.parentTags, ['modus-wc-app-menu', 'modus-wc-navbar']);
+    assert.deepEqual(scope.runTags, [
+      'modus-wc-app-menu',
+      'modus-wc-logo',
+      'modus-wc-navbar',
+    ]);
+  });
+
+  it('keeps a parent cap only when one is set', () => {
+    const scope = resolveScope(['modus-wc-logo'], {
+      includeParents: true,
+      parentCap: 1,
+    });
+    assert.equal(scope.parentTags.length, 1);
+    assert.equal(scope.runTags.length, 2);
   });
 });
 

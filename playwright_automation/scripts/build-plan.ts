@@ -156,9 +156,9 @@ function buildPlanMarkdown(
 fs.mkdirSync(SPECS_DIR, { recursive: true });
 
 const tagsToPlan =
-  (scope.changedTags as string[]).length > 0
-    ? (scope.changedTags as string[])
-    : (scope.runTags as string[]);
+  (scope.runTags as string[]).length > 0
+    ? (scope.runTags as string[])
+    : (scope.changedTags as string[]);
 
 if (tagsToPlan.length === 0) {
   console.log('No tags to plan; exiting without writing specs.');

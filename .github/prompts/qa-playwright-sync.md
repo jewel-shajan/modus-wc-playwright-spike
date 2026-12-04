@@ -17,7 +17,7 @@ Then read:
 
 - `playwright_automation/.agent/scope.json`
 - `docs/component-graph/component-graph.json` (`reverseImpact`, and edges of type `composes`, `slot`, `hosts`)
-- `playwright_automation/specs/<slug>.md` for each changed tag
+- `playwright_automation/specs/<slug>.md` for each tag in `scope.json` `runTags` (the changed components and every component that uses them)
 - the pull request and linked issue (the plan command already loads them)
 - `playwright_automation/.agent/master-sheet.csv` when that file exists
 
@@ -34,7 +34,7 @@ Allowed paths only:
 - `playwright_automation/fixtures/**`
 - `playwright_automation/.agent/qa-sync-notes.md`
 
-For each changed component:
+For each tag in `scope.json` `runTags` (the component that changed, and every component in `reverseImpact` that uses it):
 
 | Plan action | What you do                                                                                                                                                                                                                                                                             |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -43,11 +43,11 @@ For each changed component:
 | `remove`    | Delete the test that references that id.                                                                                                                                                                                                                                                |
 | `manual`    | Do not automate. Record it in the notes.                                                                                                                                                                                                                                                |
 
-When a spec says `Status: **NEED CLARIFICATION**`, its `## Conflicts` section lists rows where the master sheet and the tests disagree (a row with no id, an id repeated with different titles, a row marked manual that already has a test, or too many tests missing from the sheet). Do not add or delete tests for the rows involved, and do not guess. Record each conflict under "Left manual" in the notes, keep working on the other scenarios, and leave the spec status as it is. The verify job blocks a changed component that has no tests, so write tests for every `add` row that has no conflict.
+When a spec says `Status: **NEED CLARIFICATION**`, its `## Conflicts` section lists rows where the master sheet and the tests disagree (a row with no id, an id repeated with different titles, a row marked manual that already has a test, or too many tests missing from the sheet). Do not add or delete tests for the rows involved, and do not guess. Record each conflict under "Left manual" in the notes, keep working on the other scenarios, and leave the spec status as it is. The verify job blocks any component in that run set that has no tests, including a component that only uses the one that changed. Write tests for every `add` row that has no conflict. A component that uses the change and has no suite yet needs a real suite, and that suite must show the changed component loading inside it.
 
 Edit the spec until the scenario list matches the sheet, issue, and graph, then set `Status: **READY**`. Implement `add` rows as real tests. Do not add `test.skip` or `test.fixme`. Do not run `agent:apply` (it writes `test.fixme` stubs).
 
-Parent suites are in scope because `PLAYWRIGHT_SCOPE_PARENTS=1` (cap 3). Do not delete a parent test unless that parent's plan lists the id as `remove`.
+`runTags` in `scope.json` is the changed components plus every component that uses them (`reverseImpact` in `docs/component-graph/component-graph.json`). `PLAYWRIGHT_SCOPE_PARENTS=1` turns that on for pull requests and for `ready for QA`. There is no cap unless `PLAYWRIGHT_PARENT_CAP` is set. Do not delete a test in a component that uses the change unless that component's plan lists the id as `remove`.
 
 Page objects stay in `playwright_automation/pages/<slug>.page.ts` and extend `BaseStorybookPage`. Use the page object fixtures (`switchPage`, `logoPage`, and so on) from `fixtures/test.js`. Prefer role locators (`getByRole`) and web-first assertions (`toBeChecked`, `toHaveAccessibleName`) over CSS selectors and `evaluate`. Set props with the page object's `setX` methods. Those write the DOM property. A Storybook control is wired only when that story's `render` reads `args` and sets them on the component. Call `setPropViaControls` only for a wired control, on a story that wires it, and pass a value different from the current one. That check must fail when the Controls channel does not apply the change. One such check per wired control is enough. Do not repeat it on every story that shares the same template. A story whose `render` ignores `args` and hardcodes the markup has no wired controls. Do not call `setPropViaControls` there. Assert the values written in that story. Capture events with `expectHostEvent`. Give every test its own `tc` id (`switch-props-1`); do not reuse an id across tests.
 

@@ -16,11 +16,15 @@ import {
 } from './lib/paths.js';
 
 const includeParents = process.env.PLAYWRIGHT_SCOPE_PARENTS === '1';
-const parentCap = Number.parseInt(process.env.PLAYWRIGHT_PARENT_CAP ?? '3', 10);
-// Strict mode fails the command when a changed component has no tests. The
-// QA verify job sets it after the sync has written tests. Pull request CI does
-// not, because "ready for QA" waits for that CI to pass: failing it here would
-// stop the very step that writes the missing tests.
+const capRaw = process.env.PLAYWRIGHT_PARENT_CAP;
+const parsedCap =
+  capRaw === undefined || capRaw === '' ? undefined : Number.parseInt(capRaw, 10);
+const parentCap =
+  parsedCap !== undefined && Number.isFinite(parsedCap) ? parsedCap : undefined;
+// Strict mode fails when any component in the run set has no tests. That set
+// is the changed components plus every component that uses them. The QA verify
+// job sets it after the sync has written tests. Pull request CI does not,
+// because "ready for QA" waits for that CI to pass.
 const strict =
   process.env.PLAYWRIGHT_REQUIRE_TESTS === '1' ||
   process.argv.includes('--strict');
@@ -31,7 +35,7 @@ const sharedPaths = sharedPathsTouched(changedPaths);
 const unknownPaths = unscopedPaths(changedPaths);
 const scope = resolveScope(changedTags, {
   includeParents,
-  parentCap: Number.isFinite(parentCap) ? parentCap : 3,
+  ...(parentCap !== undefined ? { parentCap } : {}),
 });
 
 const tagged = scope.runTags.map((tag) => ({
@@ -148,7 +152,9 @@ if (process.argv.includes('--json')) {
 } else {
   console.log('Playwright scope');
   console.log(`Changed tags: ${scope.changedTags.join(', ') || '(none)'}`);
-  console.log(`Parent tags (cap ${parentCap}): ${scope.parentTags.join(', ') || '(none)'}`);
+  console.log(
+    `Where used (reverseImpact${parentCap !== undefined ? `, cap ${parentCap}` : ''}): ${scope.parentTags.join(', ') || '(none)'}`
+  );
   console.log(
     `Compose children: ${scope.composeChildTags.join(', ') || '(none)'}`
   );
@@ -179,9 +185,9 @@ if (process.argv.includes('--json')) {
   }
 }
 
-if (strict && missing.blocking.length > 0) {
+if (strict && missingTestFolders.length > 0) {
   console.error(
-    `Changed components without Playwright tests: ${missing.blocking.join(', ')}`
+    `Components in scope without Playwright tests: ${missingTestFolders.join(', ')}. This includes the changed components and every component that uses them.`
   );
   process.exit(1);
 }
