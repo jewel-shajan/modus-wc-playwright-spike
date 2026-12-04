@@ -3,8 +3,7 @@
 **Audience:** component owners, QA, and anyone deciding whether this becomes a required check.  
 **Package:** `playwright_automation/` in the Modus Web Components repository.  
 **Where it has been exercised:** the spike repository `jewel-shajan/modus-wc-playwright-spike`. It is not yet a required check on Trimble `main`.  
-**How to read this:** sections 1–8 are the review. Sections 9–14 are the full design: every file, how a run moves, what the tests cover, the dependencies, and how Cursor is used.  
-**Companion:** `README.md` has the chronology of what was tried, the cost table, and the day-to-day commands.
+**How to read this:** sections 1–8 are the decision. Sections 9–14 are the design. Sections 15–17 are the trial order, cost, and commands. A phased plan to cover all 57 components is in [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md). Share this file.
 
 ## 1. Decision of the spike
 
@@ -14,14 +13,14 @@ A green Chromium check means the existing tests for the changed components passe
 
 Two follow-ups remain before this is required on Trimble `main`:
 
-1. Run `ready for QA` once on a component that has no tests, and read the tests it writes before trusting them.
-2. After that run is read, choose whether a component that still has no test folder must block merge (section 5). Until then the spike keeps the warning.
+1. Switch and Logo started with no Playwright files. Both suites were created with this method and run on Chromium. Navbar heal is the proof that a stale test can be updated (section 15).
+2. A component that still has no test folder stays a warning until one GitHub `ready for QA` comment run has been read (section 5).
 
 ## 2. What this is
 
 Playwright opens each component through its Storybook story and checks what a user can see and do: render, properties, keyboard, events, and accessibility. Jest in merge-gate still checks markup. The accessibility workflow still checks the default render. This package checks behavior in a real browser.
 
-The spike covers four components: Logo, Switch, Navbar, and App menu. Table specs are still in the repository from earlier work. They are not part of this spike. Any other component gets a suite when a pull request changes it and someone runs the QA step.
+The spike covers Logo, Switch, Navbar, and App menu. Table specs are earlier work and are not part of this spike. Switch and Logo are the suites that were created from an empty folder. The `ready for QA` comment is how a later component is intended to get a suite.
 
 The package has two parts.
 
@@ -84,7 +83,7 @@ Do not put both phrases in one comment. The QA job refuses that mix.
 | --- | --- | --- |
 | Scoped Chromium on a pull request | Running on the spike | A component with no tests still gets a green Chromium check |
 | Heal updates a stale test and opens a review pull request | Spike pull request #16. The Navbar label changed from "Main menu" to "Open menu". Heal pull request #19 made Chromium green. The feature branch was not edited by the bot | A real product bug stays red. A second heal of an already-healed commit is refused |
-| `ready for QA` creates a suite | Designed, with a path guard and a test run before publish | One real run: new folder, green verify, published commit, assertions read by a person |
+| A suite written from no test folder | Switch and Logo started with no Playwright files. Both suites were created with this method and passed on Chromium, including a rerun on a static Storybook build | One GitHub `ready for QA` comment run read before that status is required |
 | Required merge check for the whole library | — | The rule in section 5, then branch protection |
 
 Heal cannot hide a failure. It is not allowed to add skip, fixme, or an expected-fail marker. It tries once per commit. The update lands on a branch named `playwright-heal/<pull-request>-<commit>`, and `jewel-shajan` or `Kavin-Trimble` reviews it.
@@ -95,14 +94,14 @@ These are the choices that change what a green check means. The spike decision i
 
 | Decision | Options | Spike decision |
 | --- | --- | --- |
-| A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Keep the warning on the first pull request, so a later `ready for QA` comment can still run. Do not require the `qa-playwright` status until one real run on a component with no tests has been read. Until then an untested component can merge |
+| A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Keep the warning, so a later `ready for QA` comment can still run. Do not require the `qa-playwright` status until one comment run has been read. Until then an untested component can merge |
 | Who may merge a healed test | Bot pushes to the feature branch. Or a person reviews a separate pull request | Keep the separate review pull request. This is already how heal works |
 | Who may accept generated tests | QA sync commits onto the feature branch after the tests pass. Or it also opens a review pull request | Keep the commit on the feature branch for now, and require a person to read the diff. Verify only checks that the run is green. A shallow test can pass. Move to a review pull request if that reading does not happen |
-| Where a changed component is used | Run every component in `reverseImpact`, or cap the list | Run every component that uses the change. The list is `reverseImpact` in `docs/component-graph/component-graph.json`. `ready for QA` writes a suite for any of those that do not have one, and that suite must show the changed component loading there. QA verify fails until those folders exist |
+| Where a changed component is used | Run every component in `reverseImpact`, or cap the list | Run every component that uses the change. The list is `reverseImpact` in `docs/component-graph/component-graph.json`. The workflow is written so `ready for QA` adds a suite for any of those that do not have one, and verify fails until those folders exist |
 
 ## 6. Coverage today
 
-On Chromium the spike suites are Logo, Switch, Navbar, and App menu. Table specs remain from earlier work and are outside this spike. Counts and what each area asserts are in section 11.
+On Chromium the spike suites are Logo, Switch, Navbar, and App menu. Counts are in section 11.
 
 - Logo and Switch: stories, properties, accessibility, CSS, shadow DOM, show code, and performance.
 - Navbar: stories, properties, slots, interactions, and accessibility.
@@ -110,16 +109,14 @@ On Chromium the spike suites are Logo, Switch, Navbar, and App menu. Table specs
 
 Logo also checks that it paints inside Navbar and App menu (`tests/components/logo/hosts.spec.ts`). App menu has its own folder under `tests/components/app-menu/`.
 
-Four known product defects on these components are recorded with `test.fail`, so the suite stays green and turns red when the component is fixed:
+Two known product defects on these components are recorded with `test.fail`, so the suite stays green and turns red when the component is fixed:
 
-- The Switch toggle has no size inside the shadow-parent story.
-- The Navbar profile avatar draws larger than its small size token.
 - The Navbar main menu does not emit `mainMenuOpenChange` on outside dismiss.
 - The App menu list layout fails axe because of nested menu roles.
 
 Each marker should keep an owner. Adding another one should be a decision, not a habit.
 
-This package does not take screenshot baselines, and it does not check right-to-left layout, reduced motion, or the React, Angular, and Vue wrappers.
+This package does not check right-to-left layout, reduced motion, or the React, Angular, and Vue wrappers.
 
 ## 7. How automation is kept in bounds
 
@@ -144,7 +141,7 @@ On the spike, the Angular, React, and Vue integration jobs inside merge-gate are
 4. Agree that generated tests are read by a person before the pull request merges, until a second proof says otherwise.
 5. Treat every `test.fail` item in section 6 as a product bug with an owner, not as framework debt.
 
-After items 3 and 4 are agreed, and one `ready for QA` run has been read, this package can be proposed as a required check on Trimble `main`.
+Switch and Logo show that a suite can be written from no files. Navbar heal shows that a stale test can be updated without editing the feature branch. After items 3 and 4 are agreed, and one GitHub `ready for QA` comment run has been read, this package can be proposed as a required check on Trimble `main`.
 
 ---
 
@@ -334,8 +331,8 @@ Accessibility and CSS specs loop the six themes at run time, so one file produce
 | Component | Stories | Properties | Slots | Interactions | Accessibility | CSS | Shadow DOM | Show code | Performance | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Logo | 4 | 9 | | | 13 | 6 | 2 | 1 | 3 | 41 |
-| Switch | 3 | 7 | | | 16 | 7 | 4 | 1 | 2 | 40 |
-| Navbar | 2 | 12 | 6 | 9 | 6 | | | | | 35 |
+| Switch | 3 | 7 | | | 16 | 7 | 3 | 1 | 2 | 39 |
+| Navbar | 1 | 12 | 6 | 9 | 6 | | | | | 34 |
 | App menu | 3 | 2 | | | 1 | | | | | 6 |
 
 The Logo total includes three host checks in `logo/hosts.spec.ts` and its performance tests. Switch totals include performance tests. App menu accessibility is one axe test on the default list render, not a six-theme loop.
@@ -350,7 +347,7 @@ The Logo total includes three host checks in `logo/hosts.spec.ts` and its perfor
 | Docs | Show code contains the component tag for Logo and Switch, and matches the canvas |
 | Performance | Logo: ready, name change, emblem change. Switch: ready, value change |
 
-Navbar and App menu have no CSS, shadow-DOM, show-code, or performance specs. Components other than these four have no suite in this spike until `ready for QA` writes one. A new suite is a folder, a page object, a fixture in `fixtures/test.ts`, and the story ids registered in `global-setup.ts`.
+Navbar and App menu have no CSS, shadow-DOM, show-code, or performance specs. A new suite is a folder, a page object, a fixture in `fixtures/test.ts`, and the story ids registered in `global-setup.ts`.
 
 ### Logo inside Navbar and App menu
 
@@ -369,20 +366,26 @@ A conflict is a row with no id, the same id used with two different meanings, a 
 
 With no master sheet, the plan follows the tests already on disk. A component with no tests gets three starter rows: stories, properties, and accessibility.
 
+### Adding suites
+
+**Existing folder:** `agent:scope` → `agent:plan` → edit `tests/components/<slug>/` (use `pages/<slug>.page.ts`, `tc('id')` from the sheet) → `agent:audit` → `npm run test:playwright -- tests/components/<slug>`.
+
+**New folder:** add `tests/components/<slug>/`, `pages/<slug>.page.ts`, a fixture in `fixtures/test.ts`, and that page’s `*_STORY_IDS` in `global-setup.ts`. Copy Switch for simple controls; Navbar for slots/menus. With no sheet, `agent:plan` seeds stories, props, and accessibility.
+
+**At scale:** batch 3–5 tags per PR; `ready for QA` after gates green (section 12). Full-library waves and tiers are in [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
+
 ### Recorded product defects
 
 These use `test.fail`, so the suite stays green and turns red when the component is fixed. The marker is then deleted.
 
 | Defect | File |
 | --- | --- |
-| Switch toggle is 0 by 0 pixels in the shadow-parent story | `switch/shadow-dom.spec.ts` |
-| Navbar profile avatar draws larger than 40px | `navbar/stories.spec.ts` |
 | Main menu does not emit `mainMenuOpenChange` on outside dismiss | `navbar/slots.spec.ts` |
 | App menu list layout fails axe (nested menu roles) | `app-menu/a11y.spec.ts` |
 
 ### Outside this package
 
-Screenshot baselines, right-to-left layout, reduced motion, and React, Angular, and Vue smoke tests. Enum and select values in the story URL are ignored by the stories; string and boolean URL args still arrive. Prop tests write the DOM property. The Navbar avatar is answered with a local image so the test does not download it.
+Right-to-left layout, reduced motion, and React, Angular, and Vue smoke tests. Enum and select values in the story URL are ignored by the stories; string and boolean URL args still arrive. Prop tests write the DOM property. The Navbar avatar is answered with a local image so the test does not download it.
 
 ## 12. How Cursor is used
 
@@ -432,7 +435,7 @@ A red framework build or Storybook preview does not block it. A comment that als
 
 `publish` accepts only paths under those five folders, with no `..`, and no symlink or submodule. The push token is present only on the push step.
 
-Verify checks that the run is green. It does not judge whether a new test asserts the behavior the plan asked for. A person reads that diff before merge. This path has not yet been proven on a component that started with no tests.
+Verify checks that the run is green. It does not judge whether a new test asserts the behavior the plan asked for. A person reads that diff before merge. Switch and Logo are the suites that were created from an empty folder.
 
 The commit `publish` pushes is a new commit, so `qa-approval` is requested again.
 
@@ -483,3 +486,68 @@ Jest, the root accessibility workflow, and the framework integration builds stay
 | `PLAYWRIGHT_STORY_BUDGET_MS` | Story-open budget. Default 8000 |
 | `PLAYWRIGHT_UPDATE_BUDGET_MS` | Update budget. Default 1000 |
 | `PLAYWRIGHT_REPORT_DIR` / `PLAYWRIGHT_OUTPUT_DIR` | Report and artifact folders. The performance step uses its own |
+
+---
+
+# Part B — Trial order, cost, and commands
+
+Read this after sections 1–8. Counts for the current suites are in section 11. The November log is `SPIKE-REPORT-1449.md`.
+
+## 15. What was tried
+
+| Step | What happened | What we kept |
+| --- | --- | --- |
+| Comparison | Jest, the default-state accessibility check, the QA sheet, Storybook `play`, and Playwright | Jest and `a11y-check.yml`. Storybook `play` was dropped so public docs stay free of test code |
+| Switch | No Playwright files. The suite was written and run on the Storybook iframe | A suite can start from an empty folder. Playwright against Storybook is the browser check |
+| Logo, issue #1449 | No Playwright files. The same method, recorded in `SPIKE-REPORT-1449.md` | The same method on a second component |
+| Static build | Switch and Logo were run again on the dev server and on a static Storybook build. A Navbar axe flake from a remote avatar was fixed with a local image | Chromium on a static build is the CI path |
+| Navbar heal | Pull request #16 renamed "Main menu" to "Open menu". Chromium failed. Heal pull request #19 updated the test. Chromium passed. The feature branch was not edited | Heal is a reviewed side pull request. It tries once and cannot hide a failure |
+| App menu | App menu gained its own suite. An always-on generator was never run on a real pull request | The generator is removed. Cursor CLI runs only in GitHub Actions, on Composer 2.5 |
+| Still open | One `ready for QA` comment run still needs to be read | A missing suite stays a warning. See section 5 |
+
+Public `*.stories.ts` files stay documentation. Tests live in this package and open the iframe URL (`/iframe.html?id=...`).
+
+## 16. Cost and coverage
+
+| Option | Cost | Covers | Does not cover |
+| --- | --- | --- | --- |
+| Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
+| `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
+| This package | $0 license. GitHub Actions minutes for `.github/workflows/playwright.yml` | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | Right-to-left layout, reduced motion, and the React, Angular, and Vue wrappers |
+| Cursor CLI, model Composer 2.5 (`ready for QA` and eligible heal) | $0 license. Tokens only when an allowlisted user comments `ready for QA`, or when Chromium fails in a way heal may update. GitHub Actions minutes are the run cost. A dollar figure needs one measured `ready for QA` job | Creates or updates tests under `playwright_automation/` after the gates in section 3. Heal opens a review pull request when an assertion is stale | Self-healing locators, LLM visual triage, laptop runs, and an always-on generator. Those were not run and are not proposed |
+
+`jewel-shajan` or `Kavin-Trimble` approves the `qa-review` environment before `ready for QA`. A later commit asks for that approval again.
+
+## 17. Day to day
+
+From the repo root, with Node 20 or newer:
+
+```powershell
+npm run test:playwright
+```
+
+`npm --prefix playwright_automation run test:unit` runs the planner checks. Those do not start Storybook.
+
+`npm run test:playwright` runs every functional test on Chromium in parallel. The five performance tests are a separate project: `npm --prefix playwright_automation run test:perf`. Playwright starts `npm run storybook:start` unless something already answers on port 6006, and reuses it when it does. `npm run test:playwright:browsers` runs Chromium, Firefox, and WebKit, and does not run the performance project.
+
+Check types without running anything:
+
+```powershell
+npm --prefix playwright_automation run typecheck
+```
+
+Storybook already running on port 6006:
+
+```powershell
+$env:PLAYWRIGHT_SKIP_WEBSERVER = '1'
+npm run test:playwright -- tests/components/switch
+```
+
+Storybook on another port. `STORYBOOK_URL` also skips the web server:
+
+```powershell
+$env:STORYBOOK_URL = 'http://127.0.0.1:6007'
+npm run test:playwright
+```
+
+Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull request is in section 10.

@@ -21,7 +21,6 @@ test.describe('Switch stories', () => {
     await expect(switchPage.shadowHost).toBeAttached();
     const innerSwitch = switchPage.shadowHost.locator('modus-wc-switch');
     await expect(innerSwitch).toBeAttached();
-    // Attached, not visible: see shadow-dom.spec.ts for the 0x0 rendering note.
     await expect(innerSwitch.getByRole('switch')).toBeAttached();
   });
 
