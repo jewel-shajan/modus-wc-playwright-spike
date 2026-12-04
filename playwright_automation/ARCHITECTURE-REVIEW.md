@@ -62,7 +62,7 @@ Nothing here needs a rewrite. Most fixes are small and local.
 
 ### Remediation status (1 Dec 2026)
 
-The 20 Nov table below is kept as the record of that pass. The current code is ahead of it. `setProp` writes the DOM property, and one Controls test per component fails when the channel does not apply a change. Performance updates are timed inside the page, stay off the merge gate, and `test:browsers` does not run them. Pull-request scope includes graph parents. Planner behavior is covered by `npm run test:unit`. Every test has its own `tc` id. The Navbar avatar size, the Switch shadow toggle, and the sorted Table header are `test.fail` markers. An outside click that closes the Navbar main menu emits `mainMenuOpenChange`.
+The 20 Nov table below is kept as the record of that pass. The current code is ahead of it. `setProp` writes the DOM property, and one Controls test per component fails when the channel does not apply a change. Performance updates are timed inside the page, stay off the merge gate, and `test:browsers` does not run them. Pull-request scope includes graph parents. Planner behavior is covered by `npm run test:unit`. Every test has its own `tc` id. The Navbar avatar size, the Switch shadow toggle, the sorted Table header, the Navbar main-menu outside dismiss, and App menu list axe are `test.fail` markers where the component still fails the assertion.
 
 | ID | Status | What changed, or what remains |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ The code changes below were applied and verified: `npm run typecheck` is clean, 
 | H1 | Mitigated | `setProp` uses the Storybook Controls channel and falls back to the DOM property with a warning. The stories still ignore enum and select URL args, so that stays a story limitation. |
 | H2 | Partly | Timing uses Node `performance.now()` with a two-frame wait, a `Performance` annotation, and a `performance.json` attachment. The performance tests still gate merges and `workers` is still 1. |
 | H3 | Done | Specs use `toBeChecked`, `toBeDisabled`, and `toHaveAccessibleName`. `expectHostEvent` returns the event and tests read `checked`. |
-| H4 | Not addressed | Components with changes and no tests still go unrun, and shared files are not mapped to components. |
+| H4 | Not addressed | Components with changes and no tests still do not run, and shared files are not mapped to components. |
 | H5 | Done | Zero `tsc` errors. `npm run typecheck` runs in both workflows. |
 | H6 | Mostly | AST-based removal, strict issue linking, exact sheet matching. `build-plan` still never writes `remove` rows, and `NEED CLARIFICATION` is still unreachable. |
 | M1 | Done | `waitForStoryReady` waits for Storybook, the host, nested Stencil components, images, and fonts. |

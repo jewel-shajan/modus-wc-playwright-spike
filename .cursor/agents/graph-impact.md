@@ -29,7 +29,7 @@ You map code changes to component-graph Storybook targets for Dev self-check and
 | Compose child        | Default story only, when change can show through child chrome                           |
 | reverseImpact parent | Default story only                                                                      |
 
-5. Cap **parent** browser targets at 3 unless parent AC names more.
+5. Include **every** `reverseImpact` parent in Playwright scope. Visual Storybook smoke may still cap browser targets at 3 unless parent acceptance criteria name more.
 
 ## Output format
 

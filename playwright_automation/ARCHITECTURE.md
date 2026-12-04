@@ -61,7 +61,7 @@ A performance check runs after Chromium and is allowed to fail. It only detects 
 
 ### When tests need to be created or updated
 
-An allow-listed person comments `ready for QA` after QA approval, resolved review threads, and green `merge-gate`, spelling, accessibility, and Chromium checks. Cursor then adds, updates, or removes tests. A second job runs those tests with no permission to push. A third job commits them onto the pull request.
+An allowlisted person comments `ready for QA` after QA approval, resolved review threads, and green `merge-gate`, spelling, accessibility, and Chromium checks. Cursor then adds, updates, or removes tests. A second job runs those tests with no permission to push. A third job commits them onto the pull request.
 
 That comment spends tokens. It is the step that creates a suite for a new component.
 
@@ -305,11 +305,11 @@ Reports are kept for 7 days: `playwright-report-<browser>` and `playwright-repor
 - Compose, slot, and hosts children are recorded and not run.
 - The full suite runs when the diff touches shared rendering or shared test code: `src/styles/`, `src/providers/`, `src/icons/`, the component-wide modules, Storybook or Stencil config, fixtures, assertions, or `pages/base.page.ts`. It also runs when no component file changed, or when a changed file is tied to no component.
 - `src/components.d.ts` and `src/svg-assets/generated/` are ignored, so a build does not expand the run.
-- A component with no `tests/components/<name>/` folder is left out of the pull-request run, and the check warns. `ready for QA` plans that component and every component that uses it, writes the missing suites, and verify fails until each of those folders exists. App menu is a user of Logo and has no folder of its own, so a Logo change is what asks for that suite.
+- A component with no `tests/components/<name>/` folder is left out of the pull-request run, and the check warns. `ready for QA` plans that component and every component that uses it, writes the missing suites, and verify fails until each of those folders exists. App menu is a `reverseImpact` parent of Logo; a Logo pull request runs `tests/components/app-menu/` when that folder exists.
 
 **`playwright-heal.yml`** starts from `main` only after Chromium fails on a pull request. See section 12.
 
-**`qa-playwright-cursor.yml`** starts from `main` when an allow-listed user comments `ready for QA`. See section 12.
+**`qa-playwright-cursor.yml`** starts from `main` when an allowlisted user comments `ready for QA`. See section 12.
 
 A change to either comment workflow does nothing until that file is on the default branch.
 
@@ -340,7 +340,7 @@ The Logo and Switch totals include their performance tests.
 | --- | --- |
 | Rendering | Logo and Switch render on the canvas, inside a shadow parent, and on the autodocs page. Navbar renders the embedded logo, the main-menu slot, and the profile avatar |
 | Properties | Logo: name, emblem, alt text, viewBoxes, and the emblem through Controls. Switch: size `lg`, label, checked, unchecked, indeterminate, disabled, value through Controls. Navbar: logo name, condensed mode, and each visibility flag, with condensed through Controls |
-| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. An outside click closes the main menu with `false`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
+| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss is recorded with `test.fail` until the component emits. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
 | Accessibility | Axe on all six themes for Logo, Switch (enabled and disabled), and Navbar. ARIA snapshots for Logo (`img`) and Switch (`switch`). Focus outline on Switch |
 | Theme and shadow | Logo fill tokens. Switch radius token read from the stylesheet that declares it. Theme attribute crosses into the shadow wrapper for Logo and Switch |
 | Docs | Show code contains the component tag for Logo and Switch, and matches the canvas |
@@ -373,6 +373,8 @@ These use `test.fail`, so the suite stays green and turns red when the component
 | --- | --- |
 | Switch toggle is 0 by 0 pixels in the shadow-parent story | `switch/shadow-dom.spec.ts` |
 | Navbar profile avatar draws larger than 40px | `navbar/stories.spec.ts` |
+| Main menu does not emit `mainMenuOpenChange` on outside dismiss | `navbar/slots.spec.ts` |
+| App menu list layout fails axe (nested menu roles) | `app-menu/a11y.spec.ts` |
 
 ### Outside this package
 

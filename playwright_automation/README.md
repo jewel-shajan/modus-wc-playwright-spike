@@ -10,7 +10,7 @@ The suite lists **126** functional tests per browser and **5** performance tests
 
 | Question | Answer from the hands-on work |
 | --- | --- |
-| Was a method recommended before anyone ran it? | Research looked at Jest, bare axe, the QA sheet, Storybook `play` functions, and Chromatic / Argos / Playwright. The recommendation below follows the runs, not the research note. |
+| Was a method chosen before anyone ran it? | Research looked at Jest, bare axe, the QA sheet, Storybook `play` functions, and Chromatic / Argos / Playwright. The spike decision below follows the runs, not the research note. |
 | What was tried, in order? | Jest and `a11y-check.yml` stay (structure and default-state axe). Storybook `play` was dropped so public docs stay free of test code. Playwright on the Storybook iframe is what went green. An always-on generator (RAG, AST scaffold, judge, circuit breaker) was added later and never run against a real PR. That layer is removed. |
 | What does each option cost, and what does it cover? | See the cost table. This package is the $0 row. |
 | Which AI, and what does it cost? | After QA Approval has succeeded and every review thread is resolved, an allowlisted comment `ready for QA` starts Cursor CLI in GitHub Actions on the QA account, model Composer 2.5. Tokens are spent only for that comment. `jewel-shajan` or `Kavin-Trimble` approves the one `qa-review` deployment before that comment, and a later commit asks for that approval again. There is no always-on generator and no laptop run of that sync. |
