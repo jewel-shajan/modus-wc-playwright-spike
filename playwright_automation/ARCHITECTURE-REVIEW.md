@@ -62,14 +62,14 @@ Nothing here needs a rewrite. Most fixes are small and local.
 
 ### Remediation status (1 Dec 2026)
 
-The 20 Nov table below is kept as the record of that pass. The current code is ahead of it. `setProp` writes the DOM property, and one Controls test per component fails when the channel does not apply a change. Performance updates are timed inside the page, stay off the merge gate, and `test:browsers` does not run them. Pull-request scope includes graph parents. Planner behavior is covered by `npm run test:unit`. Every test has its own `tc` id. The Navbar avatar size, the Switch shadow toggle, and the sorted Table header are `test.fail` markers. An outside click that closes the Navbar main menu emits `mainMenuOpenChange`.
+The 20 Nov table below is kept as the record of that pass. The current code is ahead of it. `setProp` writes the DOM property, and one Controls test per component fails when the channel does not apply a change. Performance updates are timed inside the page, stay off the merge gate, and `test:browsers` does not run them. Pull-request scope includes graph parents. Planner behavior is covered by `npm run test:unit`. Every test has its own `tc` id. The Navbar avatar size, the Switch shadow toggle, the sorted Table header, the Navbar main-menu outside dismiss, and App menu list axe are `test.fail` markers where the component still fails the assertion.
 
 | ID | Status | What changed, or what remains |
 | --- | --- | --- |
 | H1 | Done | `setProp` writes the DOM property. `setPropViaControls` is one test per component and has no fallback. Enum URL args are still ignored by the stories. |
 | H2 | Done | Functional tests use 4 CI workers. The update clock is inside the page. Performance is `chromium-perf`, non-blocking, and excluded from `test:browsers`. The story-ready clock still includes navigation and only catches a hang. |
 | H3 | Done | Specs use `toBeChecked`, `toBeDisabled`, and `toHaveAccessibleName`. `expectHostEvent` returns the event and tests read `checked`. |
-| H4 | Done | Shared files force a full run. A changed component with no tests is blocking in QA verify and a warning on the pull-request check. The pull-request check includes up to three graph parents. |
+| H4 | Done | Shared files force a full run. A changed component with no tests is blocking in QA verify and a warning on the pull-request check. The pull-request check includes every `reverseImpact` component that uses the change. |
 | H5 | Done | Zero `tsc` errors. `npm run typecheck` runs in both workflows. |
 | H6 | Done | AST removal, strict issue linking, exact sheet matching, `remove` rows, and `NEED CLARIFICATION`. `npm run test:unit` covers those paths. A quoted CSV cell that contains a newline still breaks the row. |
 | M1 | Done | `waitForStoryReady` waits for Storybook, the host, nested Stencil components, images, and fonts. |
@@ -100,7 +100,7 @@ The code changes below were applied and verified: `npm run typecheck` is clean, 
 | H1 | Mitigated | `setProp` uses the Storybook Controls channel and falls back to the DOM property with a warning. The stories still ignore enum and select URL args, so that stays a story limitation. |
 | H2 | Partly | Timing uses Node `performance.now()` with a two-frame wait, a `Performance` annotation, and a `performance.json` attachment. The performance tests still gate merges and `workers` is still 1. |
 | H3 | Done | Specs use `toBeChecked`, `toBeDisabled`, and `toHaveAccessibleName`. `expectHostEvent` returns the event and tests read `checked`. |
-| H4 | Not addressed | Components with changes and no tests still go unrun, and shared files are not mapped to components. |
+| H4 | Not addressed | Components with changes and no tests still do not run, and shared files are not mapped to components. |
 | H5 | Done | Zero `tsc` errors. `npm run typecheck` runs in both workflows. |
 | H6 | Mostly | AST-based removal, strict issue linking, exact sheet matching. `build-plan` still never writes `remove` rows, and `NEED CLARIFICATION` is still unreachable. |
 | M1 | Done | `waitForStoryReady` waits for Storybook, the host, nested Stencil components, images, and fonts. |

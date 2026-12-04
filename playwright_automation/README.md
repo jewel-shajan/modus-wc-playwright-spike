@@ -4,31 +4,11 @@
 
 Local Playwright against Storybook is the V1 path for component UI tests. Switch, Logo, Navbar, and Table are green on Chromium. PRs can **scope** runs and **plan** create/update/delete via graph + issue + master sheet, with QA `READY` before mechanical apply.
 
-The suite lists **126** functional tests per browser and **5** performance tests. The functional specs this change touched passed on the dev server, including the Controls checks, and the 5 performance tests passed on one worker. Four tests are intentional `test.fail` markers.
+The suite lists **126** functional tests per browser and **5** performance tests. The functional specs this change touched passed on the dev server, including the Controls checks, and the 5 performance tests passed on one worker. Intentional `test.fail` markers for this spike are listed in `ARCHITECTURE.md` section 6.
 
-## What the reviewer asked, and what the spikes showed
+## Review packet
 
-| Question | Answer from the hands-on work |
-| --- | --- |
-| Was a method recommended before anyone ran it? | Research looked at Jest, bare axe, the QA sheet, Storybook `play` functions, and Chromatic / Argos / Playwright. The recommendation below follows the runs, not the research note. |
-| What was tried, in order? | Jest and `a11y-check.yml` stay (structure and default-state axe). Storybook `play` was dropped so public docs stay free of test code. Playwright on the Storybook iframe is what went green. An always-on generator (RAG, AST scaffold, judge, circuit breaker) was added later and never run against a real PR. That layer is removed. |
-| What does each option cost, and what does it cover? | See the cost table. This package is the $0 row. |
-| Which AI, and what does it cost? | After QA Approval has succeeded and every review thread is resolved, an allowlisted comment `ready for QA` starts Cursor CLI in GitHub Actions on the QA account, model Composer 2.5. Tokens are spent only for that comment. `jewel-shajan` or `Kavin-Trimble` approves the one `qa-review` deployment before that comment, and a later commit asks for that approval again. There is no always-on generator and no laptop run of that sync. |
-| What changes day to day? | Run the commands below on the component you touched. Jest (`npm test`) and `a11y-check.yml` stay as they are. Pixel baselines are not in this package. |
-
-Public `*.stories.ts` files stay documentation. Tests live here and open the iframe URL (`/iframe.html?id=...`).
-
-## Cost and coverage
-
-| Option | Cost | Covers | Does not cover |
-| --- | --- | --- | --- |
-| Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
-| `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
-| **This package** | $0 license. GitHub Actions minutes for `.github/workflows/playwright.yml` | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | Hosted visual review, pixel baselines |
-| Argos | Free tier 5k screenshots/month, then about $100/month at 35k | Screenshot review UI | Not adopted. Revisit only if local screenshot review time exceeds that fee |
-| Chromatic | Free tier 5k snapshots/month (Chrome only), then about $179/month at 35k | Storybook-native review, TurboSnap | Not adopted. Same revisit rule. Chrome-only on the free tier |
-
-Lane B (screenshots) is not started. If it starts, capture baselines on Ubuntu CI only, keep the cohort small, and keep it advisory. Do not promote baselines from a laptop.
+Part B (trial, cost, commands): [ARCHITECTURE.md](ARCHITECTURE.md) sections 15–17. Add tests: section 11; all-component plan: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
 
 ## Limits (why this is not a full Go)
 
@@ -36,7 +16,6 @@ Lane B (screenshots) is not started. If it starts, capture baselines on Ubuntu C
 - Chromium is the pull-request check. Firefox and WebKit run on the nightly schedule and on a manual workflow run. Turn the check into a required status in branch protection after it is green on `main`.
 - `a11y-check.yml` stays until every component has a real-state axe test here. Axe failures are not skipped.
 - One automatic retry in CI, zero locally. Tests run in parallel (4 workers in CI). Timing tests are in the `chromium-perf` project, which runs on one worker and never blocks a merge.
-- Figma pixel comparison stays manual.
 - Repo path must not contain spaces. Stencil's watch step failed under a spaced path during the Logo spike.
 
 ## PR-driven flow (graph + issue + master sheet)
@@ -66,9 +45,11 @@ specs/<slug>.md  (DRAFT → QA → READY)
 
 Export the master sheet to `playwright_automation/.agent/master-sheet.csv` or set `MASTER_SHEET_CSV`. The Google MCP steps are in the QA Master Sheet section below.
 
-Set `PLAYWRIGHT_SCOPE_PARENTS=1` to include up to three `reverseImpact` parent folders. Pull-request CI and the QA workflow both set it. Compose children are listed on the scope and are not added to the run.
+Set `PLAYWRIGHT_SCOPE_PARENTS=1` to include every component that uses a changed one, from `reverseImpact` in the component graph. Pull-request CI and the QA workflow both set it. There is no cap unless `PLAYWRIGHT_PARENT_CAP` is set. Compose children are listed on the scope and are not added to the run.
 
 ## Day to day
+
+The same commands are in [ARCHITECTURE.md](ARCHITECTURE.md) section 17.
 
 From the repo root, with Node 20+:
 
@@ -125,7 +106,7 @@ If that Chromium run fails on a pull request, `.github/workflows/playwright-heal
 
 Two comments, two jobs. `ready for QA` is the only one that spends Cursor tokens: an allowlisted user comments it after `qa-approval` has succeeded, every review thread is resolved, and `merge-gate`, `spellcheck`, `a11y-check`, and `chromium` are green. `Testing completed — ready to merge` is a reviewer note after heal is done or not needed and Chromium is already green. It does not start a workflow. Do not put both phrases in one comment.
 
-`.github/workflows/qa-playwright-cursor.yml` is the run that writes and runs tests. It starts from that `ready for QA` comment. Cursor CLI (`CURSOR_API_KEY` from the QA account, `--model composer-2.5`) reads the component graph, the pull request, the linked issue, and the master sheet CSV, then creates, updates, or deletes cases. The work is split across three jobs so the code the agent writes never runs next to a write token: `sync` runs the CLI, `verify` runs the graph-scoped Chromium suite (changed component plus up to three `reverseImpact` parents) with a read-only token and no secrets, and `publish` pushes the verified test files and comments `## QA Playwright PASSED` or `## QA Playwright FAILED` with the suite, test name, assertion error, and a link to the HTML report. The Playwright comment is not an approval. [QA Approval](../.github/workflows/qa-approval.yml) is one check on the pull request. `jewel-shajan` or `Kavin-Trimble` approves it, and a new commit asks for that approval again. Older waiting approvals are cancelled so only one is pending.
+`.github/workflows/qa-playwright-cursor.yml` is the run that writes and runs tests. It starts from that `ready for QA` comment. Cursor CLI (`CURSOR_API_KEY` from the QA account, `--model composer-2.5`) reads the component graph, the pull request, the linked issue, and the master sheet CSV, then creates, updates, or deletes cases for the changed components and for every component that uses them. The work is split across three jobs so the code the agent writes never runs next to a write token: `sync` runs the CLI, `verify` runs the graph-scoped Chromium suite (the changed components and every component that uses them) with a read-only token and no secrets, and `publish` pushes the verified test files and comments `## QA Playwright PASSED` or `## QA Playwright FAILED` with the suite, test name, assertion error, and a link to the HTML report. The Playwright comment is not an approval. [QA Approval](../.github/workflows/qa-approval.yml) is one check on the pull request. `jewel-shajan` or `Kavin-Trimble` approves it, and a new commit asks for that approval again. Older waiting approvals are cancelled so only one is pending.
 
 Set Actions variable `QA_REQUEST_LOGINS` (or `QA_GITHUB_LOGINS`) and secret `CURSOR_API_KEY`. Optional secret `MASTER_SHEET_CSV` is the sheet export. Secret `BOT_PAT` is the token `publish` uses to push; without it the push uses the default token, which does not start other workflows. The `qa-review` environment required reviewers are `jewel-shajan` and `Kavin-Trimble`. Either one can approve. The prompt file on the default branch is what the CLI follows. `issue_comment` workflows run from the default branch, so this handoff starts after these workflow files are on `main`.
 
@@ -149,21 +130,17 @@ A new component copies `pages/<name>.page.ts` and the spec files under `tests/co
 - Prefer role locators (`getByRole`) and web-first assertions (`toBeChecked`, `toHaveAccessibleName`, `toMatchAriaSnapshot`) over CSS selectors and `evaluate`. A CSS selector is fine when the class is the thing under test.
 - Record a scenario id in test metadata, not the title: `{ annotation: { type: 'tc', description: 'LOGO-PROPS-8' } }`. `agent:plan` and `agent:audit` read it.
 - Axe runs with the WCAG 2.0, 2.1, and 2.2 A and AA tags (`WCAG` in `fixtures/a11y.ts`) on all six themes (`MODUS_THEMES` in `fixtures/themes.ts`).
-- A test that has to fail until a product fix lands uses `test.fail(true, reason)`. The suite stays green and turns red when the fix arrives, which is the cue to delete the line. See the Switch shadow-DOM test.
+- A test that has to fail until a product fix lands uses `test.fail(true, reason)`. The suite stays green and turns red when the fix arrives, which is the cue to delete the line. See `ARCHITECTURE.md` section 6.
 
 ## What the suite checks
 
 Switch: default and shadow-host stories, docs page, label/`input-id` association, checked / unchecked / mixed, `inputChange` on click, `inputFocus` and `inputBlur`, Space, axe on enabled and disabled, focus outline, disabled opacity, `--rounded-badge` read from the host (not the document root) on six themes, shadow-host theme and keyboard toggle. Performance: default story ready within 8s, and a `value` change rendered within 1s.
-
-Known issue: in the `ShadowDomParent` story the toggle input renders at 0 by 0 pixels, so a pointer click cannot reach it. The old test used `el.click()` through `evaluate`, which skips that check. The new shadow-DOM test toggles by keyboard, and a separate `test.fail` test asserts the toggle is visible.
 
 Logo: default, custom size classes, shadow host, docs page, `name` / `emblem` / `alt`, Trimble emblem `0 0 32 32` versus wordmark `0 0 106 32`, Connect emblem `0 0 32 32` versus wordmark `0 0 67 30` (the check that failed when the emblem SVG was swapped), accent fill equals `--modus-wc-color-primary` on six themes (the check that failed when dark themes used the error color), axe, shadow theme. Performance: default story ready within 8s, and a `name` or `emblem` change rendered within 1s.
 
 Navbar: the embedded logo, each button visibility flag, condensed mode, the `main-menu`, `notifications` and `apps` slots (opening, closing, and the events they emit), the user card with sign-out and My Trimble, search, the Help and AI buttons, and axe on six themes. Table: density, hover and `selectable`, sorting with `aria-sort`, row selection, pagination, sub-row expansion, and axe on six themes. Neither has CSS, shadow-DOM, show-code or performance specs yet.
 
 Known issue: a sorted Table header (`<th role="button" aria-sort>`) fails axe with `aria-allowed-attr`. A `test.fail` test records it.
-
-Known issue: the Navbar default story renders the user avatar at 500 by 500 pixels on both the dev server and the static build, because `modus-wc-w-12` computes to `500px`. Axe passes in that state, so no test fails. It is a visual defect that these tests do not look for.
 
 ## Layout
 
@@ -190,4 +167,4 @@ To pull rows from Cursor, add a Google Drive MCP server in Cursor settings and c
 
 ## Out of this package
 
-Jest merge gate, bare `a11y-check.yml`, public Storybook stories, screenshot baselines, and Angular / React / Vue wrapper smoke.
+Jest merge gate, bare `a11y-check.yml`, public Storybook stories, and Angular / React / Vue wrapper smoke.

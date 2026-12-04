@@ -93,7 +93,6 @@ No linked issue.
 | SWITCH-SHADOW-DOM-1 | keep | yes | existing:shadow-dom.spec.ts | should mount modus-wc-switch inside open shadow root |
 | SWITCH-SHADOW-DOM-2 | keep | yes | existing:shadow-dom.spec.ts | should sync data-theme onto shadow wrapper |
 | SWITCH-SHADOW-DOM-3 | keep | yes | existing:shadow-dom.spec.ts | should toggle the switch by keyboard inside shadow boundary |
-| SWITCH-SHADOW-DOM-4 | keep | yes | existing:shadow-dom.spec.ts | should render a visible toggle inside the shadow root |
 | SWITCH-SHOW-CODE-1 | keep | yes | existing:show-code.spec.ts | should render story snippet with modus-wc-switch in docs |
 | SWITCH-STORIES-1 | keep | yes | existing:stories.spec.ts | should render default canvas story with host and switch input |
 | SWITCH-STORIES-2 | keep | yes | existing:stories.spec.ts | should render ShadowDomParent story with nested shadow host |

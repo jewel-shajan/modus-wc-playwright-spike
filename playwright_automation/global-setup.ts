@@ -1,4 +1,5 @@
 import type { FullConfig } from '@playwright/test';
+import { APP_MENU_STORY_IDS } from './pages/app-menu.page.js';
 import { LOGO_STORY_IDS } from './pages/logo.page.js';
 import { NAVBAR_STORY_IDS } from './pages/navbar.page.js';
 import { SWITCH_STORY_IDS } from './pages/switch.page.js';
@@ -10,6 +11,7 @@ import { TABLE_STORY_IDS } from './pages/table.page.js';
  * message instead of as a timeout in every test that uses it.
  */
 const ALL_STORY_ID_MAPS: ReadonlyArray<Record<string, string>> = [
+  APP_MENU_STORY_IDS,
   LOGO_STORY_IDS,
   NAVBAR_STORY_IDS,
   SWITCH_STORY_IDS,
