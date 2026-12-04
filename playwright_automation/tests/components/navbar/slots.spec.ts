@@ -51,14 +51,6 @@ test.describe('Navbar slots', () => {
     'should close the main-menu slot and emit mainMenuOpenChange when the page outside the drawer is clicked',
     tc('navbar-slots-3'),
     async ({ navbarPage, page }) => {
-      // User menu outside click emits `userMenuOpenChange`; main menu does not
-      // emit `mainMenuOpenChange` for the same story (see interactions.spec).
-      // Remove this line when the document click handler dismisses the drawer.
-      test.fail(
-        true,
-        'Outside click does not emit mainMenuOpenChange while the main-menu drawer is open'
-      );
-
       await navbarPage.gotoDefault();
       await navbarPage.buttonFor('mainMenu').click();
       await expect(navbarPage.mainMenuSlot).toBeVisible();
@@ -66,7 +58,8 @@ test.describe('Navbar slots', () => {
       const closed = await expectHostEvent(
         navbarPage.host,
         'mainMenuOpenChange',
-        () => page.mouse.click(640, 600)
+        () => page.mouse.click(640, 600),
+        500
       );
 
       expect(closed.detail).toBe(false);
