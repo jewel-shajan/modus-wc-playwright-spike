@@ -21,7 +21,7 @@ Two follow-ups remain before this is required on Trimble `main`:
 
 Playwright opens each component through its Storybook story and checks what a user can see and do: render, properties, keyboard, events, and accessibility. Jest in merge-gate still checks markup. The accessibility workflow still checks the default render. This package checks behavior in a real browser.
 
-The spike covers three components: Logo, Switch, and Navbar. Table specs are still in the repository from earlier work. They are not part of this spike. Any other component gets a suite when a pull request changes it and someone runs the QA step.
+The spike covers four components: Logo, Switch, Navbar, and App menu. Table specs are still in the repository from earlier work. They are not part of this spike. Any other component gets a suite when a pull request changes it and someone runs the QA step.
 
 The package has two parts.
 
@@ -102,20 +102,23 @@ These are the choices that change what a green check means. The spike decision i
 
 ## 6. Coverage today
 
-On Chromium the spike components are Logo, Switch, and Navbar. Five performance tests run for Logo and Switch. Six themes are included in the accessibility and CSS specs.
+On Chromium the spike components are Logo, Switch, Navbar, and App menu. Five performance tests run for Logo and Switch. Six themes are included in the accessibility and CSS specs where those specs loop themes.
 
 | Component | Stories | Properties | Slots | Interactions | Accessibility | CSS | Shadow DOM | Show code | Performance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Logo | yes | yes | | | yes | yes | yes | yes | yes |
 | Switch | yes | yes | | | yes | yes | yes | yes | yes |
 | Navbar | yes | yes | yes | yes | yes | | | | |
+| App menu | yes | yes | | | yes | | | | |
 
-Logo is drawn inside Navbar and inside App menu. `tests/components/logo/hosts.spec.ts` opens both and checks that the logo paints. See section 11.
+Logo is drawn inside Navbar and inside App menu. `tests/components/logo/hosts.spec.ts` opens both hosts and checks that the logo paints. App menu has its own folder under `tests/components/app-menu/`. See section 11.
 
-Two known product defects on these components are recorded with `test.fail`, so the suite stays green and turns red when the component is fixed:
+Four known product defects on these components are recorded with `test.fail`, so the suite stays green and turns red when the component is fixed:
 
 - The Switch toggle has no size inside the shadow-parent story.
 - The Navbar profile avatar draws larger than its small size token.
+- The Navbar main menu does not emit `mainMenuOpenChange` on outside dismiss.
+- The App menu list layout fails axe because of nested menu roles.
 
 Each marker should keep an owner. Adding another one should be a decision, not a habit.
 
@@ -126,7 +129,8 @@ This package does not take screenshot baselines, and it does not check right-to-
 | Control | What it protects |
 | --- | --- |
 | QA approval before `ready for QA` | `jewel-shajan` or `Kavin-Trimble` approves the `qa-review` environment. A new commit asks for that approval again |
-| Allow-list | Only the logins in `QA_REQUEST_LOGINS` can start test generation |
+| Allowlist | Only the logins in `QA_REQUEST_LOGINS` can start test generation |
+| Spelling | `spellcheck.yml` runs cspell on changed files incrementally. Playwright sources under `playwright_automation/` are included. Unknown tokens fail the pull request |
 | Separate jobs | The job that runs Cursor cannot push. The job that runs the new tests has no secrets. The job that pushes does not run the tests |
 | Path limit | Cursor may edit only the Playwright test folders. Anything else is dropped |
 | No hidden failures | Heal and QA sync may not add skip, fixme, or expected-fail to make a red test green |
@@ -141,7 +145,7 @@ On the spike, the Angular, React, and Vue integration jobs inside merge-gate are
 2. Accept heal as a reviewed side pull request, and leave a real product failure red.
 3. Choose the merge rule for a component that still has no tests (section 5, first row).
 4. Agree that generated tests are read by a person before the pull request merges, until a second proof says otherwise.
-5. Treat the Switch and Navbar `test.fail` items as product bugs with owners, not as framework debt.
+5. Treat every `test.fail` item in section 6 as a product bug with an owner, not as framework debt.
 
 After items 3 and 4 are agreed, and one `ready for QA` run has been read, this package can be proposed as a required check on Trimble `main`.
 
@@ -177,10 +181,11 @@ playwright_automation/
 ├── tests/components/
 │   ├── logo/        stories, props, a11y, css, shadow-dom, show-code, performance, hosts
 │   ├── switch/      stories, props, a11y, css, shadow-dom, show-code, performance
-│   └── navbar/      stories, props, slots, interactions, a11y
+│   ├── navbar/      stories, props, slots, interactions, a11y
+│   └── app-menu/    stories, props, a11y
 ├── specs/
 │   ├── README.md
-│   └── logo.md, switch.md, navbar.md
+│   └── logo.md, switch.md, navbar.md, app-menu.md
 ├── scripts/
 │   ├── resolve-scope.ts
 │   ├── build-plan.ts
@@ -226,7 +231,7 @@ Files outside the package that this design depends on:
 | `playwright.config.ts` | Projects, workers, retries, reporters, viewport 1280×720, and the Storybook web server |
 | `global-setup.ts` | Before the first test, fetches Storybook `index.json` and fails if any story id in the page objects is missing |
 | `package.json` | Package scripts: Chromium, scoped run, performance, typecheck, planner unit tests, scope, plan, audit, apply, QA |
-| `fixtures/test.ts` | The `test` and `expect` every spec imports. Adds `logoPage`, `switchPage`, and `navbarPage`, the `tc(id)` annotation, a guard that fails the test on an unexpected page error or console error, and a stand-in for images loaded from outside Storybook |
+| `fixtures/test.ts` | The `test` and `expect` every spec imports. Adds `logoPage`, `switchPage`, `navbarPage`, and `appMenuPage`, the `tc(id)` annotation, a guard that fails the test on an unexpected page error or console error, and a stand-in for images loaded from outside Storybook (remote CDN avatars and similar) |
 | `fixtures/storybook.ts` | Builds the iframe URL, waits until the story and every nested Stencil component are ready, writes a DOM property, sends one value through the Storybook Controls channel, and resets the mouse and viewport |
 | `fixtures/a11y.ts` | Runs axe for WCAG 2.0, 2.1, and 2.2 A and AA, attaches `axe.json`, and checks the theme actually applied |
 | `fixtures/themes.ts` | The six theme ids: modern and classic, light and dark, plus connect light and dark |
@@ -235,6 +240,7 @@ Files outside the package that this design depends on:
 | `pages/logo.page.ts` | Logo story ids and logo locators |
 | `pages/switch.page.ts` | Switch story ids, the input inside the toggle, and checked / disabled / size setters |
 | `pages/navbar.page.ts` | Navbar story ids, each toolbar button by accessible name, the main-menu, notifications, and apps slots, the user card, search, and the condensed menu |
+| `pages/app-menu.page.ts` | App menu story ids, app rows, layout setters, and docs story id |
 | `assertions/css-token.ts` | Reads a CSS variable from the stylesheet that declares it, and compares computed color and radius to that token |
 | `assertions/events.ts` | Arms a listener on the host, runs the action, and returns the event or fails on timeout |
 | `assertions/performance.ts` | Times story open in the test process, and times a property update inside the page |
@@ -330,27 +336,28 @@ Accessibility and CSS specs loop the six themes at run time, so one file produce
 
 | Component | Stories | Properties | Slots | Interactions | Accessibility | CSS | Shadow DOM | Show code | Performance | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Logo | 4 | 9 | | | 13 | 6 | 2 | 1 | 3 | 38 |
+| Logo | 4 | 9 | | | 13 | 6 | 2 | 1 | 3 | 41 |
 | Switch | 3 | 7 | | | 16 | 7 | 4 | 1 | 2 | 40 |
 | Navbar | 2 | 12 | 6 | 9 | 6 | | | | | 35 |
+| App menu | 3 | 2 | | | 1 | | | | | 6 |
 
-The Logo and Switch totals include their performance tests.
+The Logo total includes three host checks in `logo/hosts.spec.ts` and its performance tests. Switch totals include performance tests. App menu accessibility is one axe test on the default list render, not a six-theme loop.
 
 | Area | What is checked |
 | --- | --- |
 | Rendering | Logo and Switch render on the canvas, inside a shadow parent, and on the autodocs page. Navbar renders the embedded logo, the main-menu slot, and the profile avatar |
 | Properties | Logo: name, emblem, alt text, viewBoxes, and the emblem through Controls. Switch: size `lg`, label, checked, unchecked, indeterminate, disabled, value through Controls. Navbar: logo name, condensed mode, and each visibility flag, with condensed through Controls |
-| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss is recorded with `test.fail` until the component emits. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
+| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss is recorded with `test.fail` until the component emits. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
 | Accessibility | Axe on all six themes for Logo, Switch (enabled and disabled), and Navbar. ARIA snapshots for Logo (`img`) and Switch (`switch`). Focus outline on Switch |
 | Theme and shadow | Logo fill tokens. Switch radius token read from the stylesheet that declares it. Theme attribute crosses into the shadow wrapper for Logo and Switch |
 | Docs | Show code contains the component tag for Logo and Switch, and matches the canvas |
 | Performance | Logo: ready, name change, emblem change. Switch: ready, value change |
 
-Navbar has no CSS, shadow-DOM, show-code, or performance specs. Components other than these three have no suite in this spike until `ready for QA` writes one. A new suite is a folder, a page object, a fixture in `fixtures/test.ts`, and the story ids registered in `global-setup.ts`.
+Navbar and App menu have no CSS, shadow-DOM, show-code, or performance specs. Components other than these four have no suite in this spike until `ready for QA` writes one. A new suite is a folder, a page object, a fixture in `fixtures/test.ts`, and the story ids registered in `global-setup.ts`.
 
 ### Logo inside Navbar and App menu
 
-The graph records Logo as composed into Navbar and into App menu (`reverseImpact` of Logo is `modus-wc-navbar` and `modus-wc-app-menu`). A Logo change therefore runs the Navbar suite and, once `ready for QA` has written it, the App menu suite. `tests/components/logo/hosts.spec.ts` also opens both hosts from the Logo folder and checks that each logo paints. A Navbar change does not run the Logo suite.
+The graph records Logo as composed into Navbar and into App menu (`reverseImpact` of Logo is `modus-wc-navbar` and `modus-wc-app-menu`). A Logo change therefore runs the Navbar and App menu suites when those folders exist. `tests/components/logo/hosts.spec.ts` also opens both hosts from the Logo folder and checks that each logo paints. A Navbar or App menu change does not run the Logo suite.
 
 ### Plan rows
 
