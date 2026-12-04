@@ -4,7 +4,7 @@
 **Package:** `playwright_automation/` in the Modus Web Components repository.  
 **Where it has been exercised:** the spike repository `jewel-shajan/modus-wc-playwright-spike`. It is not yet a required check on Trimble `main`.  
 **How to read this:** sections 1–8 are the review. Sections 9–14 are the full design: every file, how a run moves, what the tests cover, the dependencies, and how Cursor is used.  
-**Companion:** `README.md` has the day-to-day commands.
+**Companion:** `README.md` has the chronology of what was tried, the cost table, and the day-to-day commands.
 
 ## 1. Decision of the spike
 
@@ -15,7 +15,7 @@ A green Chromium check means the existing tests for the changed components passe
 Two follow-ups remain before this is required on Trimble `main`:
 
 1. Run `ready for QA` once on a component that has no tests, and read the tests it writes before trusting them.
-2. Choose one merge rule for a changed component that still has no test folder (section 5).
+2. After that run is read, choose whether a component that still has no test folder must block merge (section 5). Until then the spike keeps the warning.
 
 ## 2. What this is
 
@@ -95,23 +95,20 @@ These are the choices that change what a green check means. The spike decision i
 
 | Decision | Options | Spike decision |
 | --- | --- | --- |
-| A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Keep the warning on the first pull request, so the job that writes the tests can run. Require `qa-playwright` once a component under `src/components/modus-wc-*` has changed and the suite should exist. Today that status is optional, so an untested component can merge |
+| A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Keep the warning on the first pull request, so a later `ready for QA` comment can still run. Do not require the `qa-playwright` status until one real run on a component with no tests has been read. Until then an untested component can merge |
 | Who may merge a healed test | Bot pushes to the feature branch. Or a person reviews a separate pull request | Keep the separate review pull request. This is already how heal works |
 | Who may accept generated tests | QA sync commits onto the feature branch after the tests pass. Or it also opens a review pull request | Keep the commit on the feature branch for now, and require a person to read the diff. Verify only checks that the run is green. A shallow test can pass. Move to a review pull request if that reading does not happen |
 | Where a changed component is used | Run every component in `reverseImpact`, or cap the list | Run every component that uses the change. The list is `reverseImpact` in `docs/component-graph/component-graph.json`. `ready for QA` writes a suite for any of those that do not have one, and that suite must show the changed component loading there. QA verify fails until those folders exist |
 
 ## 6. Coverage today
 
-On Chromium the spike components are Logo, Switch, Navbar, and App menu. Five performance tests run for Logo and Switch. Six themes are included in the accessibility and CSS specs where those specs loop themes.
+On Chromium the spike suites are Logo, Switch, Navbar, and App menu. Table specs remain from earlier work and are outside this spike. Counts and what each area asserts are in section 11.
 
-| Component | Stories | Properties | Slots | Interactions | Accessibility | CSS | Shadow DOM | Show code | Performance |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Logo | yes | yes | | | yes | yes | yes | yes | yes |
-| Switch | yes | yes | | | yes | yes | yes | yes | yes |
-| Navbar | yes | yes | yes | yes | yes | | | | |
-| App menu | yes | yes | | | yes | | | | |
+- Logo and Switch: stories, properties, accessibility, CSS, shadow DOM, show code, and performance.
+- Navbar: stories, properties, slots, interactions, and accessibility.
+- App menu: stories, properties, and accessibility.
 
-Logo is drawn inside Navbar and inside App menu. `tests/components/logo/hosts.spec.ts` opens both hosts and checks that the logo paints. App menu has its own folder under `tests/components/app-menu/`. See section 11.
+Logo also checks that it paints inside Navbar and App menu (`tests/components/logo/hosts.spec.ts`). App menu has its own folder under `tests/components/app-menu/`.
 
 Four known product defects on these components are recorded with `test.fail`, so the suite stays green and turns red when the component is fixed:
 

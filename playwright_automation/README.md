@@ -11,9 +11,9 @@ The suite lists **126** functional tests per browser and **5** performance tests
 | Question | Answer from the hands-on work |
 | --- | --- |
 | Was a method chosen before anyone ran it? | Research looked at Jest, bare axe, the QA sheet, Storybook `play` functions, and Chromatic / Argos / Playwright. The spike decision below follows the runs, not the research note. |
-| What was tried, in order? | Jest and `a11y-check.yml` stay (structure and default-state axe). Storybook `play` was dropped so public docs stay free of test code. Playwright on the Storybook iframe is what went green. An always-on generator (RAG, AST scaffold, judge, circuit breaker) was added later and never run against a real PR. That layer is removed. |
+| What was tried, in order? | See [What was tried](#what-was-tried). |
 | What does each option cost, and what does it cover? | See the cost table. This package is the $0 row. |
-| Which AI, and what does it cost? | After QA Approval has succeeded and every review thread is resolved, an allowlisted comment `ready for QA` starts Cursor CLI in GitHub Actions on the QA account, model Composer 2.5. Tokens are spent only for that comment. `jewel-shajan` or `Kavin-Trimble` approves the one `qa-review` deployment before that comment, and a later commit asks for that approval again. There is no always-on generator and no laptop run of that sync. |
+| Which AI, and what does it cost? | Cursor CLI in GitHub Actions, model Composer 2.5, on the QA account. See the Cursor row in the cost table. Tokens are spent only for `ready for QA` and for a Chromium failure that heal may update. `jewel-shajan` or `Kavin-Trimble` approves the `qa-review` environment before `ready for QA`, and a later commit asks for that approval again. |
 | What changes day to day? | Run the commands below on the component you touched. Jest (`npm test`) and `a11y-check.yml` stay as they are. Pixel baselines are not in this package. |
 
 Public `*.stories.ts` files stay documentation. Tests live here and open the iframe URL (`/iframe.html?id=...`).
@@ -25,6 +25,7 @@ Public `*.stories.ts` files stay documentation. Tests live here and open the ifr
 | Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
 | `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
 | **This package** | $0 license. GitHub Actions minutes for `.github/workflows/playwright.yml` | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | Hosted visual review, pixel baselines |
+| Cursor CLI, model Composer 2.5 (`ready for QA` and eligible heal) | $0 license. Tokens only when an allowlisted user comments `ready for QA`, or when Chromium fails in a way heal may update. GitHub Actions minutes are the run cost. A dollar figure needs one measured `ready for QA` job | Creates or updates tests under `playwright_automation/` after the gates in `ARCHITECTURE.md` section 3. Heal opens a review pull request when an assertion is stale | Self-healing locators, LLM visual triage, laptop runs, and an always-on generator. Those were not run and are not proposed |
 | Argos | Free tier 5k screenshots/month, then about $100/month at 35k | Screenshot review UI | Not adopted. Revisit only if local screenshot review time exceeds that fee |
 | Chromatic | Free tier 5k snapshots/month (Chrome only), then about $179/month at 35k | Storybook-native review, TurboSnap | Not adopted. Same revisit rule. Chrome-only on the free tier |
 
@@ -67,6 +68,18 @@ specs/<slug>.md  (DRAFT → QA → READY)
 Export the master sheet to `playwright_automation/.agent/master-sheet.csv` or set `MASTER_SHEET_CSV`. The Google MCP steps are in the QA Master Sheet section below.
 
 Set `PLAYWRIGHT_SCOPE_PARENTS=1` to include every component that uses a changed one, from `reverseImpact` in the component graph. Pull-request CI and the QA workflow both set it. There is no cap unless `PLAYWRIGHT_PARENT_CAP` is set. Compose children are listed on the scope and are not added to the run.
+
+## What was tried
+
+The order below is what was run before a method was kept. Counts from the November logs live in `SPIKE-REPORT-1449.md`. Current scope and coverage live in `ARCHITECTURE.md`.
+
+| When | What happened | What we kept |
+| --- | --- | --- |
+| Before any suite | Jest, the default-state accessibility workflow, the QA sheet, Storybook `play`, Chromatic, Argos, and Playwright were compared | Jest (`npm test`) and `a11y-check.yml` stay. Chromatic and Argos stay the priced screenshot alternatives in the cost table |
+| 10 Nov 2026 | Playwright on the Storybook iframe was run for Logo and Switch. Storybook `play` was dropped so public docs stay free of test code | Playwright against Storybook is the browser check |
+| 20 Nov 2026 | The same suite was run again on the dev server and on a static Storybook build. A Navbar axe flake was traced to a remote avatar and fixed with a local image stand-in | Chromium on a static build is the CI path |
+| Spike, after that | Heal updated a stale Navbar label on spike pull requests #16 and #19 and opened a review pull request. App menu gained its own suite. An always-on generator was added and never run on a real pull request | Heal is a reviewed side pull request. The generator is removed. Cursor CLI runs only from GitHub Actions on Composer 2.5 |
+| Still open | `ready for QA` creating a suite for a component that has no tests has not been run once | Warning only, until that run is read. See `ARCHITECTURE.md` section 5 |
 
 ## Day to day
 
