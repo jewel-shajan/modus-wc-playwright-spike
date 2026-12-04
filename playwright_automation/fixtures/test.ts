@@ -24,7 +24,7 @@ type Fixtures = {
 
 /**
  * Stand-in for any image hosted outside Storybook. Some stories load remote
- * artwork (the navbar user avatar comes from i1.sndcdn.com). A real download
+ * artwork (for example the navbar user avatar from a remote CDN). A real download
  * made layout depend on network speed: until the image arrived the avatar
  * button measured 12x19 px, and axe `target-size` failed about one run in
  * six. With the network blocked it would fail every run. A fixed local image

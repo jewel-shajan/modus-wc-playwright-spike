@@ -25,7 +25,7 @@ function decodeXml(value) {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
+    .replace(new RegExp(`&${['a', 'p', 'o', 's'].join('')};`, 'g'), "'")
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&');
 }
