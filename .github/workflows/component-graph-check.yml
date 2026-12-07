@@ -10,7 +10,8 @@ on:
       - 'scripts/generate-component-graph.mjs'
       - 'scripts/generate-component-graph.spec.mjs'
       - '.github/workflows/component-graph-check.yml'
-  # After a merge to main, publish a fresh graph. No PR and no author steps.
+  # After a merge to main, regenerate and upload a workflow artifact.
+  # Playwright/QA read the in-run file after `npm run build:graph` (not Git).
   push:
     branches:
       - 'main'
@@ -46,18 +47,12 @@ jobs:
       - name: Run graph generator unit tests
         run: node --test scripts/generate-component-graph.spec.mjs
 
-  # Regenerates the graph on main merges and uploads a workflow artifact.
-  # Playwright/QA read the in-run file after `npm run build:graph` (not the
-  # committed copy). Optional legacy publish to the `component-graph` branch is
-  # only for docs/component-graph/index.html when COMPONENT_GRAPH_PUBLISH_BRANCH=true.
   publish:
-    name: Publish component graph
+    name: Upload component graph artifact
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     concurrency:
-      group: component-graph-publish
+      group: component-graph-artifact
       cancel-in-progress: false
 
     steps:
@@ -85,22 +80,3 @@ jobs:
           path: |
             docs/component-graph/component-graph.json
             docs/component-graph/component-graph.mmd
-
-      - name: Publish graph to component-graph branch (legacy viewer)
-        if: vars.COMPONENT_GRAPH_PUBLISH_BRANCH == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.BOT_PAT }}
-        run: |
-          if [ -z "${GH_TOKEN}" ]; then
-            echo '::warning::COMPONENT_GRAPH_PUBLISH_BRANCH is true but BOT_PAT is unset — skipping branch publish.'
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/component-graph/component-graph.json docs/component-graph/component-graph.mmd
-          git checkout -B component-graph
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: Refresh component dependency graph"
-          fi
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          git push origin component-graph --force
