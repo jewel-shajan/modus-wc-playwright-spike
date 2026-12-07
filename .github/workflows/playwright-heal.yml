@@ -219,7 +219,6 @@ jobs:
           {
             "permissions": {
               "allow": [
-                "Shell(git)",
                 "Read(src/**)",
                 "Read(playwright_automation/**)",
                 "Write(playwright_automation/tests/**)",
@@ -231,9 +230,7 @@ jobs:
               ],
               "deny": [
                 "WebFetch(*)",
-                "Shell(git:push)",
-                "Shell(git:commit)",
-                "Shell(rm)",
+                "Shell(*)",
                 "Write(.github/**)",
                 "Write(src/**)",
                 "Write(package.json)",

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "agent:scope": "tsx scripts/resolve-scope.ts",
+    "agent:scaffold-missing": "tsx scripts/scaffold-component-tests.ts",
     "agent:plan": "tsx scripts/build-plan.ts",
     "agent:audit": "tsx scripts/coverage-audit.ts",
     "agent:apply": "tsx scripts/apply-plan.ts",

@@ -48,6 +48,8 @@ jobs:
 
       - name: Playwright AST guards and unit tests
         working-directory: playwright_automation
+        env:
+          VALIDATE_KNOWN_DEFECT_ISSUES: '1'
         run: npm run test:unit
 
       - name: Build components
@@ -74,6 +76,7 @@ jobs:
           # A change to a child (Logo) also runs every component that uses it
           # (reverseImpact in docs/component-graph/component-graph.json).
           PLAYWRIGHT_SCOPE_PARENTS: '1'
+          PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS: '1'
         run: npm run agent:scope
 
       - name: Run tests
@@ -97,6 +100,15 @@ jobs:
           METRICS_RUNNER: playwright
           METRICS_DURATION_MS: ${{ steps.playwright_tests.outputs.duration_ms }}
         run: npm run metrics:collect -- --run-kind "$METRICS_RUN_KIND" --runner "$METRICS_RUNNER" --duration-ms "$METRICS_DURATION_MS"
+
+      - name: Upload Playwright metrics log
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: playwright-metrics-${{ matrix.browser }}
+          path: playwright_automation/.agent/metrics.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Upload report
         if: always()

@@ -46,9 +46,10 @@ jobs:
       - name: Run graph generator unit tests
         run: node --test scripts/generate-component-graph.spec.mjs
 
-  # Main is protected, so this never pushes to main. It force-pushes generated
-  # JSON/Mermaid to the unprotected `component-graph` branch. QA should read
-  # that branch (or the workflow artifact). Feature PRs do nothing.
+  # Regenerates the graph on main merges and uploads a workflow artifact.
+  # Playwright/QA read the in-run file after `npm run build:graph` (not the
+  # committed copy). Optional legacy publish to the `component-graph` branch is
+  # only for docs/component-graph/index.html when COMPONENT_GRAPH_PUBLISH_BRANCH=true.
   publish:
     name: Publish component graph
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -85,13 +86,14 @@ jobs:
             docs/component-graph/component-graph.json
             docs/component-graph/component-graph.mmd
 
-      - name: Publish graph to component-graph branch
+      - name: Publish graph to component-graph branch (legacy viewer)
+        if: vars.COMPONENT_GRAPH_PUBLISH_BRANCH == 'true'
         env:
           GH_TOKEN: ${{ secrets.BOT_PAT }}
         run: |
           if [ -z "${GH_TOKEN}" ]; then
-            echo '::error::BOT_PAT is required to publish the graph branch (main is protected).'
-            exit 1
+            echo '::warning::COMPONENT_GRAPH_PUBLISH_BRANCH is true but BOT_PAT is unset — skipping branch publish.'
+            exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

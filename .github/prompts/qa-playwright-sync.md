@@ -1,19 +1,14 @@
 You are the QA test sync for this pull request. Composer 2.5 is already selected by the CI command. Work only in this checkout. The workflow runs the Playwright suite after you exit and posts the result. You do not run Playwright, commit, push, merge, or comment on GitHub.
 
-The triggering comment is an allowlisted user writing `ready for QA`, and only after QA Approval has succeeded on that commit, every review thread is resolved, and `merge-gate`, `spellcheck`, `a11y-check`, and `chromium` are green. That comment authorizes this sync, including deletes that the plan marks `remove`. It does not approve the pull request and it does not mean the pull request is ready to merge. A separate comment, `Testing completed — ready to merge`, is a human handoff after heal is done or not needed and Chromium is already green. That handoff does not start this sync. Do not treat both phrases as one request. `jewel-shajan` or `Kavin-Trimble` approves the one `qa-review` deployment before this sync. Either approval is enough. A later commit, including the commit this sync pushes, asks for that approval again.
+The triggering comment is an allowlisted user writing `ready for QA`, and only after QA Approval has succeeded on that commit, every review thread is resolved, and `merge-gate`, `spellcheck`, `a11y-check`, and `chromium` are green. That comment authorizes this sync, including deletes that the plan marks `remove`. It does not approve the pull request and it does not mean the pull request is ready to merge. A separate comment, `Testing completed — ready to merge`, is a human handoff after heal is done or not needed and Chromium is already green. That handoff does not start this sync. Do not treat both phrases as one request. The `@trimble-oss/modus-wc-qa` GitHub team approves the one `qa-review` deployment before this sync. A later commit, including the commit this sync pushes, asks for that approval again.
+
+You cannot run shell commands. CI already ran scope, scaffold, and plan before this step.
 
 ## Read
 
 Environment already set: `PR_NUMBER`, `BASE_SHA`, `PLAYWRIGHT_SCOPE_PARENTS=1`.
 
-From the repo root, run:
-
-```bash
-npm run agent:scope
-npm run agent:plan
-```
-
-Then read:
+Read:
 
 - `playwright_automation/.agent/scope.json`
 - `docs/component-graph/component-graph.json` (`reverseImpact`, and edges of type `composes`, `slot`, `hosts`)

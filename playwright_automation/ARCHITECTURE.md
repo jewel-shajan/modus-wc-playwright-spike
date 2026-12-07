@@ -86,7 +86,7 @@ Do not put both phrases in one comment. The QA job refuses that mix.
 | A suite written from no test folder | Switch and Logo started with no Playwright files. Both suites were created with this method and passed on Chromium, including a rerun on a static Storybook build | One GitHub `ready for QA` comment run read before that status is required |
 | Required merge check for the whole library | — | The rule in section 5, then branch protection |
 
-Heal cannot hide a failure. It is not allowed to add skip, fixme, or an expected-fail marker. It tries once per commit. The update lands on a branch named `playwright-heal/<pull-request>-<commit>`, and `jewel-shajan` or `Kavin-Trimble` reviews it.
+Heal cannot hide a failure. It is not allowed to add skip, fixme, or an expected-fail marker. It tries once per commit. The update lands on a branch named `playwright-heal/<pull-request>-<commit>`, and `@trimble-oss/modus-wc-qa` reviews it.
 
 ## 5. Decisions for this review
 
@@ -342,7 +342,7 @@ The Logo total includes three host checks in `logo/hosts.spec.ts` and its perfor
 | --- | --- |
 | Rendering | Logo and Switch render on the canvas, inside a shadow parent, and on the autodocs page. Navbar renders the embedded logo, the main-menu slot, and the profile avatar |
 | Properties | Logo: name, emblem, alt text, viewBoxes, and the emblem through Controls. Switch: size `lg`, label, checked, unchecked, indeterminate, disabled, value through Controls. Navbar: logo name, condensed mode, and each visibility flag, with condensed through Controls |
-| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss is recorded with `test.fail` until the component emits. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
+| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss uses `expectKnownDefect` until the component emits. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
 | Accessibility | Axe on all six themes for Logo, Switch (enabled and disabled), and Navbar. ARIA snapshots for Logo (`img`) and Switch (`switch`). Focus outline on Switch |
 | Theme and shadow | Logo fill tokens. Switch radius token read from the stylesheet that declares it. Theme attribute crosses into the shadow wrapper for Logo and Switch |
 | Docs | Show code contains the component tag for Logo and Switch, and matches the canvas |
@@ -409,7 +409,7 @@ Workflow: `playwright-heal.yml`. Prompt: `.github/prompts/playwright-heal.md`.
 | Decide | Reads the Chromium JUnit report. A functional failure can be healed once. A missing report, a fork, a performance-only failure, or a commit already titled `test: heal Playwright failures` stops here |
 | Heal | Cursor may edit test folders only. It updates a test when this pull request made the old assertion wrong (a renamed label, a renamed story, an intentional behavior change). A test that still describes the correct behavior is left as it is |
 | Verify | Applies that patch with no secrets, typechecks, and reruns the changed spec files |
-| Publish | Opens a review pull request on `playwright-heal/<pull-request>-<commit>`. It does not push onto the feature branch. `jewel-shajan` or `Kavin-Trimble` reviews it |
+| Publish | Opens a review pull request on `playwright-heal/<pull-request>-<commit>`. It does not push onto the feature branch. `@trimble-oss/modus-wc-qa` reviews it |
 
 The agent must not add `test.skip`, `test.fixme`, or `test.fail`. If it names a file and does not save it, publish fails. If it changes nothing because the failure is a product bug, the heal status is a failure and Chromium stays red.
 
@@ -422,7 +422,7 @@ Workflow: `qa-playwright-cursor.yml`. Prompt: `.github/prompts/qa-playwright-syn
 It starts only when all of these are true:
 
 - The comment is exactly the QA request, from a login in `QA_REQUEST_LOGINS` (or `QA_GITHUB_LOGINS`).
-- `qa-approval` has succeeded on that commit. That is the `qa-review` environment. `jewel-shajan` or `Kavin-Trimble` approves. Either is enough.
+- `qa-approval` has succeeded on that commit. That is the `qa-review` environment. `@trimble-oss/modus-wc-qa` approves.
 - Every review thread is resolved.
 - `merge-gate`, `spellcheck`, `a11y-check`, and `chromium` are green.
 
@@ -467,7 +467,7 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | `QA_REQUEST_LOGINS` | Who may comment `ready for QA` |
 | `BOT_PAT` | Optional. Push token for healed tests and for QA sync. Without it the default token is used, and that push does not start other workflows |
 | `MASTER_SHEET_CSV` | Optional. QA master sheet. Gitignored. Without it the plan uses tests on disk or the three starter rows |
-| `qa-review` environment | Approval from `jewel-shajan` or `Kavin-Trimble` before test generation |
+| `qa-review` environment | Approval from `@trimble-oss/modus-wc-qa` before test generation |
 
 Jest, the root accessibility workflow, and the framework integration builds stay where they are. This package does not replace them. On the spike, the Angular, React, and Vue jobs inside merge-gate are skipped because they need Trimble package tokens.
 
@@ -570,15 +570,15 @@ Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull
 
 | # | Topic | Outcome |
 | --- | --- | --- |
-| 1 | Component graph in CI | `build:ci` → `build:graph` before scope in Playwright + QA verify/sync; viewer still uses `component-graph` branch on `main` |
-| 2 | Known defects & AST guard | `fixtures/known-defect.ts`; `npm run test:guards` (single TypeScript AST scan) |
-| 3 | Governance / CODEOWNERS | `@trimble-oss/modus-wc-qa` on prompts, workflows, `playwright_automation/` |
-| 4 | Metrics & §16 | `scripts/collect-metrics.mjs`; `.agent/metrics.jsonl` |
-| 5 | Sequencing | Runner-independent hardening first — [DECISION_RECORD.md](DECISION_RECORD.md) |
-| 6 | Switch Playwright vs Vitest | `vitest/switch.stencil.spec.ts` + `SWITCH-RUNNER-COMPARISON.md`; no Stencil Puppeteer e2e |
-| 7 | Decision record | [DECISION_RECORD.md](DECISION_RECORD.md) linked from this file |
-| 8 | Agent security / spend | Deny `WebFetch`; drop `actions: write` on sync; spend-capped API key (documented) |
-| 9 | Label gates | PR labels `ready-for-qa` and `playwright-heal` required |
-| 10 | Scope & stories | Tests only under `playwright_automation/`; `*.stories.ts` stay docs; scope uses in-run `reverseImpact` |
+| 1 | Agent permissions | Sync/heal agent allowlists are read/write paths only (`Shell(*)` denied); agent step has no `GH_TOKEN`; spend-capped `CURSOR_API_KEY` |
+| 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION_RECORD.md](DECISION_RECORD.md)) |
+| 3 | New components | PR fails when a new `modus-wc-*` folder has no tests (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`); changed components warn; `npm run agent:scaffold-missing` uses CEM |
+| 4 | Committed graph | CI runs `build:ci` → `build:graph` before scope; automations read the in-run JSON; branch publish optional (`COMPONENT_GRAPH_PUBLISH_BRANCH`) for the HTML viewer only |
+| 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md); no new Stencil Puppeteer e2e |
+| 6 | Known defects | `fixtures/known-defect.ts`; AST guard over `playwright_automation/`; CI validates issue refs when set |
+| 7 | Governance | `qa-review` team approvals; CODEOWNERS on prompts, workflows, agent config, Playwright paths |
+| 8 | Metrics | Five metrics in §16; `metrics.jsonl` + CI artifact |
+| 9 | Documentation | This file + one-page [DECISION_RECORD.md](DECISION_RECORD.md) (replaces long external doc) |
+| 10 | Sequencing | Security/graph/labels before runner-specific expansion ([DECISION_RECORD.md](DECISION_RECORD.md)) |
 
 **Test target boundaries.** `reverseImpact` lists runtime parents (`composes`, `slot`, `hosts`). Storybook-only edges do not expand CI scope. Framework integration packages are out of scope for this suite.

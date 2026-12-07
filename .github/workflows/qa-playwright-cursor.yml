@@ -5,8 +5,8 @@ name: QA Playwright
 # is resolved, and required CI is already green. Cursor CLI syncs graph-scoped
 # Playwright cases, this workflow runs them, and posts the result.
 # It does not approve and it does not merge. QA Approval is the earlier check:
-# jewel-shajan or Kavin-Trimble approves the qa-review environment, and a new
-# commit asks for that one approval again.
+# @trimble-oss/modus-wc-qa approves the qa-review environment, and a new commit
+# asks for that one approval again.
 #
 # Three jobs keep privileges apart:
 # - sync: runs the Cursor CLI with CURSOR_API_KEY and a read-only token. It
@@ -361,11 +361,6 @@ jobs:
           {
             "permissions": {
               "allow": [
-                "Shell(npm)",
-                "Shell(npx)",
-                "Shell(node)",
-                "Shell(git)",
-                "Shell(gh)",
                 "Read(src/**)",
                 "Read(docs/**)",
                 "Read(playwright_automation/**)",
@@ -378,13 +373,7 @@ jobs:
               ],
               "deny": [
                 "WebFetch(*)",
-                "Shell(git:push)",
-                "Shell(git:commit)",
-                "Shell(gh:pr:merge)",
-                "Shell(gh:pr:comment)",
-                "Shell(gh:pr:review)",
-                "Shell(gh:pr:close)",
-                "Shell(rm)",
+                "Shell(*)",
                 "Write(.github/**)",
                 "Write(src/**)",
                 "Write(package.json)",
@@ -395,6 +384,17 @@ jobs:
             }
           }
           EOF
+
+      - name: Precompute scope, plan, and test skeletons
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          PR_NUMBER: ${{ github.event.issue.number }}
+          BASE_SHA: origin/${{ steps.gate.outputs.base_ref }}
+          PLAYWRIGHT_SCOPE_PARENTS: '1'
+        run: |
+          npm run agent:scope --prefix playwright_automation
+          npm run agent:scaffold-missing --prefix playwright_automation
+          npm run agent:plan --prefix playwright_automation
 
       - name: Load sync prompt from the default branch
         id: prompt
@@ -411,12 +411,12 @@ jobs:
         continue-on-error: true
         env:
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
-          GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.issue.number }}
           BASE_SHA: origin/${{ steps.gate.outputs.base_ref }}
           PLAYWRIGHT_SCOPE_PARENTS: '1'
         run: |
           set -o pipefail
+          unset GH_TOKEN GITHUB_TOKEN || true
           mkdir -p "$RUNNER_TEMP/qa-sync"
           agent --version
           agent status || true

@@ -4,7 +4,7 @@
 
 Local Playwright against Storybook is the V1 path for component UI tests. Switch, Logo, Navbar, and Table are green on Chromium. PRs can **scope** runs and **plan** create/update/delete via graph + issue + master sheet, with QA `READY` before mechanical apply.
 
-The suite lists **126** functional tests per browser and **5** performance tests. The functional specs this change touched passed on the dev server, including the Controls checks, and the 5 performance tests passed on one worker. Intentional `test.fail` markers for this spike are listed in `ARCHITECTURE.md` section 6.
+The suite size is reported by `npx playwright test --list` (Switch alone lists **37** Chromium tests as of the runner comparison). Five performance tests run in the `chromium-perf` project. Known product defects use `annotateKnownDefect` / `expectKnownDefect` in `fixtures/known-defect.ts` (see `ARCHITECTURE.md` section 6).
 
 ## Review packet
 
@@ -36,7 +36,8 @@ specs/<slug>.md  (DRAFT → QA → READY)
 
 | Command | What it does |
 | --- | --- |
-| `npm run agent:scope` | Writes `.agent/scope.json`; lists runnable slugs and every changed component that has no test folder |
+| `npm run agent:scope` | Writes `.agent/scope.json`; lists runnable slugs; **fails PR CI** when a newly added component has no test folder |
+| `npm run agent:scaffold-missing` | Creates page/spec skeletons from `src/custom-elements.json` for tags in `newComponentWithoutTests` |
 | `npm run agent:plan` | Writes `specs/<slug>.md` per changed component. Existing tests become `keep` rows when the master sheet is absent |
 | `npm run agent:audit -- modus-wc-switch` | Plan vs existing tests. A test matches a plan row by its `tc` annotation or its exact title. A skipped stub does not count as implemented |
 | `npm run agent:apply -- --write modus-wc-switch` | Deletes `remove` ids (matched in the test title or options, never the body, using the TypeScript parser); adds `test.fixme` stubs for `add` |
@@ -130,7 +131,7 @@ A new component copies `pages/<name>.page.ts` and the spec files under `tests/co
 - Prefer role locators (`getByRole`) and web-first assertions (`toBeChecked`, `toHaveAccessibleName`, `toMatchAriaSnapshot`) over CSS selectors and `evaluate`. A CSS selector is fine when the class is the thing under test.
 - Record a scenario id in test metadata, not the title: `{ annotation: { type: 'tc', description: 'LOGO-PROPS-8' } }`. `agent:plan` and `agent:audit` read it.
 - Axe runs with the WCAG 2.0, 2.1, and 2.2 A and AA tags (`WCAG` in `fixtures/a11y.ts`) on all six themes (`MODUS_THEMES` in `fixtures/themes.ts`).
-- A test that has to fail until a product fix lands uses `test.fail(true, reason)`. The suite stays green and turns red when the fix arrives, which is the cue to delete the line. See `ARCHITECTURE.md` section 6.
+- A test that has to fail until a product fix lands registers in `fixtures/known-defect.ts` and uses `annotateKnownDefect` + `expectKnownDefect`. The suite stays green and turns red when the fix arrives. See `ARCHITECTURE.md` section 6.
 
 ## What the suite checks
 
@@ -140,7 +141,7 @@ Logo: default, custom size classes, shadow host, docs page, `name` / `emblem` / 
 
 Navbar: the embedded logo, each button visibility flag, condensed mode, the `main-menu`, `notifications` and `apps` slots (opening, closing, and the events they emit), the user card with sign-out and My Trimble, search, the Help and AI buttons, and axe on six themes. Table: density, hover and `selectable`, sorting with `aria-sort`, row selection, pagination, sub-row expansion, and axe on six themes. Neither has CSS, shadow-DOM, show-code or performance specs yet.
 
-Known issue: a sorted Table header (`<th role="button" aria-sort>`) fails axe with `aria-allowed-attr`. A `test.fail` test records it.
+Known issue: a sorted Table header (`<th role="button" aria-sort>`) fails axe with `aria-allowed-attr`. It is recorded as `table-sorted-header-axe` in the known-defect registry.
 
 ## Layout
 

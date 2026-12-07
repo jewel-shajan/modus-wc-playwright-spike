@@ -78,6 +78,55 @@ export function loadChangedFilePaths(): string[] {
   return withoutGeneratedNoise([...paths]);
 }
 
+/** Paths added in the diff against `BASE_SHA` (not renamed copies). */
+export function loadAddedFilePaths(): string[] {
+  const pr = prNumberFromEnv();
+  if (pr) {
+    try {
+      return withoutGeneratedNoise(
+        run('gh', ['pr', 'diff', pr, '--name-only', '--diff-filter=A'])
+          .split(/\r?\n/)
+          .filter(Boolean)
+      );
+    } catch (error) {
+      console.warn(
+        `gh pr diff ${pr} --diff-filter=A failed, falling back to git: ${errorText(error)}`
+      );
+    }
+  }
+
+  const base = safeRef(process.env.BASE_SHA ?? 'origin/main');
+  try {
+    return withoutGeneratedNoise(
+      run('git', ['diff', '--diff-filter=A', '--name-only', `${base}...HEAD`])
+        .split(/\r?\n/)
+        .filter(Boolean)
+    );
+  } catch (error) {
+    console.warn(`git diff --diff-filter=A failed: ${errorText(error)}`);
+    return [];
+  }
+}
+
+const NEW_COMPONENT_DIR =
+  /^src\/components\/(modus-wc-[a-z0-9-]+)\/[^/]+$/;
+
+/**
+ * Tags whose component directory first appears in this diff (new `modus-wc-*`
+ * folder). Used to fail PR checks when `tests/components/<slug>/` is missing.
+ */
+export function newlyAddedComponentTags(): string[] {
+  const tags = new Set<string>();
+  for (const filePath of loadAddedFilePaths()) {
+    const normalized = filePath.replace(/\\/g, '/');
+    const match = NEW_COMPONENT_DIR.exec(normalized);
+    if (match) {
+      tags.add(match[1]);
+    }
+  }
+  return [...tags].sort();
+}
+
 /**
  * Files that can change how any component renders or how any spec behaves. A
  * diff that touches one of them cannot be scoped to the components under
