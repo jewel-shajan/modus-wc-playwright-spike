@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: playwright-${{ github.workflow }}-${{ github.ref }}
@@ -47,8 +46,15 @@ jobs:
         working-directory: playwright_automation
         run: npm run typecheck
 
+      - name: Playwright AST guards and unit tests
+        working-directory: playwright_automation
+        run: npm run test:unit
+
       - name: Build components
         run: npm run build:ci
+
+      - name: Regenerate component graph
+        run: npm run build:graph
 
       # The suite serves this static build in CI (see playwright.config.ts).
       # Calling storybook directly skips the lint step that storybook:build
@@ -71,13 +77,26 @@ jobs:
         run: npm run agent:scope
 
       - name: Run tests
+        id: playwright_tests
         working-directory: playwright_automation
         run: |
+          start=$(date +%s%3N)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             npm run test:scoped -- --project=${{ matrix.browser }}
           else
             npx playwright test --project=${{ matrix.browser }}
           fi
+          end=$(date +%s%3N)
+          echo "duration_ms=$((end - start))" >> "$GITHUB_OUTPUT"
+
+      - name: Record Playwright metrics
+        if: always() && steps.playwright_tests.outcome != 'skipped'
+        working-directory: playwright_automation
+        env:
+          METRICS_RUN_KIND: ci-${{ github.event_name }}
+          METRICS_RUNNER: playwright
+          METRICS_DURATION_MS: ${{ steps.playwright_tests.outputs.duration_ms }}
+        run: npm run metrics:collect -- --run-kind "$METRICS_RUN_KIND" --runner "$METRICS_RUNNER" --duration-ms "$METRICS_DURATION_MS"
 
       - name: Upload report
         if: always()

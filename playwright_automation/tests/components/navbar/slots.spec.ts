@@ -1,4 +1,8 @@
 import { expectHostEvent } from '../../../assertions/events.js';
+import {
+  annotateKnownDefect,
+  expectKnownDefect,
+} from '../../../fixtures/known-defect.js';
 import { expect, tc, test } from '../../../fixtures/test.js';
 
 /**
@@ -49,15 +53,12 @@ test.describe('Navbar slots', () => {
 
   test(
     'should close the main-menu slot and emit mainMenuOpenChange when the page outside the drawer is clicked',
-    tc('navbar-slots-3'),
+    {
+      ...tc('navbar-slots-3'),
+      ...annotateKnownDefect('navbar-main-menu-outside-dismiss'),
+    },
     async ({ navbarPage, page }) => {
-      // User menu outside click emits `userMenuOpenChange`; main menu does not
-      // emit `mainMenuOpenChange` for the same story (see interactions.spec).
-      // Remove this line when the document click handler dismisses the drawer.
-      test.fail(
-        true,
-        'Outside click does not emit mainMenuOpenChange while the main-menu drawer is open'
-      );
+      expectKnownDefect('navbar-main-menu-outside-dismiss');
 
       await navbarPage.gotoDefault();
       await navbarPage.buttonFor('mainMenu').click();

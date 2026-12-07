@@ -8,7 +8,7 @@ The suite lists **126** functional tests per browser and **5** performance tests
 
 ## Review packet
 
-Part B (trial, cost, commands): [ARCHITECTURE.md](ARCHITECTURE.md) sections 15–17. Add tests: section 11; all-component plan: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
+Part B (trial, cost, metrics, commands): [ARCHITECTURE.md](ARCHITECTURE.md) sections 15–18. Decisions: [DECISION_RECORD.md](DECISION_RECORD.md). Add tests: section 11; rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
 
 ## Limits (why this is not a full Go)
 

@@ -3,7 +3,7 @@
 **Audience:** component owners, QA, and anyone deciding whether this becomes a required check.  
 **Package:** `playwright_automation/` in the Modus Web Components repository.  
 **Where it has been exercised:** the spike repository `jewel-shajan/modus-wc-playwright-spike`. It is not yet a required check on Trimble `main`.  
-**How to read this:** sections 1–8 are the decision. Sections 9–14 are the design. Sections 15–17 are the trial order, cost, and commands. A phased plan to cover all 57 components is in [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md). Share this file.
+**How to read this:** sections 1–8 are the decision. Sections 9–14 are the design. Sections 15–18 are trial order, cost, metrics, and architecture-review outcomes. One-page decisions: [DECISION_RECORD.md](DECISION_RECORD.md). Rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
 
 ## 1. Decision of the spike
 
@@ -109,12 +109,13 @@ On Chromium the spike suites are Logo, Switch, Navbar, and App menu. Counts are 
 
 Logo also checks that it paints inside Navbar and App menu (`tests/components/logo/hosts.spec.ts`). App menu has its own folder under `tests/components/app-menu/`.
 
-Two known product defects on these components are recorded with `test.fail`, so the suite stays green and turns red when the component is fixed:
+Known product defects use `annotateKnownDefect` / `expectKnownDefect` in `fixtures/known-defect.ts` (issue ref + owner). The AST guard rejects raw `test.skip`, `test.fixme`, or `test.fail` in specs.
 
-- The Navbar main menu does not emit `mainMenuOpenChange` on outside dismiss.
-- The App menu list layout fails axe because of nested menu roles.
+- Navbar: main menu outside dismiss (`mainMenuOpenChange`).
+- App menu: list layout axe (nested menu roles).
+- Table: sorted header axe (`aria-allowed-attr`).
 
-Each marker should keep an owner. Adding another one should be a decision, not a habit.
+Replace `issue: …#0` placeholders with real GitHub issues before required-check promotion.
 
 This package does not check right-to-left layout, reduced motion, or the React, Angular, and Vue wrappers.
 
@@ -122,7 +123,7 @@ This package does not check right-to-left layout, reduced motion, or the React, 
 
 | Control | What it protects |
 | --- | --- |
-| QA approval before `ready for QA` | `jewel-shajan` or `Kavin-Trimble` approves the `qa-review` environment. A new commit asks for that approval again |
+| QA approval before `ready for QA` | `@trimble-oss/modus-wc-qa` approves the `qa-review` environment. PR must carry the `ready-for-qa` label. A new commit asks for approval again |
 | Allowlist | Only the logins in `QA_REQUEST_LOGINS` can start test generation |
 | Spelling | `spellcheck.yml` runs cspell on changed files incrementally. Playwright sources under `playwright_automation/` are included. Unknown tokens fail the pull request |
 | Separate jobs | The job that runs Cursor cannot push. The job that runs the new tests has no secrets. The job that pushes does not run the tests |
@@ -139,7 +140,7 @@ On the spike, the Angular, React, and Vue integration jobs inside merge-gate are
 2. Accept heal as a reviewed side pull request, and leave a real product failure red.
 3. Choose the merge rule for a component that still has no tests (section 5, first row).
 4. Agree that generated tests are read by a person before the pull request merges, until a second proof says otherwise.
-5. Treat every `test.fail` item in section 6 as a product bug with an owner, not as framework debt.
+5. Treat every known-defect entry in section 6 as a product bug with an owner and issue, not framework debt.
 
 Switch and Logo show that a suite can be written from no files. Navbar heal shows that a stale test can be updated without editing the feature branch. After items 3 and 4 are agreed, and one GitHub `ready for QA` comment run has been read, this package can be proposed as a required check on Trimble `main`.
 
@@ -376,7 +377,7 @@ With no master sheet, the plan follows the tests already on disk. A component wi
 
 ### Recorded product defects
 
-These use `test.fail`, so the suite stays green and turns red when the component is fixed. The marker is then deleted.
+These use `expectKnownDefect` so the suite stays green and turns red when the component is fixed. Remove the registry entry when the issue closes.
 
 | Defect | File |
 | --- | --- |
@@ -461,7 +462,7 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | Storybook 8.6 at the repo root | Every test opens an iframe story. Local runs use the dev server. CI uses the static build |
 | `npm run build:ci` | Stencil build before Storybook can render |
 | `gh` and `GH_TOKEN` | Pull-request diff and linked issue for scope and plan |
-| `docs/component-graph/component-graph.json` | Which parents to run. Kept current by `build:graph` and `component-graph-check.yml` |
+| `docs/component-graph/component-graph.json` | Which parents to run. Playwright and QA workflows run `npm run build:ci` then `npm run build:graph` in CI (not a stale checkout). The `component-graph` branch is published on `main` merges for the HTML viewer only; automations read the in-run file |
 | `CURSOR_API_KEY` | Heal and `ready for QA` |
 | `QA_REQUEST_LOGINS` | Who may comment `ready for QA` |
 | `BOT_PAT` | Optional. Push token for healed tests and for QA sync. Without it the default token is used, and that push does not start other workflows |
@@ -507,16 +508,29 @@ Read this after sections 1–8. Counts for the current suites are in section 11.
 
 Public `*.stories.ts` files stay documentation. Tests live in this package and open the iframe URL (`/iframe.html?id=...`).
 
-## 16. Cost and coverage
+## 16. Cost, metrics, and agent spend
 
 | Option | Cost | Covers | Does not cover |
 | --- | --- | --- | --- |
 | Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
+| Vitest + `newSpecPage` (Switch prototype) | Local/CI minutes | Fast markup and prop parity on leaf components | Storybook iframe, graph scope, heal |
 | `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
-| This package | $0 license. GitHub Actions minutes for `.github/workflows/playwright.yml` | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | Right-to-left layout, reduced motion, and the React, Angular, and Vue wrappers |
-| Cursor CLI, model Composer 2.5 (`ready for QA` and eligible heal) | $0 license. Tokens only when an allowlisted user comments `ready for QA`, or when Chromium fails in a way heal may update. GitHub Actions minutes are the run cost. A dollar figure needs one measured `ready for QA` job | Creates or updates tests under `playwright_automation/` after the gates in section 3. Heal opens a review pull request when an assertion is stale | Self-healing locators, LLM visual triage, laptop runs, and an always-on generator. Those were not run and are not proposed |
+| This package (Playwright) | $0 license; Actions minutes | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | RTL, reduced motion, framework wrappers |
+| Cursor CLI (Composer 2.5) | Spend-capped `CURSOR_API_KEY`; tokens on label + comment gates | `ready for QA` sync and labeled heal | Laptop runs; WebFetch denied in CLI config |
 
-`jewel-shajan` or `Kavin-Trimble` approves the `qa-review` environment before `ready for QA`. A later commit asks for that approval again.
+**Metrics collector:** `npm --prefix playwright_automation run metrics:collect` appends one JSON line to `playwright_automation/.agent/metrics.jsonl` (gitignored). It records pass rate, flakes, duration (time to green), heal outcome, reviewer rewrite share, and tokens when env vars are set.
+
+| Metric | Source | Keep agent sync / heal when |
+| --- | --- | --- |
+| Pass & flake rates | JUnit `reports/results.xml` | Pass rate ≥95% over 14 days; flakes &lt;1% |
+| Time to green | `METRICS_DURATION_MS` / CI step | PR Chromium ≤15 min p95 |
+| Heal PR outcomes | `HEAL_OUTCOME` env | ≥50% merged; edits &lt;20% lines |
+| Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
+| Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
+
+Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) (`npm run test:switch-comparison`).
+
+`@trimble-oss/modus-wc-qa` approves `qa-review` before `ready for QA`.
 
 ## 17. Day to day
 
@@ -551,3 +565,20 @@ npm run test:playwright
 ```
 
 Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull request is in section 10.
+
+## 18. Architecture review outcomes (10 items)
+
+| # | Topic | Outcome |
+| --- | --- | --- |
+| 1 | Component graph in CI | `build:ci` → `build:graph` before scope in Playwright + QA verify/sync; viewer still uses `component-graph` branch on `main` |
+| 2 | Known defects & AST guard | `fixtures/known-defect.ts`; `npm run test:guards` (single TypeScript AST scan) |
+| 3 | Governance / CODEOWNERS | `@trimble-oss/modus-wc-qa` on prompts, workflows, `playwright_automation/` |
+| 4 | Metrics & §16 | `scripts/collect-metrics.mjs`; `.agent/metrics.jsonl` |
+| 5 | Sequencing | Runner-independent hardening first — [DECISION_RECORD.md](DECISION_RECORD.md) |
+| 6 | Switch Playwright vs Vitest | `vitest/switch.stencil.spec.ts` + `SWITCH-RUNNER-COMPARISON.md`; no Stencil Puppeteer e2e |
+| 7 | Decision record | [DECISION_RECORD.md](DECISION_RECORD.md) linked from this file |
+| 8 | Agent security / spend | Deny `WebFetch`; drop `actions: write` on sync; spend-capped API key (documented) |
+| 9 | Label gates | PR labels `ready-for-qa` and `playwright-heal` required |
+| 10 | Scope & stories | Tests only under `playwright_automation/`; `*.stories.ts` stay docs; scope uses in-run `reverseImpact` |
+
+**Test target boundaries.** `reverseImpact` lists runtime parents (`composes`, `slot`, `hosts`). Storybook-only edges do not expand CI scope. Framework integration packages are out of scope for this suite.
