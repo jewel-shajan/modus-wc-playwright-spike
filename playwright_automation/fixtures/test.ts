@@ -4,6 +4,7 @@ import {
   type ConsoleMessage,
   type TestDetails,
 } from '@playwright/test';
+import { AppMenuPage } from '../pages/app-menu.page.js';
 import { LogoPage } from '../pages/logo.page.js';
 import { NavbarPage } from '../pages/navbar.page.js';
 import { SwitchPage } from '../pages/switch.page.js';
@@ -13,6 +14,7 @@ type Fixtures = {
   switchPage: SwitchPage;
   logoPage: LogoPage;
   navbarPage: NavbarPage;
+  appMenuPage: AppMenuPage;
   tablePage: TablePage;
   /** Fails the test on uncaught page errors and unexpected console errors. */
   pageGuard: void;
@@ -22,7 +24,7 @@ type Fixtures = {
 
 /**
  * Stand-in for any image hosted outside Storybook. Some stories load remote
- * artwork (the navbar user avatar comes from i1.sndcdn.com). A real download
+ * artwork (for example the navbar user avatar from a remote CDN). A real download
  * made layout depend on network speed: until the image arrived the avatar
  * button measured 12x19 px, and axe `target-size` failed about one run in
  * six. With the network blocked it would fail every run. A fixed local image
@@ -99,6 +101,7 @@ export const test = base.extend<Fixtures>({
   switchPage: async ({ page }, use) => use(new SwitchPage(page)),
   logoPage: async ({ page }, use) => use(new LogoPage(page)),
   navbarPage: async ({ page }, use) => use(new NavbarPage(page)),
+  appMenuPage: async ({ page }, use) => use(new AppMenuPage(page)),
   tablePage: async ({ page }, use) => use(new TablePage(page)),
 });
 

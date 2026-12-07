@@ -45,7 +45,7 @@ QA-graph: none | tag → dependents
 
 - New feature or variant: `QA-source` **must** be a URL, not `none`.
 - `QA-verify`: numbered scenarios QA must execute. Include hover/disabled/pressed when those states exist.
-- `QA-graph`: from [`docs/component-graph/component-graph.json`](../../../docs/component-graph/component-graph.json) `reverseImpact[<changed tag>]` (transitive runtime dependents on `main`; cap browser targets at 3). Empty → `none`.
+- `QA-graph`: from [`docs/component-graph/component-graph.json`](../../../docs/component-graph/component-graph.json) `reverseImpact[<changed tag>]` (every runtime dependent). Empty → `none`.
 
 After `/refine` or `qa-failed` repair: post **`QA-rerun: add` alone** on the PR conversation comment, plus updated `QA-*` fields **only when they changed**. **Never** include `Routing: qa-full` or `Routing: qa-skip` in that comment (label stacking starts a second QA run).
 

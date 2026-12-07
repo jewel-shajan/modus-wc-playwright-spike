@@ -5,8 +5,8 @@ name: QA Playwright
 # is resolved, and required CI is already green. Cursor CLI syncs graph-scoped
 # Playwright cases, this workflow runs them, and posts the result.
 # It does not approve and it does not merge. QA Approval is the earlier check:
-# jewel-shajan or Kavin-Trimble approves the qa-review environment, and a new
-# commit asks for that one approval again.
+# @trimble-oss/modus-wc-qa approves the qa-review environment, and a new commit
+# asks for that one approval again.
 #
 # Three jobs keep privileges apart:
 # - sync: runs the Cursor CLI with CURSOR_API_KEY and a read-only token. It
@@ -63,7 +63,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
-      actions: write
       checks: read
       contents: read
       pull-requests: read
@@ -166,6 +165,15 @@ jobs:
             echo "Could not read the pull request."
             report=true
             reason=metadata
+            finish
+          fi
+
+          label_names=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name]')
+          if ! printf '%s\n' "$label_names" | jq -e 'map(select(. == "ready-for-qa")) | length > 0' >/dev/null; then
+            echo "Pull request is missing the ready-for-qa label."
+            report=true
+            reason=missing-label
+            detail="Add the \`ready-for-qa\` label to this pull request, then comment \`ready for QA\` after gates are green."
             finish
           fi
 
@@ -315,11 +323,14 @@ jobs:
           node-version: ${{ vars.NODE_VERSION }}
           cache: npm
 
-      - name: Install Playwright package
+      - name: Install dependencies and component graph
         id: deps
         if: steps.gate.outputs.proceed == 'true'
         run: |
           unset GH_TOKEN GITHUB_TOKEN NODE_AUTH_TOKEN || true
+          npm ci
+          npm run build:ci
+          npm run build:graph
           npm ci --prefix playwright_automation
 
       - name: Restore master sheet
@@ -350,11 +361,6 @@ jobs:
           {
             "permissions": {
               "allow": [
-                "Shell(npm)",
-                "Shell(npx)",
-                "Shell(node)",
-                "Shell(git)",
-                "Shell(gh)",
                 "Read(src/**)",
                 "Read(docs/**)",
                 "Read(playwright_automation/**)",
@@ -366,13 +372,8 @@ jobs:
                 "Write(playwright_automation/.agent/**)"
               ],
               "deny": [
-                "Shell(git:push)",
-                "Shell(git:commit)",
-                "Shell(gh:pr:merge)",
-                "Shell(gh:pr:comment)",
-                "Shell(gh:pr:review)",
-                "Shell(gh:pr:close)",
-                "Shell(rm)",
+                "WebFetch(*)",
+                "Shell(*)",
                 "Write(.github/**)",
                 "Write(src/**)",
                 "Write(package.json)",
@@ -383,6 +384,17 @@ jobs:
             }
           }
           EOF
+
+      - name: Precompute scope, plan, and test skeletons
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          PR_NUMBER: ${{ github.event.issue.number }}
+          BASE_SHA: origin/${{ steps.gate.outputs.base_ref }}
+          PLAYWRIGHT_SCOPE_PARENTS: '1'
+        run: |
+          npm run agent:scope --prefix playwright_automation
+          npm run agent:scaffold-missing --prefix playwright_automation
+          npm run agent:plan --prefix playwright_automation
 
       - name: Load sync prompt from the default branch
         id: prompt
@@ -399,12 +411,12 @@ jobs:
         continue-on-error: true
         env:
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
-          GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.issue.number }}
           BASE_SHA: origin/${{ steps.gate.outputs.base_ref }}
           PLAYWRIGHT_SCOPE_PARENTS: '1'
         run: |
           set -o pipefail
+          unset GH_TOKEN GITHUB_TOKEN || true
           mkdir -p "$RUNNER_TEMP/qa-sync"
           agent --version
           agent status || true
@@ -553,6 +565,7 @@ jobs:
           npm ci
           npm ci --prefix playwright_automation
           npm run build:ci
+          npm run build:graph
           npx storybook build
           npm --prefix playwright_automation exec playwright install --with-deps chromium
 

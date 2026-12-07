@@ -61,6 +61,8 @@ playwright_automation/playwright/.cache/
 playwright_automation/.agent/master-sheet.csv
 playwright_automation/.agent/scope.json
 playwright_automation/.agent/qa-sync-notes.md
+playwright_automation/.agent/metrics.jsonl
+playwright_automation/.agent/switch-runner-comparison.json
 playwright_automation/.agent/ci-sync/
 qa-sync-upload/
 

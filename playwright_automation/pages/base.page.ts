@@ -14,8 +14,8 @@ import type { ModusThemeId } from '../fixtures/themes.js';
 /** Story IDs a page object knows about. Extra stories (docs, variants) are allowed. */
 export interface StoryIdMap {
   readonly default: string;
-  readonly shadowDomParent: string;
-  readonly [name: string]: string;
+  readonly shadowDomParent?: string;
+  readonly [name: string]: string | undefined;
 }
 
 export type StoryArgs = Record<string, StoryArgValue>;
@@ -70,7 +70,7 @@ export abstract class BaseStorybookPage {
     args: StoryArgs = {},
     theme?: ModusThemeId
   ): Promise<void> {
-    if (!this.shadowHostSelector) {
+    if (!this.shadowHostSelector || !this.storyIds.shadowDomParent) {
       throw new Error(`${this.componentTag} has no shadow host story`);
     }
     await this.gotoStory({

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "agent:scope": "tsx scripts/resolve-scope.ts",
+    "agent:scaffold-missing": "tsx scripts/scaffold-component-tests.ts",
     "agent:plan": "tsx scripts/build-plan.ts",
     "agent:audit": "tsx scripts/coverage-audit.ts",
     "agent:apply": "tsx scripts/apply-plan.ts",
@@ -14,14 +15,21 @@
     "test:chromium": "playwright test --project=chromium",
     "test:scoped": "tsx scripts/run-scoped.ts",
     "test:browsers": "playwright test --project=chromium --project=firefox --project=webkit",
-    "test:unit": "tsx --test scripts/lib/control-plane.test.ts scripts/list-failed-tests.test.mjs",
+    "test:unit": "tsx scripts/scan-test-guards.ts && tsx --test scripts/lib/control-plane.test.ts scripts/lib/test-guard.test.ts scripts/list-failed-tests.test.mjs scripts/collect-metrics.test.mjs",
+    "test:guards": "tsx scripts/scan-test-guards.ts",
+    "test:vitest:switch": "vitest run --config vitest.config.ts",
+    "test:switch-comparison": "node scripts/run-switch-comparison.mjs",
+    "metrics:collect": "node scripts/collect-metrics.mjs",
     "report:html": "playwright show-report reports",
     "test:perf": "playwright test --project=chromium-perf --no-deps --workers=1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
     "@playwright/test": "^1.51.0",
+    "@stencil/core": "^4.35.3",
+    "jsdom": "^31.0.1",
     "tsx": "^4.19.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
   }
 }

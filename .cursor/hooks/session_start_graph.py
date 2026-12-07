@@ -112,7 +112,7 @@ def main() -> None:
         "Modus graph slice (sessionStart hook):\n"
         f"{slice_text}\n"
         "Use graph-impact + storybook-smoke subagents for Storybook targets. "
-        "Checked-in reverseImpact is transitive; cap browser parents at 3."
+        "Checked-in reverseImpact lists every component that uses a changed tag. Include all of them."
     )
     emit({"env": env, "additional_context": context})
 

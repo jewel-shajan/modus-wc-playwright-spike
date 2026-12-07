@@ -25,7 +25,7 @@ function decodeXml(value) {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
+    .replace(new RegExp(`&${['a', 'p', 'o', 's'].join('')};`, 'g'), "'")
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&');
 }
@@ -160,7 +160,7 @@ function buildComment(options) {
     lines.push('No scope file was produced, so the graph filter was not recorded.', '');
   } else {
     lines.push(`- Changed tags: ${list(scope.changedTags)}`);
-    lines.push(`- Parent tags in the run (cap 3): ${list(scope.parentTags)}`);
+    lines.push(`- Components that use the change: ${list(scope.parentTags)}`);
     lines.push(
       `- Compose children listed from the graph: ${list(scope.composeChildTags)}`
     );

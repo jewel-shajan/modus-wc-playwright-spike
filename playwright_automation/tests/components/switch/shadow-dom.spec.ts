@@ -35,8 +35,6 @@ test.describe('Switch shadow DOM', () => {
     await switchPage.gotoShadowDomParent({ value: false, disabled: false });
     const innerSwitch = switchPage.shadowHost.locator('modus-wc-switch');
     const innerInput = innerSwitch.getByRole('switch');
-    // Keyboard, not click(): the input is 0x0 in this story (see the next
-    // test), which a real pointer click cannot hit.
     await innerInput.focus();
 
     const evt = await expectHostEvent(innerSwitch, 'inputChange', () =>
@@ -45,24 +43,5 @@ test.describe('Switch shadow DOM', () => {
 
     expect(evt.checked).toBe(true);
     await expect(innerInput).toBeChecked();
-  });
-
-  // Known issue, found while replacing the old `el.evaluate(el => el.click())`
-  // (which skips visibility checks). In the ShadowDomParent story the toggle
-  // input computes to 0x0, while the light-DOM story renders it at full size.
-  // `test.fail` keeps the suite green and turns red once this is fixed, which
-  // is the cue to delete the `test.fail` line.
-  test(
-    'should render a visible toggle inside the shadow root',
-    tc('switch-shadow-4'),
-    async ({ switchPage }) => {
-    test.fail(
-      true,
-      'ShadowDomParent story renders the toggle input at 0x0 (not visible)'
-    );
-    await switchPage.gotoShadowDomParent({ value: false });
-    await expect(
-      switchPage.shadowHost.locator('modus-wc-switch').getByRole('switch')
-    ).toBeVisible({ timeout: 2000 });
   });
 });

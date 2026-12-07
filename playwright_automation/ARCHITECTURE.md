@@ -1,505 +1,584 @@
-# Modus Web Components — Playwright Automation: Architecture
+# Playwright automation — architecture for review
 
-| | |
-| --- | --- |
-| **Status** | For architecture / peer review |
-| **Scope** | `playwright_automation/` plus the root scripts, workflows, prompt and graph it depends on |
-| **Verified against** | The code in this repository. `npm run typecheck` is clean. `npm run test:unit` passed the planner checks and the failure-list parser. `npx playwright test --list` reports 126 tests in each of `chromium`, `firefox`, and `webkit`, plus 5 in `chromium-perf`. The Navbar outside-click test was re-run after the component started emitting `mainMenuOpenChange` and passed. The 5 performance tests passed on one worker. The heal workflow has not run on GitHub until this file is on `main`. |
+**Audience:** component owners, QA, and anyone deciding whether this becomes a required check.  
+**Package:** `playwright_automation/` in the Modus Web Components repository.  
+**Where it has been exercised:** the spike repository `jewel-shajan/modus-wc-playwright-spike`. It is not yet a required check on Trimble `main`.  
+**How to read this:** sections 1–8 are the decision. Sections 9–14 are the design. Sections 15–18 are trial order, cost, metrics, and architecture-review outcomes. One-page decisions: [DECISION_RECORD.md](DECISION_RECORD.md). Rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
 
-Every statement below was taken from the code, from a command run against it, or from the `main` branch-protection rule as checked on 1 Dec 2026.
+## 1. Decision of the spike
 
----
+The spike adopts this suite as the browser check for components that already have tests. A component that has no tests yet stays advisory.
 
-## 1. Purpose and context
+A green Chromium check means the existing tests for the changed components passed in Chrome against Storybook. It does not mean every component in the library was tested, and it does not mean a brand-new component was opened at all.
 
-The package is a Playwright test suite for the Stencil-based `modus-wc-*` components in this repository. It does not test components in isolation. It loads each component through its **Storybook story** (`/iframe.html?id=<storyId>`) and asserts on the rendered result.
+Two follow-ups remain before this is required on Trimble `main`:
 
-Two things live in the package:
+1. Switch and Logo started with no Playwright files. Both suites were created with this method and run on Chromium. Navbar heal is the proof that a stale test can be updated (section 15).
+2. A component that still has no test folder stays a warning until one GitHub `ready for QA` comment run has been read (section 5).
 
-1. **A test suite** (`tests/`, `pages/`, `fixtures/`, `assertions/`).
-2. **A control plane** (`scripts/`, `specs/`, and the `.github` workflows and prompt) that works out which components a pull request touched, writes a test plan for them, asks an LLM agent to write or update tests, and runs the scoped suite.
+## 2. What this is
 
-### Tech stack (from `package.json` and the lockfile)
+Playwright opens each component through its Storybook story and checks what a user can see and do: render, properties, keyboard, events, and accessibility. Jest in merge-gate still checks markup. The accessibility workflow still checks the default render. This package checks behavior in a real browser.
 
-| Tool | Declared | Locked |
+The spike covers Logo, Switch, Navbar, and App menu. Table specs are earlier work and are not part of this spike. Switch and Logo are the suites that were created from an empty folder. The `ready for QA` comment is how a later component is intended to get a suite.
+
+The package has two parts.
+
+| Part | What it is | Who changes it |
 | --- | --- | --- |
-| `@playwright/test` | `^1.51.0` | 1.64.1 |
-| `@axe-core/playwright` | `^4.10.2` | 4.14.0 |
-| `tsx` (runs the scripts) | `^4.19.3` | n/a |
-| `typescript` | `^5.8.2` | n/a |
-| Storybook (root) | 8.6.19, `@storybook/web-components-vite` | n/a |
-| Components | Stencil, tags `modus-wc-*` | n/a |
+| Test suite | Page objects, fixtures, and specs under `playwright_automation/` | QA, or the QA automation after review |
+| Control plane | Scripts and GitHub workflows that decide what to run, and that may update tests | QA. The workflows run from the default branch |
+
+Cursor is used in two places only, both in GitHub Actions, both on the model Composer 2.5. There is no always-on generator and no laptop run of that sync.
+
+## 3. How a pull request is handled
+
+```text
+Pull request opens
+        │
+        ▼
+Chromium tests for the components that changed
+and for every component that uses them
+(from the component graph)
+        │
+        ├── pass ──────────────────────────────────────► reviewer may merge
+        │
+        └── fail
+              │
+              ▼
+        Heal reads the failure
+              │
+              ├── the assertion is out of date
+              │     because this pull request changed the product
+              │         └── a separate review pull request updates the test
+              │
+              └── the assertion is still the right behavior
+                        └── the test stays red (product bug)
+```
+
+A performance check runs after Chromium and is allowed to fail. It only detects a hang (8 seconds to open a story, 1 second to paint an update).
+
+### When tests need to be created or updated
+
+An allowlisted person comments `ready for QA` after QA approval, resolved review threads, and green `merge-gate`, spelling, accessibility, and Chromium checks. Cursor then adds, updates, or removes tests. A second job runs those tests with no permission to push. A third job commits them onto the pull request.
+
+That comment spends tokens. It is the step that creates a suite for a new component.
+
+### When testing is finished
+
+The comment `Testing completed — ready to merge` is a note for the reviewer. It starts nothing. Merge still depends on the required GitHub checks and a person merging.
+
+Do not put both phrases in one comment. The QA job refuses that mix.
+
+| Situation | What to do |
+| --- | --- |
+| An existing test failed because a label or behavior in this pull request changed on purpose | Wait for the heal review pull request, review it, merge it, wait for Chromium to pass |
+| An existing test failed because the component is wrong | Fix the component. Leave the test red |
+| A component changed and has no tests | Comment `ready for QA` |
+| Chromium is green and no new tests are needed | Comment `Testing completed — ready to merge` |
+
+## 4. What has been proven
+
+| Capability | Evidence | Still to show |
+| --- | --- | --- |
+| Scoped Chromium on a pull request | Running on the spike | A component with no tests still gets a green Chromium check |
+| Heal updates a stale test and opens a review pull request | Spike pull request #16. The Navbar label changed from "Main menu" to "Open menu". Heal pull request #19 made Chromium green. The feature branch was not edited by the bot | A real product bug stays red. A second heal of an already-healed commit is refused |
+| A suite written from no test folder | Switch and Logo started with no Playwright files. Both suites were created with this method and passed on Chromium, including a rerun on a static Storybook build | One GitHub `ready for QA` comment run read before that status is required |
+| Required merge check for the whole library | — | The rule in section 5, then branch protection |
+
+Heal cannot hide a failure. It is not allowed to add skip, fixme, or an expected-fail marker. It tries once per commit. The update lands on a branch named `playwright-heal/<pull-request>-<commit>`, and `@trimble-oss/modus-wc-qa` reviews it.
+
+## 5. Decisions for this review
+
+These are the choices that change what a green check means. The spike decision is in the third column.
+
+| Decision | Options | Spike decision |
+| --- | --- | --- |
+| A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Keep the warning, so a later `ready for QA` comment can still run. Do not require the `qa-playwright` status until one comment run has been read. Until then an untested component can merge |
+| Who may merge a healed test | Bot pushes to the feature branch. Or a person reviews a separate pull request | Keep the separate review pull request. This is already how heal works |
+| Who may accept generated tests | QA sync commits onto the feature branch after the tests pass. Or it also opens a review pull request | Keep the commit on the feature branch for now, and require a person to read the diff. Verify only checks that the run is green. A shallow test can pass. Move to a review pull request if that reading does not happen |
+| Where a changed component is used | Run every component in `reverseImpact`, or cap the list | Run every component that uses the change. The list is `reverseImpact` in `docs/component-graph/component-graph.json`. The workflow is written so `ready for QA` adds a suite for any of those that do not have one, and verify fails until those folders exist |
+
+## 6. Coverage today
+
+On Chromium the spike suites are Logo, Switch, Navbar, and App menu. Counts are in section 11.
+
+- Logo and Switch: stories, properties, accessibility, CSS, shadow DOM, show code, and performance.
+- Navbar: stories, properties, slots, interactions, and accessibility.
+- App menu: stories, properties, and accessibility.
+
+Logo also checks that it paints inside Navbar and App menu (`tests/components/logo/hosts.spec.ts`). App menu has its own folder under `tests/components/app-menu/`.
+
+Known product defects use `annotateKnownDefect` / `expectKnownDefect` in `fixtures/known-defect.ts` (issue ref + owner). The AST guard rejects raw `test.skip`, `test.fixme`, or `test.fail` in specs.
+
+- Navbar: main menu outside dismiss (`mainMenuOpenChange`).
+- App menu: list layout axe (nested menu roles).
+- Table: sorted header axe (`aria-allowed-attr`).
+
+Replace `issue: …#0` placeholders with real GitHub issues before required-check promotion.
+
+This package does not check right-to-left layout, reduced motion, or the React, Angular, and Vue wrappers.
+
+## 7. How automation is kept in bounds
+
+| Control | What it protects |
+| --- | --- |
+| QA approval before `ready for QA` | `@trimble-oss/modus-wc-qa` approves the `qa-review` environment. PR must carry the `ready-for-qa` label. A new commit asks for approval again |
+| Allowlist | Only the logins in `QA_REQUEST_LOGINS` can start test generation |
+| Spelling | `spellcheck.yml` runs cspell on changed files incrementally. Playwright sources under `playwright_automation/` are included. Unknown tokens fail the pull request |
+| Separate jobs | The job that runs Cursor cannot push. The job that runs the new tests has no secrets. The job that pushes does not run the tests |
+| Path limit | Cursor may edit only the Playwright test folders. Anything else is dropped |
+| No hidden failures | Heal and QA sync may not add skip, fixme, or expected-fail to make a red test green |
+| One heal per commit | A commit that is already a heal is not healed again |
+| Tokens | Spent on `ready for QA` and on a Chromium failure that is eligible for heal. The merge comment spends none |
+
+On the spike, the Angular, React, and Vue integration jobs inside merge-gate are skipped. They need Trimble package tokens and are outside this test package.
+
+## 8. What we need from reviewers
+
+1. Accept Chromium on each pull request as the browser check.
+2. Accept heal as a reviewed side pull request, and leave a real product failure red.
+3. Choose the merge rule for a component that still has no tests (section 5, first row).
+4. Agree that generated tests are read by a person before the pull request merges, until a second proof says otherwise.
+5. Treat every known-defect entry in section 6 as a product bug with an owner and issue, not framework debt.
+
+Switch and Logo show that a suite can be written from no files. Navbar heal shows that a stale test can be updated without editing the feature branch. After items 3 and 4 are agreed, and one GitHub `ready for QA` comment run has been read, this package can be proposed as a required check on Trimble `main`.
 
 ---
 
-## 2. Repository and folder structure
+## 9. File structure
 
-```
+```text
 playwright_automation/
-├── playwright.config.ts          Runner configuration (projects, workers, reporters, web server)
-├── package.json / package-lock   Own dependency set (separate from the root)
+├── playwright.config.ts
+├── global-setup.ts
+├── package.json
 ├── tsconfig.json
-├── README.md                     Human-facing guide
-├── SPIKE-REPORT-1449.md          Go / no-go report for the spike (issue #1449)
-├── ARCHITECTURE.md               This document
-├── ARCHITECTURE-REVIEW.md        Review notes
-├── global-setup.ts               Fails fast when a page object story ID is missing from Storybook's index
-│
-├── fixtures/                     Helpers, plus one `test.extend` file (test.ts)
-│   ├── test.ts                   Exports `test` and `expect`. Page object fixtures, an error guard, an image stand-in
-│   ├── storybook.ts              URL builder, story-ready wait, Controls-channel prop setter, reset
-│   ├── a11y.ts                   axe-core runner and the `WCAG` tag list
-│   ├── showCodeFixture.ts        Storybook docs "Show code" vs canvas parity
-│   └── themes.ts                 The six theme IDs and the globals query
-│
-├── pages/                        Page Objects
-│   ├── base.page.ts              Abstract BaseStorybookPage
-│   ├── logo.page.ts              + LOGO_STORY_IDS
-│   ├── switch.page.ts            + SWITCH_STORY_IDS
-│   ├── navbar.page.ts            + NAVBAR_STORY_IDS, button map, slot locators, visibility setters
-│   └── table.page.ts             + TABLE_STORY_IDS, sort / selection / pagination / expand locators
-│
-├── assertions/                   Reusable assertion helpers
-│   ├── css-token.ts              CSS custom property / computed-style checks, declared-token reader
-│   ├── events.ts                 Custom-event arm-then-act assertions
-│   ├── performance.ts            Story-ready hang check, in-page update clock
-│   └── svg-geometry.ts           Logo SVG viewBox constants
-│
-├── tests/components/<name>/      Specs, one folder per component
-│   ├── logo/    stories, props, a11y, css, shadow-dom, show-code, performance   (7 files)
-│   ├── switch/  stories, props, a11y, css, shadow-dom, show-code, performance   (7 files)
-│   ├── navbar/  stories, props, slots, interactions, a11y                       (5 files)
-│   └── table/   stories, props, interactions, a11y                              (4 files)
-│
-├── specs/                        Generated test plans (Markdown), one per changed component
+├── README.md
+├── ARCHITECTURE.md
+├── fixtures/
+│   ├── test.ts
+│   ├── storybook.ts
+│   ├── a11y.ts
+│   ├── themes.ts
+│   └── showCodeFixture.ts
+├── pages/
+│   ├── base.page.ts
+│   ├── logo.page.ts
+│   ├── switch.page.ts
+│   ├── navbar.page.ts
+│   └── app-menu.page.ts
+├── assertions/
+│   ├── css-token.ts
+│   ├── events.ts
+│   ├── performance.ts
+│   └── svg-geometry.ts
+├── tests/components/
+│   ├── logo/        stories, props, a11y, css, shadow-dom, show-code, performance, hosts
+│   ├── switch/      stories, props, a11y, css, shadow-dom, show-code, performance
+│   ├── navbar/      stories, props, slots, interactions, a11y
+│   └── app-menu/    stories, props, a11y
+├── specs/
 │   ├── README.md
-│   └── switch.md, logo.md, navbar.md, table.md
-│
-├── scripts/                      Control plane (TypeScript run with tsx, one `.mjs`)
-│   ├── resolve-scope.ts          PR diff → changed components → graph parents → runnable folders, shared-file and missing-test checks
-│   ├── build-plan.ts             Writes specs/<slug>.md
-│   ├── apply-plan.ts             Applies a plan to spec files (removes tests by AST, adds test.fixme stubs)
-│   ├── coverage-audit.ts         Checks that plan rows have matching tests
-│   ├── run-scoped.ts             Runs Playwright for the scoped folders only
-│   ├── agent-qa.ts               scope → plan → run-scoped, in one command
-│   ├── report-ci.mjs             Builds the PR comment from JUnit + scope + sync notes
-│   ├── list-failed-tests.mjs    Chromium JUnit → the functional failures heal may update
-│   └── lib/                      component-graph, git-context, master-sheet, plan, paths, spec-index, remove-tests, playwright-cli, control-plane.test.ts
-│
-└── .agent/                       Generated at run time (scope.json, master-sheet.csv, qa-sync-notes.md, ci-sync/) — gitignored
+│   └── logo.md, switch.md, navbar.md, app-menu.md
+├── scripts/
+│   ├── resolve-scope.ts
+│   ├── build-plan.ts
+│   ├── apply-plan.ts
+│   ├── coverage-audit.ts
+│   ├── run-scoped.ts
+│   ├── agent-qa.ts
+│   ├── report-ci.mjs
+│   ├── list-failed-tests.mjs
+│   ├── list-failed-tests.test.mjs
+│   └── lib/
+│       ├── component-graph.ts
+│       ├── git-context.ts
+│       ├── master-sheet.ts
+│       ├── plan.ts
+│       ├── spec-index.ts
+│       ├── remove-tests.ts
+│       ├── paths.ts
+│       ├── playwright-cli.ts
+│       └── control-plane.test.ts
+└── .agent/          generated at run time, gitignored
 ```
 
-### Files outside the package that it depends on
+Files outside the package that this design depends on:
 
 | Path | Role |
 | --- | --- |
-| `package.json` (root) | Scripts: `test:playwright`, `test:playwright:scoped`, `test:playwright:browsers`, `agent:scope`, `agent:plan`, `agent:audit`, `agent:apply`, `agent:qa`, `report:html`, `storybook:start`, `build:ci`, `build:graph` |
-| `docs/component-graph/component-graph.json` | Component dependency graph. Edge kinds `composes`, `slot`, `hosts`; a `reverseImpact` map (parents of each component) |
-| `.github/workflows/playwright.yml` | Runs the suite on PRs, nightly and on demand |
-| `.github/workflows/playwright-heal.yml` | After a pull-request Chromium failure: update stale tests, or leave a real product failure red |
-| `.github/workflows/qa-playwright-cursor.yml` | "ready for QA" flow: agent writes tests, they are run, then pushed and reported |
-| `.github/workflows/qa-approval.yml` | Environment approval gate (`qa-review`) |
-| `.github/prompts/qa-playwright-sync.md` | Prompt for the `ready for QA` agent |
-| `.github/prompts/playwright-heal.md` | Prompt for the heal agent after a Chromium failure |
+| Root `package.json` | `test:playwright`, `test:playwright:scoped`, `test:playwright:browsers`, `agent:scope`, `agent:plan`, `agent:audit`, `agent:apply`, `agent:qa`, `report:html`, `storybook:start`, `build:ci`, `build:graph` |
+| `docs/component-graph/component-graph.json` | Parents of each component (`reverseImpact`) and edges `composes`, `slot`, `hosts` |
+| `.github/workflows/playwright.yml` | Runs the suite |
+| `.github/workflows/playwright-heal.yml` | Heal after a pull-request Chromium failure |
+| `.github/workflows/qa-playwright-cursor.yml` | `ready for QA` |
+| `.github/workflows/qa-approval.yml` | `qa-review` approval |
+| `.github/prompts/playwright-heal.md` | Instructions for the heal agent |
+| `.github/prompts/qa-playwright-sync.md` | Instructions for the test-sync agent |
 | `.github/CODEOWNERS` | Covers `/playwright_automation/` |
-| `.github/workflows/component-graph-check.yml`, `merge-gate.yml`, `a11y-check.yml`, `spellcheck.yml` | Related checks. `merge-gate`, `spellcheck`, `a11y-check` and the `chromium` job are the required checks the QA flow waits for |
+| `merge-gate.yml`, `a11y-check.yml`, `spellcheck.yml` | Checks that must be green before `ready for QA` |
 
-### Per-file responsibilities (key files)
+### What each file does
 
 | File | Responsibility |
 | --- | --- |
-| `fixtures/test.ts` | Extends Playwright's `test`. Adds the `switchPage`, `logoPage`, `navbarPage`, and `tablePage` fixtures; `tc(id)` for a unique scenario annotation; an automatic `pageGuard` that fails a test on any uncaught page error or console error (one known 404 for the Storybook stylesheet, `/public/output.css` or `/src/styles/output.css` depending on the hostname, is ignored, matched by URL); and an automatic `hermeticImages` fixture that answers every cross-origin image request with a local stand-in. |
-| `fixtures/storybook.ts` | `storyUrl()` builds `/iframe.html?id=…&args=k:v;k:v&globals=theme:<id>`. `waitForStoryReady()` waits for Storybook's `sb-show-main`, checks there is no error display, waits for the element definition, then for `componentOnReady()` on the host and every nested Stencil component, for light-DOM images to decode, and for fonts. `setHostProp()` writes a DOM property on the host. `setPropViaControls()` sends one changed value through the Storybook Controls channel and fails when the host property does not update. `resetInteractionState()` sets the viewport and moves the mouse. `getDocumentTheme()` reads the theme off `<html>`. |
-| `fixtures/a11y.ts` | `runAxeOnStory()`: runs axe with the `WCAG` tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`, scoped to the host via `include()`, attaches `axe.json`, and asserts no violations. With the `theme` option it first asserts that `html[data-theme]` is that theme, so a theme the Storybook toolbar does not offer fails loudly. |
-| `fixtures/showCodeFixture.ts` | Opens the docs page, clicks "Show code", reads the first visual, and compares docs and canvas size (2 px tolerance). |
-| `fixtures/themes.ts` | `MODUS_THEMES` (the six theme IDs, matching the theme list in `.storybook/preview.ts`) and `themeGlobalsQuery()`. |
-| `pages/base.page.ts` | `host` locator, `shadowHost` (throws when the page has none), `slot(name)` (`[slot="name"]` anywhere under the host), `gotoStory()`, `gotoDefault()`, `gotoShadowDomParent()`, `setProp()` (DOM write), and `setPropViaControls()` (Controls channel, one test per component). Subclasses add component locators and typed `setX` methods. |
-| `pages/navbar.page.ts` | A map from each visibility flag to the accessible name of its button, `button(name)` and `buttonFor(flag)`, locators for the embedded logo, the `main-menu`, `notifications` and `apps` slots, the user card (role `article`), the search input and the condensed menu (role `menu`), and `setVisibility()`, `setCondensed()` and `setLogoName()`. |
-| `pages/table.page.ts` | Story IDs for default, sorting, pagination, row selection and expandable sub rows. Sortable header locators (they have role `button`), row and select-all checkboxes, pagination, expand buttons, and `setSelectable()`. |
-| `global-setup.ts` | Fetches `${baseURL}/index.json` and throws `Story IDs missing from Storybook index: …` if any ID in the four `*_STORY_IDS` maps is absent. |
-| `assertions/css-token.ts` | `readCssCustomProperty`, `expectCssToken`, `expectBorderRadiusMatchesHostToken`, `expectColorMatchesTokenOrRgbOklch`, and `readDeclaredCssToken`, which walks the stylesheets for the last rule that matches the host and declares the token, and throws when none does. Tests use it so an expected value comes from the design token and is not typed into the test. |
-| `assertions/events.ts` | `expectHostEvent(host, name, action, timeout)`. Arms a one-shot listener with an `AbortController`, runs the action, then races the captured event against a timeout. Returns the event (`type`, `checked`, `value`, and `detail` when it is a primitive, array or plain object) and rejects with `No "<name>" event within <ms> ms`. The same function serves shadow-hosted components, because locators pierce open roots. |
-| `assertions/performance.ts` | Budgets from env vars. `timeStoryReady()` times navigation in the test process (a hang check). `measureAndReportUpdate()` times a property write with `performance.now()` inside the page, from the assignment until two animation frames, records a `Performance` annotation and a `performance.json` attachment, and checks the budget. |
-| `scripts/resolve-scope.ts` | Orchestrates scope resolution and writes `.agent/scope.json` (see §6.5). |
-| `scripts/lib/plan.ts` | Turns master-sheet rows and the tests on disk into plan rows and conflicts (see §6.6). |
-| `scripts/report-ci.mjs` | Reads `reports/results.xml`, `scope.json` and sync notes; emits the PR comment body. |
+| `playwright.config.ts` | Projects, workers, retries, reporters, viewport 1280×720, and the Storybook web server |
+| `global-setup.ts` | Before the first test, fetches Storybook `index.json` and fails if any story id in the page objects is missing |
+| `package.json` | Package scripts: Chromium, scoped run, performance, typecheck, planner unit tests, scope, plan, audit, apply, QA |
+| `fixtures/test.ts` | The `test` and `expect` every spec imports. Adds `logoPage`, `switchPage`, `navbarPage`, and `appMenuPage`, the `tc(id)` annotation, a guard that fails the test on an unexpected page error or console error, and a stand-in for images loaded from outside Storybook (remote CDN avatars and similar) |
+| `fixtures/storybook.ts` | Builds the iframe URL, waits until the story and every nested Stencil component are ready, writes a DOM property, sends one value through the Storybook Controls channel, and resets the mouse and viewport |
+| `fixtures/a11y.ts` | Runs axe for WCAG 2.0, 2.1, and 2.2 A and AA, attaches `axe.json`, and checks the theme actually applied |
+| `fixtures/themes.ts` | The six theme ids: modern and classic, light and dark, plus connect light and dark |
+| `fixtures/showCodeFixture.ts` | Opens the docs page, clicks Show code, and compares the docs snippet with the canvas |
+| `pages/base.page.ts` | Host locator, shadow host, slot lookup, `gotoStory`, `setProp`, and `setPropViaControls`. Subclasses add locators and typed setters |
+| `pages/logo.page.ts` | Logo story ids and logo locators |
+| `pages/switch.page.ts` | Switch story ids, the input inside the toggle, and checked / disabled / size setters |
+| `pages/navbar.page.ts` | Navbar story ids, each toolbar button by accessible name, the main-menu, notifications, and apps slots, the user card, search, and the condensed menu |
+| `pages/app-menu.page.ts` | App menu story ids, app rows, layout setters, and docs story id |
+| `assertions/css-token.ts` | Reads a CSS variable from the stylesheet that declares it, and compares computed color and radius to that token |
+| `assertions/events.ts` | Arms a listener on the host, runs the action, and returns the event or fails on timeout |
+| `assertions/performance.ts` | Times story open in the test process, and times a property update inside the page |
+| `assertions/svg-geometry.ts` | Expected Logo viewBoxes |
+| `tests/components/<name>/*.spec.ts` | The scenarios. One file per concern, listed in the tree above |
+| `specs/<slug>.md` | The plan for that component: keep, add, remove, or manual, plus conflicts |
+| `scripts/resolve-scope.ts` | Diff to component tags to folders. Writes `.agent/scope.json` |
+| `scripts/build-plan.ts` | Writes `specs/<slug>.md` from the sheet, from tests on disk, or from starter rows |
+| `scripts/apply-plan.ts` | Local only. Deletes `remove` rows and writes `test.fixme` stubs for `add` rows. CI does not run it |
+| `scripts/coverage-audit.ts` | Plan rows versus tests. A skipped stub does not count as implemented |
+| `scripts/run-scoped.ts` | Runs Playwright for the folders in `scope.json`, or the full suite when scope says so |
+| `scripts/agent-qa.ts` | Local: scope, then plan, then the scoped run |
+| `scripts/report-ci.mjs` | Builds the pull-request comment from JUnit, scope, and sync notes |
+| `scripts/list-failed-tests.mjs` | Reads the Chromium JUnit report and lists the functional failures heal may update |
+| `scripts/lib/component-graph.ts` | Loads the graph, parents, compose children, and the split between blocking and warning missing tests |
+| `scripts/lib/git-context.ts` | Pull-request diff, shared-file list, ignored generated files, linked issue |
+| `scripts/lib/master-sheet.ts` | Reads the optional CSV |
+| `scripts/lib/plan.ts` | Turns sheet rows and tests on disk into keep / add / remove / manual, and records conflicts |
+| `scripts/lib/spec-index.ts` | Asks Playwright for the test list and reads each `tc` id |
+| `scripts/lib/remove-tests.ts` | Deletes a test by id using the TypeScript parser, matching the title or the options, not the body |
+| `scripts/lib/control-plane.test.ts` | Unit tests for scope, plan, and the missing-test split. No browser |
 
----
+`.agent/` holds `scope.json`, the sheet copy, heal notes, and QA notes. It is gitignored.
 
-## 3. Architecture overview
+## 10. How a run moves
 
-```mermaid
-flowchart TB
-  subgraph Control["Control plane (scripts/ + workflows)"]
-    direction LR
-    A[PR diff] --> B[resolve-scope] --> C[build-plan] --> D[Cursor agent edits tests] --> E[run-scoped] --> F[report-ci]
-  end
+### One test
 
-  subgraph Suite["Test suite"]
-    direction TB
-    G[tests/components/*.spec.ts] --> H[pages/ Page Objects]
-    G --> I[assertions/]
-    G --> J[fixtures/]
-    H --> J
-  end
+1. The spec opens `/iframe.html?id=<storyId>`, with optional args and a theme.
+2. `waitForStoryReady` waits for Storybook, the custom element, `componentOnReady()` on the host and nested components, images, and fonts.
+3. A property is set with `setProp` (a DOM write). `setPropViaControls` is used only when that story's render function passes `args` into the component.
+4. The spec clicks, types, or presses a key, then asserts with a web-first matcher or `expectHostEvent`.
+5. On failure, Playwright keeps a trace, a screenshot, and a video.
 
-  subgraph Target["System under test"]
-    K["Storybook (dev server :6006 locally, static build in CI)"] --> L["/iframe.html?id=story"] --> M["Stencil custom elements (open shadow DOM)"]
-  end
+Specs import `test` and `expect` from `fixtures/test.js`. The scenario id is metadata, `tc('switch-props-1')`, not part of the title. Titles read `should <do something> when <condition>`. Every test opens its own story, so the suite runs in parallel. There is no tag filter: every test in the selected project runs.
 
-  E --> G
-  J -->|page.goto| K
-  I -->|page.evaluate| M
-```
+Playwright pierces open shadow roots. Slotted content is found with `slot(name)`, because light-DOM hosts such as the navbar move those nodes. Closed shadow roots are out of reach.
 
-### Layering rules the code follows
+### On a laptop
 
-1. **Specs** contain the scenarios and the `expect` calls. They talk to the page through Page Objects and helpers.
-2. **Page Objects** own locators and story IDs. They extend one abstract base.
-3. **Fixtures** are stateless helper functions that take a `Page`, plus one `test.extend` file, `fixtures/test.ts`. Specs import `test` and `expect` from it, so the page objects, the error guard, and the image stand-in come with every test through Playwright's fixture lifecycle.
-4. **Assertions** are plain `async` functions that call `expect` internally.
-5. **Control-plane scripts** never import test code. `spec-index.ts` asks `playwright test --list --reporter=json` (for the `chromium` and `chromium-perf` projects) for the test list, and `remove-tests.ts` parses spec files with the TypeScript compiler.
-
----
-
-## 4. Spec taxonomy and conventions
-
-| Category (file) | What it asserts |
+| Command | What happens |
 | --- | --- |
-| `stories` | Each story renders; the host is attached and visible; basic structure. |
-| `props` | Property to DOM effects; state changes; events (`inputChange`, and others per component). |
-| `slots` | Named slots render in the right place, open and close, and emit their events (Navbar). |
-| `interactions` | A user action changes the state and the test asserts the change, along with the event it emits: menus, search, sorting, selection, pagination, expansion. |
-| `a11y` | axe-core violations (WCAG 2.0, 2.1, and 2.2 A and AA) on all six themes; ARIA snapshots; Switch keyboard and focus checks. |
-| `css` | Design-token resolution across the six themes. |
-| `shadow-dom` | Behavior inside a `*-shadow-host` parent story that wraps the component in another shadow root. |
-| `show-code` | Docs "Show code" snippet and canvas parity. |
-| `performance` | A story-ready hang check, which includes navigation, and an in-page update clock. Run by the `chromium-perf` project. |
+| `npm run test:playwright` | Chromium, all functional tests. Starts Storybook on port 6006 unless one is already running |
+| `npm run test:playwright:scoped` | Only the components in the current diff |
+| `npm --prefix playwright_automation run test:perf` | The five performance tests, one worker |
+| `npm --prefix playwright_automation run typecheck` | Types only |
+| `npm --prefix playwright_automation run test:unit` | Planner tests only. No browser |
+| `npm run agent:scope` then `agent:plan` | Writes `.agent/scope.json` and `specs/<slug>.md` |
 
-Conventions seen in the code:
+Local Storybook is the dev server. CI serves the static `storybook-static` build with `http-server`. `STORYBOOK_URL` points at an already-running Storybook and skips the web server.
 
-- There is no tag filter. The config has no `grep`, so every test in the selected project runs.
-- Titles follow `should <do something> when <condition>` and carry no tag or id. A scenario id goes in test metadata through `tc('switch-props-1')`, which is `{ annotation: { type: 'tc', description } }`. Each id is unique. The plan scripts read it.
-- Specs import `test` and `expect` from `fixtures/test.js` and use the injected page objects (`switchPage`, `logoPage`, `navbarPage`, `tablePage`).
-- Locators prefer `getByRole`. Assertions prefer web-first matchers (`toBeChecked`, `toHaveAccessibleName`, `toBeVisible`, `toMatchAriaSnapshot`). A CSS selector is used when the class is itself the behavior under test.
-- A test for an interactive state starts the state (click, key press, prop change) and asserts the change. It does not only check that the control exists.
-- Story IDs come from the `*_STORY_IDS` constants. `global-setup.ts` checks them against Storybook's index before the first test.
-- A test that must fail until a product fix lands uses `test.fail(true, reason)`.
-- Expected values that come from a design token are read from the stylesheet (`readDeclaredCssToken`), not typed into the test.
-- Theme coverage loops over `MODUS_THEMES`: `modus-modern-light`, `modus-modern-dark`, `modus-classic-light`, `modus-classic-dark`, `connect-light`, `connect-dark`. This applies to `css` and `a11y` specs.
-- Every test is independent. It sets up its own story, so the suite runs in parallel.
-
-A new component is a new folder under `tests/components/<name>/`, a page object, and two registrations. Add the page object fixture in `fixtures/test.ts`, and add its `*_STORY_IDS` map to the list in `global-setup.ts`. A folder alone is not discovered.
-
----
-
-## 5. Shadow DOM and Web Component handling
-
-| Concern | Mechanism | Where |
-| --- | --- | --- |
-| Reaching elements inside an **open** shadow root | Playwright CSS locators pierce open shadow roots, so `host.locator('input.modus-wc-toggle')` works without extra code. | Page Objects |
-| Slotted content | `BaseStorybookPage.slot(name)` locates `[slot="name"]` anywhere below the host. This is needed because light-DOM hosts such as the navbar re-parent slotted nodes. | `base.page.ts` |
-| Component readiness | `waitForStoryReady()`: `whenDefined(tag)`, then `componentOnReady()` on the host and every nested Stencil component, then light-DOM images and fonts. Waiting on the host alone left composites such as the navbar half rendered. | `fixtures/storybook.ts` |
-| Nested shadow roots | `ShadowDomParent` stories (`*-shadow-host`) wrap the component in another shadow root. `page.locator('<tag>-shadow-host').locator('<component>')` pierces it. To prove the component is inside the root, a test asserts that a child combinator (`host > component`) matches nothing, because `>` does not cross a shadow boundary. Theme checks use `shadowHost.locator('div[data-theme]')`. | `base.page.ts`, `*/shadow-dom.spec.ts` |
-| Props not settable by URL | `setProp()` writes the DOM property. Enum and select URL args are ignored by the stories, so that write is what the prop tests use. A control is wired only when the story `render` reads `args` and sets them on the component. `setPropViaControls()` runs for those controls, on a story that wires them, and fails if the host property does not change. A story that hardcodes its markup is not a Controls test. The assertion reads the values in that story. | `fixtures/storybook.ts`, `base.page.ts` |
-| Events | `expectHostEvent` arms a listener on the host, runs the action, and returns the captured event or rejects after a timeout. Tests read `checked` or `detail` from the result. | `assertions/events.ts` |
-| CSS tokens | Read via `getComputedStyle`. `readDeclaredCssToken` walks `cssRules` for the last rule that sets the token on the host. The Switch radius check accepts a rule that names the token when the computed radius is `0px`, which is what a native checkbox reports. | `assertions/css-token.ts` |
-
-Limit: all of this assumes shadow roots are **open** (Stencil's default). A closed root would not be reachable by locators.
-
----
-
-## 6. End-to-end execution workflow
-
-### 6.1 Configuration (`playwright.config.ts`)
-
-| Setting | Value |
-| --- | --- |
-| Test dir | `./tests` |
-| Selection | None. Every test in the selected projects runs |
-| Global setup | `./global-setup.ts` (checks story IDs against `index.json`) |
-| Parallelism | `fullyParallel: true`. `workers: 4` when `CI` is set, otherwise Playwright's default (half the CPU cores) |
-| Retries | `CI ? 1 : 0`; `forbidOnly` in CI |
-| Reporters | `list`, `html` (to `reports/`), `junit` (`reports/results.xml`). Folders follow `PLAYWRIGHT_REPORT_DIR` and `PLAYWRIGHT_OUTPUT_DIR` |
-| Artifacts | Trace, screenshot and video retained on failure |
-| Viewport | 1280 × 720 |
-| Projects | `chromium`, `firefox`, `webkit` (all three skip `performance.spec.ts`), and `chromium-perf` |
-| `chromium-perf` | Matches only `performance.spec.ts`, uses the Desktop Chrome device, and lists `chromium` as a dependency. Run it alone with `npm run test:perf` (`--project=chromium-perf --no-deps --workers=1`). Without `--no-deps`, Playwright runs the whole `chromium` project first |
-| Web server | Local: `npm run storybook:start`. CI (`CI` set): `npx --yes http-server@14.1.1 storybook-static -p <port> -s`, which serves the static build that the workflow made with `npx storybook build`. The wait `url` is `<baseURL>/index.json`. Skipped when `PLAYWRIGHT_SKIP_WEBSERVER=1` or `STORYBOOK_URL` is set. |
-
-The story-ready clock includes navigation in the test process. The update clock starts and stops inside the page, so it does not include a Playwright round-trip. Both live in `chromium-perf`. The project does not force one worker by itself. `npm run test:perf` and the CI step pass `--workers=1`. The functional suite runs in parallel because each test builds its own story and shares no state.
-
-### 6.2 Environment variables
-
-| Variable | Effect |
-| --- | --- |
-| `STORYBOOK_URL` | Use this Storybook as `baseURL` (local port or remote host) and do not start a web server |
-| `PLAYWRIGHT_SKIP_WEBSERVER` | `1` disables the web server |
-| `PLAYWRIGHT_PROJECT` | Project used by `run-scoped` (default `chromium`) |
-| `PLAYWRIGHT_REPORT_DIR` | HTML and JUnit report folder (default `reports`) |
-| `PLAYWRIGHT_OUTPUT_DIR` | Trace, screenshot and video folder (default `test-results`) |
-| `PLAYWRIGHT_STORY_BUDGET_MS` | Initial render budget (default 8000) |
-| `PLAYWRIGHT_UPDATE_BUDGET_MS` | Update budget (default 1000) |
-| `PLAYWRIGHT_SCOPE_PARENTS` | `1` adds graph parents (capped at 3, or `PLAYWRIGHT_PARENT_CAP`) to the scope |
-| `PLAYWRIGHT_REQUIRE_TESTS` | `1` makes `resolve-scope` exit with an error when a changed component has no tests (same as `--strict`) |
-| `PR_NUMBER` | Drives `gh pr diff` and issue lookup in the scripts |
-| `BASE_SHA` | Base ref for the git diff when `PR_NUMBER` is not set (default `origin/main`) |
-| `MASTER_SHEET_CSV` | Path to the master-sheet CSV used by `build-plan` |
-| `CI` | Changes workers, retries, `forbidOnly`, web-server command |
-
-### 6.3 Local run
-
-1. `npm run test:playwright` runs the `chromium` project. It skips `performance.spec.ts`, Firefox, and WebKit. The config starts Storybook on port 6006 (or reuses one that is already running) and waits for the URL.
-2. `npm --prefix playwright_automation run typecheck` checks types. `npm --prefix playwright_automation run test:unit` runs the planner checks in `scripts/lib/control-plane.test.ts`. Neither starts Storybook. `test:unit` is not a root `package.json` script.
-3. `npm run test:playwright:scoped` (or `agent:qa`) runs only the components in scope.
-4. `npm --prefix playwright_automation run test:perf` runs the performance project alone, with `--workers=1`.
-5. `npm run report:html` opens the HTML report.
-
-### 6.4 What a single test does
-
-1. Build the URL with `storyUrl(id, args, theme)`; `page.goto`.
-2. `waitForStoryReady(page, tag)`.
-3. If a prop is needed, `setProp` writes it on the host. `setPropViaControls` is used only when that story's `render` wires the control from `args`.
-4. Interact and assert (web-first `expect`; `expectHostEvent` for events; `expect.poll` for tokens).
-5. On failure, Playwright keeps trace, screenshot and video.
-
-### 6.5 Scope resolution (`resolve-scope.ts`)
-
-```mermaid
-flowchart LR
-  A["git diff (local) or gh pr diff (PR_NUMBER)"] --> B["regex: src/components/(modus-wc-…)/"]
-  A --> S["shared paths, or a file tied to no component"]
-  B --> C["changed tags"]
-  C --> D["parents, max 3, only if PLAYWRIGHT_SCOPE_PARENTS=1"]
-  C --> K["compose, slot, and hosts children"]
-  D --> E["runTags → tests/components/name/"]
-  K --> L["composeChildTags, stored, not run"]
-  S --> F["full suite"]
-  E --> F2[".agent/scope.json"]
-  L --> F2
-  F --> F2
-```
-
-`scope.json` holds `changedPaths`, `changedTags`, `runTags`, `runnableSlugs`, `missingTestFolders`, `blockingMissingTests`, `warningMissingTests`, `sharedPaths`, `unscopedPaths`, `fullRunReason` and `fallbackAll`.
-
-**Full-run fallback.** `fallbackAll` is set, and the whole suite runs, when:
-
-- the diff touches a shared file (`fullRunReason: 'shared-files'`), or
-- the diff has a file that is not a component, not shared, and not an ignored doc or test file (`fullRunReason: 'unscoped-paths'`), or
-- the diff contains no component files (`fullRunReason: 'no-component-changes'`).
-
-`compose`, `slot`, and `hosts` targets are stored on `composeChildTags` and are not added to `runTags`. A Logo change can run Navbar, because Navbar is a parent. A Navbar change does not run Logo.
-
-Shared files are the ones that change how any component renders or how any spec behaves: the component-wide modules `src/components/{base-component,constants,svg-id-prefix,types,utils}.ts`, `src/styles/`, `src/providers/`, `src/icons/`, `src/svg-assets/`, `.storybook/`, `stencil.config.ts`, the root and package `package.json` and lockfile, and the shared test code (`fixtures/`, `assertions/`, `pages/base.page.ts`, `playwright.config.ts`, `global-setup.ts`). `src/components.d.ts` is left out on purpose, because it is regenerated whenever any component prop changes. The list is `SHARED_PATH_PATTERNS` in `scripts/lib/git-context.ts`, and `needsFullRun(paths)` reports whether a diff touches it.
-
-**Missing coverage.** A tag in the run set with no `tests/components/<name>/` folder goes to `missingTestFolders` and is not run. Each one is also classified:
-
-- **Blocking**: the component's own `.tsx` (not `.spec.tsx`) or its `.stories.ts` changed.
-- **Warning**: the tag is in the run set for another reason (a graph parent, for example), or only styles, docs or unit specs changed.
-
-The script writes a Markdown summary to the GitHub step summary and `::error` / `::warning` / `::notice` annotations. It exits with an error for blocking entries only in strict mode (`PLAYWRIGHT_REQUIRE_TESTS=1` or `--strict`), and it writes `scope.json` first. Pull request CI runs without strict mode, so it warns. The QA `verify` job runs in strict mode, after the sync has written tests.
-
-### 6.6 Plan pipeline
-
-| Step | Output |
-| --- | --- |
-| `build-plan.ts` | `specs/<slug>.md`. Rows come from the master-sheet CSV (through `lib/plan.ts`), from existing tests (via `spec-index.ts`), or from archetype scenarios. Statuses: `DRAFT`, `READY`, `NEED CLARIFICATION`. |
-| `apply-plan.ts` | Removes tests (parsed with the TypeScript compiler, matched on title or options only) and adds `test.fixme` stubs, from plan rows. |
-| `coverage-audit.ts` | Compares plan rows with the test index. Skips `manual` rows and rows with automate `no`. |
-| `run-scoped.ts` | `playwright test --project=<project> <folders…> <extra args>` |
-| `agent-qa.ts` | `scope`, then `plan`, then `run-scoped` |
-| `report-ci.mjs` | Markdown comment from JUnit, scope and sync notes |
-
-**Plan rows from the master sheet (`lib/plan.ts`).** `planFromSheet(rows, existing)` returns the rows and a list of conflicts.
-
-| Plan action | When |
-| --- | --- |
-| `keep` | The sheet row is automated and a test with that id (or title) is implemented |
-| `add` | The row is automated and no test exists, or the test is only a skipped stub |
-| `remove` | The row is marked obsolete and a test carries its id, or a test carries an id that the sheet no longer lists |
-| `manual` | The row is not automated, or it is in conflict |
-
-A row is obsolete when its `status`, `lifecycle` or `state` cell reads obsolete, deprecated, removed, deleted, retired or dropped, or when an `obsolete` or `deprecated` column is set. Tests without an id are never removed.
-
-**Conflicts.** Each of these adds a line under `## Conflicts` in the plan and sets the status to `NEED CLARIFICATION`. The rows involved stay `manual`, so nothing is added or deleted on a guess:
-
-- A row has no id.
-- The same id is on several rows with different titles, automate flags, or obsolete flags.
-- A row is marked not automated, but a test for it already exists.
-- More than half of the tests on disk carry ids that the sheet does not list. The plan refuses to remove that many and asks instead.
-
-The sync prompt tells the agent to leave conflicting rows alone and to record them in its notes.
-
-### 6.7 CI
+### In GitHub Actions
 
 **`playwright.yml`**
 
 | Trigger | What runs |
 | --- | --- |
-| Pull request to `main` | Chromium only, scoped tests, in parallel with 4 workers. Scope includes up to three graph parents (`PLAYWRIGHT_SCOPE_PARENTS=1`). Resolves scope without strict mode, so a changed component with no tests produces a warning |
-| Nightly 02:30 UTC, manual dispatch | Chromium, Firefox, WebKit; unscoped |
-| Chromium leg, after the main run | A non-blocking step runs `chromium-perf` with `--workers=1` and `continue-on-error: true`. It uses `reports-perf` and `test-results-perf`. On pull requests it is scoped to the same folders |
-| Artifacts | `playwright-report-<browser>` and `playwright-report-chromium-perf`, kept 7 days |
+| Pull request to `main` | Install, typecheck, `build:ci`, `npx storybook build`, Chromium only, 4 workers, scoped to the changed components and every component that uses them. A missing test folder is a warning. The job still passes |
+| After that Chromium run | `chromium-perf`, one worker, `continue-on-error`. A hang check, not a merge blocker |
+| Manual run | Full Chromium suite, no scope filter |
 
-**`playwright-heal.yml` (after a pull-request Chromium failure)**
+Reports are kept for 7 days: `playwright-report-<browser>` and `playwright-report-chromium-perf`.
 
-This workflow runs from `main` when the Playwright workflow fails on a pull request. Nightly failures do not start it.
+**Scope rules used by that job**
 
-| Step | What it does |
+- A path under `src/components/modus-wc-<name>/` selects that component.
+- Every component in `reverseImpact` that uses a changed component is added. A Logo change runs Navbar and App menu. A Navbar change does not run Logo, because Logo is inside Navbar. Set `PLAYWRIGHT_PARENT_CAP` only to limit that list.
+- Compose, slot, and hosts children are recorded and not run.
+- The full suite runs when the diff touches shared rendering or shared test code: `src/styles/`, `src/providers/`, `src/icons/`, the component-wide modules, Storybook or Stencil config, fixtures, assertions, or `pages/base.page.ts`. It also runs when no component file changed, or when a changed file is tied to no component.
+- `src/components.d.ts` and `src/svg-assets/generated/` are ignored, so a build does not expand the run.
+- A component with no `tests/components/<name>/` folder is left out of the pull-request run, and the check warns. `ready for QA` plans that component and every component that uses it, writes the missing suites, and verify fails until each of those folders exists. App menu is a `reverseImpact` parent of Logo; a Logo pull request runs `tests/components/app-menu/` when that folder exists.
+
+**`playwright-heal.yml`** starts from `main` only after Chromium fails on a pull request. See section 12.
+
+**`qa-playwright-cursor.yml`** starts from `main` when an allowlisted user comments `ready for QA`. See section 12.
+
+A change to either comment workflow does nothing until that file is on the default branch.
+
+### Runner settings
+
+| Setting | Value |
 | --- | --- |
-| Decide | Reads the Chromium JUnit report. A functional failure can be healed once. A commit whose message is `test: heal Playwright failures` is not healed again. A missing report, a fork, or a performance-only failure stops here. |
-| Heal | The Cursor agent may edit only the Playwright test folders. It updates a test when this pull request made the old assertion wrong. A file named in the heal note must be saved on disk. If no test file changed, the agent is asked once more to write it. It leaves the test red when the assertion is still the correct behavior, and it must not add `test.skip`, `test.fixme`, or `test.fail` to hide a failure. |
-| Verify | Applies the patch with no secrets, typechecks, and reruns the changed spec files. |
-| Publish | Opens a review pull request onto a `playwright-heal/` branch. It does not update the pull request head. `jewel-shajan` or `Kavin-Trimble` reviews that diff. The `playwright-heal` status stays pending until then. It is a failure when the tests were left unchanged, when a named file was not saved, or when the edit was rejected. |
+| Projects | `chromium` skips `performance.spec.ts`. `chromium-perf` runs only that file |
+| Workers | 4 in CI for the functional suite. One for performance. Locally, half the CPU cores |
+| Retries | One in CI, none locally |
+| Reports | Console list, HTML under `reports/`, JUnit at `reports/results.xml` |
+| Artifacts | Trace, screenshot, and video on failure |
+| Budgets | 8000 ms to open a story, 1000 ms to paint an update. Both live in `chromium-perf` |
 
-**`qa-playwright-cursor.yml` ("ready for QA")**
+## 11. What the tests cover
 
-Three jobs separate what runs LLM-written code from what holds write tokens.
+Accessibility and CSS specs loop the six themes at run time, so one file produces several tests. Counts below are the spike components.
 
-| Job | Permissions | Secrets | What it does |
-| --- | --- | --- | --- |
-| `sync` | `contents: read`, `pull-requests: read`, `checks: read`, `issues: read`, `actions: write` | `CURSOR_API_KEY`, `MASTER_SHEET_CSV` | Checks the comment author, that `qa-approval` has succeeded, that every review thread is resolved, and that required CI is green. Runs the Cursor CLI. Rejects edits outside the Playwright test folders. Saves the diff as a patch and uploads `qa-sync`: the patch, notes, the list of changed files, newly added skips, and the log |
-| `verify` | `contents: read` | None | Checks out the PR head without credentials. Builds, applies the patch to the working tree (no commit), resolves scope in strict mode, typechecks, and runs the scoped suite. Uploads `qa-playwright-report` and `qa-verify` (JUnit, a copy of `scope.json`, any block message) |
-| `publish` | `contents: write`, `pull-requests: write`, `statuses: write` | `BOT_PAT` (falls back to the default token) | Checks the patch again, applies it, commits, and pushes it to the PR branch. Posts the comment and sets the `qa-playwright` status. Never installs, builds or runs anything from the pull request |
+| Component | Stories | Properties | Slots | Interactions | Accessibility | CSS | Shadow DOM | Show code | Performance | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Logo | 4 | 9 | | | 13 | 6 | 2 | 1 | 3 | 41 |
+| Switch | 3 | 7 | | | 16 | 7 | 3 | 1 | 2 | 39 |
+| Navbar | 1 | 12 | 6 | 9 | 6 | | | | | 34 |
+| App menu | 3 | 2 | | | 1 | | | | | 6 |
 
-`publish` rechecks the patch before it pushes. Every path must be under `playwright_automation/{tests,pages,specs,assertions,fixtures}`, with no `..`, and no entry may be a symbolic link or a submodule. The push token is in the environment of the push step only. The step runs with hooks disabled. The report script is read from the default branch.
+The Logo total includes three host checks in `logo/hosts.spec.ts` and its performance tests. Switch totals include performance tests. App menu accessibility is one axe test on the default list render, not a six-theme loop.
 
-```mermaid
-sequenceDiagram
-  participant U as Allow-listed user
-  participant S as sync job
-  participant V as verify job
-  participant P as publish job
-  participant R as Repo / PR
-  U->>S: comments "ready for QA"
-  S->>S: qa-approval succeeded, review threads resolved, other checks green
-  S->>S: resolve scope (PLAYWRIGHT_SCOPE_PARENTS=1), build plan
-  S->>S: Cursor CLI edits tests (prompt from default branch, composer-2.5)
-  S->>S: diff guard: reject edits outside the Playwright dirs
-  S->>V: qa-sync artifact (patch, notes)
-  V->>V: apply patch (working tree), strict scope, typecheck, scoped suite
-  V->>P: qa-verify artifact (JUnit, scope)
-  P->>P: re-check patch paths
-  P->>R: commit and push the patch
-  P->>R: PR comment + "qa-playwright" commit status
-  Note over P: A newly added test.skip or test.fixme fails the run
+| Area | What is checked |
+| --- | --- |
+| Rendering | Logo and Switch render on the canvas, inside a shadow parent, and on the autodocs page. Navbar renders the embedded logo, the main-menu slot, and the profile avatar |
+| Properties | Logo: name, emblem, alt text, viewBoxes, and the emblem through Controls. Switch: size `lg`, label, checked, unchecked, indeterminate, disabled, value through Controls. Navbar: logo name, condensed mode, and each visibility flag, with condensed through Controls |
+| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss uses `expectKnownDefect` until the component emits. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
+| Accessibility | Axe on all six themes for Logo, Switch (enabled and disabled), and Navbar. ARIA snapshots for Logo (`img`) and Switch (`switch`). Focus outline on Switch |
+| Theme and shadow | Logo fill tokens. Switch radius token read from the stylesheet that declares it. Theme attribute crosses into the shadow wrapper for Logo and Switch |
+| Docs | Show code contains the component tag for Logo and Switch, and matches the canvas |
+| Performance | Logo: ready, name change, emblem change. Switch: ready, value change |
+
+Navbar and App menu have no CSS, shadow-DOM, show-code, or performance specs. A new suite is a folder, a page object, a fixture in `fixtures/test.ts`, and the story ids registered in `global-setup.ts`.
+
+### Logo inside Navbar and App menu
+
+The graph records Logo as composed into Navbar and into App menu (`reverseImpact` of Logo is `modus-wc-navbar` and `modus-wc-app-menu`). A Logo change therefore runs the Navbar and App menu suites when those folders exist. `tests/components/logo/hosts.spec.ts` also opens both hosts from the Logo folder and checks that each logo paints. A Navbar or App menu change does not run the Logo suite.
+
+### Plan rows
+
+| Action | Meaning |
+| --- | --- |
+| `keep` | The sheet wants the test and it already exists |
+| `add` | The sheet wants a test that is missing, or the test is only a skipped stub |
+| `remove` | The row is obsolete, or the test id is no longer on the sheet |
+| `manual` | Not automated, or the row is in conflict |
+
+A conflict is a row with no id, the same id used with two different meanings, a manual row that already has a test, or more than half of the tests on disk carrying ids the sheet does not list. Those rows are left alone. The spec is marked `NEED CLARIFICATION`.
+
+With no master sheet, the plan follows the tests already on disk. A component with no tests gets three starter rows: stories, properties, and accessibility.
+
+### Adding suites
+
+**Existing folder:** `agent:scope` → `agent:plan` → edit `tests/components/<slug>/` (use `pages/<slug>.page.ts`, `tc('id')` from the sheet) → `agent:audit` → `npm run test:playwright -- tests/components/<slug>`.
+
+**New folder:** add `tests/components/<slug>/`, `pages/<slug>.page.ts`, a fixture in `fixtures/test.ts`, and that page’s `*_STORY_IDS` in `global-setup.ts`. Copy Switch for simple controls; Navbar for slots/menus. With no sheet, `agent:plan` seeds stories, props, and accessibility.
+
+**At scale:** batch 3–5 tags per PR; `ready for QA` after gates green (section 12). Full-library waves and tiers are in [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
+
+### Recorded product defects
+
+These use `expectKnownDefect` so the suite stays green and turns red when the component is fixed. Remove the registry entry when the issue closes.
+
+| Defect | File |
+| --- | --- |
+| Main menu does not emit `mainMenuOpenChange` on outside dismiss | `navbar/slots.spec.ts` |
+| App menu list layout fails axe (nested menu roles) | `app-menu/a11y.spec.ts` |
+
+### Outside this package
+
+Right-to-left layout, reduced motion, and React, Angular, and Vue smoke tests. Enum and select values in the story URL are ignored by the stories; string and boolean URL args still arrive. Prop tests write the DOM property. The Navbar avatar is answered with a local image so the test does not download it.
+
+## 12. How Cursor is used
+
+Cursor runs only in GitHub Actions, only as the Cursor CLI, only on the model Composer 2.5. The secret is `CURSOR_API_KEY` from the QA account. Nothing on a laptop calls this. The merge comment does not call it.
+
+The command in both workflows is:
+
+```text
+agent -p --force --trust --sandbox disabled --model composer-2.5
 ```
 
-Result mapping: a sync block or failure, a build, apply or push failure → `sync-failed`; a skip in the patch, a failed typecheck or test, or a changed component without tests → `failure`; a passing run → `success`. The status is set on the pushed commit when a patch was pushed.
+The prompt is read from the default branch, not from the pull-request branch. The agent must save files. A note that names a file is not an edit until that file is on disk. The agent does not run Playwright, commit, push, or comment. The workflow does those steps after the agent exits.
 
-**`qa-approval.yml`**: the `qa-review` environment needs approval from `jewel-shajan` or `Kavin-Trimble`. CODEOWNERS covers `/playwright_automation/`.
+### Heal — after Chromium fails
 
-### 6.8 Reporting
+Workflow: `playwright-heal.yml`. Prompt: `.github/prompts/playwright-heal.md`.
 
-- **Console**: `list`.
-- **HTML**: `reports/` (also the `playwright-report-<browser>` artifact).
-- **JUnit**: `reports/results.xml`, consumed by `report-ci.mjs`.
-- **PR surface**: a comment with the result (scope, full-run reason, missing-test lists, failures) and a `qa-playwright` commit status.
-- **Run page**: a scope summary and annotations from `resolve-scope.ts`.
-
----
-
-## 7. Test coverage scope
-
-`npx playwright test --list` reports **383 tests in 23 files**: 126 in each of `chromium`, `firefox` and `webkit`, plus 5 in `chromium-perf`. The three browser projects skip `performance.spec.ts`.
-
-The table below lists `chromium` and `chromium-perf` together. Its Total column sums to **131** because the 5 performance tests are included. Subtract those 5 to get the 126 tests each browser project runs. The `css` files expand over 6 themes and the `a11y` files over 6 themes at run time:
-
-| Component | stories | props | slots | interactions | a11y | css | shadow-dom | show-code | performance | Total |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Logo | 4 | 9 | n/a | n/a | 13 (6 themes × 2 + 1) | 6 (themes) | 2 | 1 | 3 | 38 |
-| Switch | 3 | 7 | n/a | n/a | 16 (6 themes × 2 + 4) | 7 (themes + 1) | 4 | 1 | 2 | 40 |
-| Navbar | 2 | 12 | 6 | 9 | 6 (themes) | none | none | none | none | 35 |
-| Table | 1 | 4 | n/a | 6 | 7 (6 themes + 1) | none | none | none | none | 18 |
-
-### Behaviors covered (from test titles)
-
-| Area | Covered |
+| Step | What happens |
 | --- | --- |
-| Rendering | Logo: default canvas with role `img`, custom size classes, `ShadowDomParent`, autodocs page. Switch: default canvas with host and input, `ShadowDomParent`, autodocs page. Navbar: embedded logo, `main-menu` slot, and the profile avatar size (`test.fail` while it renders far above the `sm` token). Table: table, header cells, and body rows. |
-| Props and states | Logo: `name`, `emblem`, `alt` as the accessible name, default accessible name from `name`, emblem viewBox `0 0 32 32`, wordmark viewBox `0 0 106 32`, connect emblem, `developer_console` wordmark (`logo-props-8`), and `emblem` through Storybook Controls. Switch: `size` (`lg` only), label `for` to input `id` and the accessible name, checked / unchecked / indeterminate through `toBeChecked`, disabled state and opacity, and `value` through Storybook Controls. Navbar: `logo-name` and `condensed`, the logo's accessible name, each of the seven button visibility flags (`ai`, `apps`, `help`, `mainMenu`, `notifications`, `search`, `user`) and the `logo` flag, condensed mode replacing the buttons with a More options menu, and `condensed` through Storybook Controls. Table: `density`, `hover`, and `selectable` as multi, single, and none, and `hover` through Storybook Controls. |
-| Slots | Navbar: the `main-menu` slot is hidden, opens on its button with `mainMenuOpenChange` carrying `true`, toggles closed with `false`, and closes on an outside click with `mainMenuOpenChange` `false`. The `notifications` and `apps` slots open and emit. The main-menu button can be hidden. |
-| Events and interactions | Switch: `inputChange` on click, with the new `checked` value read from the event; no `inputChange` when disabled; `inputChange` on Space; `inputFocus` / `inputBlur` on a Tab and Shift+Tab cycle; toggling by keyboard inside the shadow boundary. Navbar: the user card shows the name and email, `signOutClick`, `myTrimbleClick`, the card closes on an outside click with `userMenuOpenChange` false, search reveals its input and emits `searchChange`, `trimbleLogoClick`, `helpClick`, `aiClick`, and the condensed menu items (role `menuitemradio`). Table: sorting ascending, descending and cleared with `sortChange` and `aria-sort`, row selection with an indeterminate select-all and `rowSelectionChange`, select-all, pagination with `paginationChange`, and expanding and collapsing sub rows. |
-| Accessibility | axe (WCAG 2.0 to 2.2 A and AA) on all six themes: enabled and disabled Switch, full-wordmark and emblem Logo, the default Navbar and the default Table; ARIA snapshot tests for Switch (`switch` role) and Logo (`img` role); focus-visible outline after Tab (Switch). A `test.fail` test records the axe `aria-allowed-attr` violation on a sorted Table header. |
-| Theming | Six themes. Logo: fill tokens on host. Switch: `--rounded-badge` read from the stylesheet that declares it, checked on the host and applied to the toggle, and not read from the document root. |
-| Shadow DOM | Switch and Logo inside `*-shadow-host`; `data-theme` propagates into the shadow wrapper |
-| Docs | "Show code" snippet contains the tag, with canvas parity (Switch, Logo) |
-| Performance | Logo: ready budget, `name` change, `emblem` change. Switch: ready budget, `value` change. |
+| Decide | Reads the Chromium JUnit report. A functional failure can be healed once. A missing report, a fork, a performance-only failure, or a commit already titled `test: heal Playwright failures` stops here |
+| Heal | Cursor may edit test folders only. It updates a test when this pull request made the old assertion wrong (a renamed label, a renamed story, an intentional behavior change). A test that still describes the correct behavior is left as it is |
+| Verify | Applies that patch with no secrets, typechecks, and reruns the changed spec files |
+| Publish | Opens a review pull request on `playwright-heal/<pull-request>-<commit>`. It does not push onto the feature branch. `@trimble-oss/modus-wc-qa` reviews it |
 
-### Browsers
+The agent must not add `test.skip`, `test.fixme`, or `test.fail`. If it names a file and does not save it, publish fails. If it changes nothing because the failure is a product bug, the heal status is a failure and Chromium stays red.
 
-Chromium on every PR. Firefox and WebKit on the nightly and manual runs only. The performance project runs on Chromium only.
+Proven once: Navbar label "Main menu" changed to "Open menu" on spike pull request #16. Heal pull request #19 updated the test. Chromium went green.
 
----
+### Ready for QA — create or update tests
 
-## 8. Quality gates and merge flow
+Workflow: `qa-playwright-cursor.yml`. Prompt: `.github/prompts/qa-playwright-sync.md`.
 
-Job permissions, secrets, and the patch rules are in §6.7. The sequence is:
+It starts only when all of these are true:
 
-1. A pull request opens. `playwright.yml` runs scoped Chromium tests in parallel, then the non-blocking performance step. If those Chromium tests fail, `playwright-heal.yml` reads the failure. It updates a test only when this pull request made the old assertion wrong, reruns that test, and opens a review pull request for `jewel-shajan` or `Kavin-Trimble`. It does not change the pull request branch. A test that still describes the correct behavior is left red, and the heal status is a failure. A heal commit is not healed a second time.
-2. `jewel-shajan` or `Kavin-Trimble` approves the `qa-review` deployment. That is the `qa-approval` check. Either person is enough.
-3. Every review thread on the pull request is resolved. A normal conversation comment is not a thread.
-4. An allow-listed user comments `ready for QA`. `sync` starts only when `qa-approval` has succeeded on that commit, the threads are resolved, and `merge-gate`, `spellcheck`, `a11y-check`, and `chromium` are green.
-5. The agent edits tests. The diff guard limits the paths. `verify` runs the patched tests with no secrets. A changed component without tests fails it.
-6. `publish` pushes the patch, posts the comment, and sets the `qa-playwright` status. That push is a new commit, so `qa-approval` asks for approval of the new commit again.
+- The comment is exactly the QA request, from a login in `QA_REQUEST_LOGINS` (or `QA_GITHUB_LOGINS`).
+- `qa-approval` has succeeded on that commit. That is the `qa-review` environment. `@trimble-oss/modus-wc-qa` approves.
+- Every review thread is resolved.
+- `merge-gate`, `spellcheck`, `a11y-check`, and `chromium` are green.
 
-Use one comment for one job:
+A red framework build or Storybook preview does not block it. A comment that also says testing is finished does not start it.
 
-| Comment | When | What runs |
+| Job | Token | What it does |
 | --- | --- | --- |
-| `ready for QA` | Tests still need to be created or updated from the plan | Cursor sync, then verify, then a commit on the pull request |
-| `Testing completed — ready to merge` | Heal is merged or was not needed, and Chromium is already green | Nothing. It is a note for the reviewer. GitHub merge still waits on the required checks |
+| `sync` | Read-only, plus `CURSOR_API_KEY` | Runs scope and plan, then Cursor. Cursor may write under `playwright_automation/tests`, `pages`, `specs`, `assertions`, and `fixtures`. Any other edit is rejected. A new skip or fixme is recorded. The patch is uploaded. Cursor does not push |
+| `verify` | Read-only, no secrets | Checks out the pull request, applies the patch, typechecks, resolves scope in strict mode, and runs the scoped Chromium suite. A changed component that still has no test folder fails this job |
+| `publish` | Write, `BOT_PAT` if set | Checks the paths again, commits onto the pull request, comments, and sets the `qa-playwright` status. It does not install or run the tests |
 
-Do not put both phrases in one comment. The sync job refuses that mix and does not edit tests. `ready for QA` starts only when `merge-gate`, `spellcheck`, `a11y-check`, `chromium`, and `qa-approval` are green. A red framework build or Storybook preview does not block it.
+`publish` accepts only paths under those five folders, with no `..`, and no symlink or submodule. The push token is present only on the push step.
 
-`qa-playwright` is not a required check on `main`. A pull request can merge without that status. Add it to branch protection after one green run on `main` if every pull request should carry synced tests. `SPIKE-REPORT-1449.md` §8 still lists that admin step.
+Verify checks that the run is green. It does not judge whether a new test asserts the behavior the plan asked for. A person reads that diff before merge. Switch and Logo are the suites that were created from an empty folder.
+
+The commit `publish` pushes is a new commit, so `qa-approval` is requested again.
+
+### What Cursor is not allowed to do
+
+| Rule | Heal | Ready for QA |
+| --- | --- | --- |
+| Edit component source under `src/` | No | No |
+| Edit workflows | No | No |
+| Push or merge | No | No. The workflow pushes after verify |
+| Hide a failure with skip, fixme, or expected-fail | No | No |
+| Run a second time on a heal commit | No | — |
+| Spend tokens on the merge comment | No | No |
+
+## 13. Dependencies
+
+| Dependency | Why it is required |
+| --- | --- |
+| `@playwright/test` 1.51 or newer (package declares `^1.51.0`) | The runner |
+| `@axe-core/playwright` (`^4.10.2`) | Accessibility checks inside the specs |
+| `tsx` and `typescript` | Run the control-plane scripts and `typecheck` |
+| Node 20 or newer | The repo pins 20.19.2. Node 22 also builds |
+| Storybook 8.6 at the repo root | Every test opens an iframe story. Local runs use the dev server. CI uses the static build |
+| `npm run build:ci` | Stencil build before Storybook can render |
+| `gh` and `GH_TOKEN` | Pull-request diff and linked issue for scope and plan |
+| `docs/component-graph/component-graph.json` | Which parents to run. Playwright and QA workflows run `npm run build:ci` then `npm run build:graph` in CI (not a stale checkout). The `component-graph` branch is published on `main` merges for the HTML viewer only; automations read the in-run file |
+| `CURSOR_API_KEY` | Heal and `ready for QA` |
+| `QA_REQUEST_LOGINS` | Who may comment `ready for QA` |
+| `BOT_PAT` | Optional. Push token for healed tests and for QA sync. Without it the default token is used, and that push does not start other workflows |
+| `MASTER_SHEET_CSV` | Optional. QA master sheet. Gitignored. Without it the plan uses tests on disk or the three starter rows |
+| `qa-review` environment | Approval from `@trimble-oss/modus-wc-qa` before test generation |
+
+Jest, the root accessibility workflow, and the framework integration builds stay where they are. This package does not replace them. On the spike, the Angular, React, and Vue jobs inside merge-gate are skipped because they need Trimble package tokens.
+
+## 14. Environment variables
+
+| Variable | Effect |
+| --- | --- |
+| `STORYBOOK_URL` | Use this Storybook and do not start a server |
+| `PLAYWRIGHT_SKIP_WEBSERVER` | `1` disables the web server |
+| `CI` | Four workers, one retry, static Storybook |
+| `PLAYWRIGHT_SCOPE_PARENTS` | `1` adds every component that uses a changed component, from `reverseImpact`. Pull requests and QA set this |
+| `PLAYWRIGHT_PARENT_CAP` | Optional maximum for that list. Unset means every component that uses the change |
+| `PLAYWRIGHT_REQUIRE_TESTS` | `1` fails scope when a changed component has no tests. QA verify sets this. Pull-request Chromium does not |
+| `PR_NUMBER` | Use `gh pr diff` for the file list |
+| `BASE_SHA` | Diff base when there is no pull-request number. Default `origin/main` |
+| `MASTER_SHEET_CSV` | Path to the sheet |
+| `PLAYWRIGHT_STORY_BUDGET_MS` | Story-open budget. Default 8000 |
+| `PLAYWRIGHT_UPDATE_BUDGET_MS` | Update budget. Default 1000 |
+| `PLAYWRIGHT_REPORT_DIR` / `PLAYWRIGHT_OUTPUT_DIR` | Report and artifact folders. The performance step uses its own |
 
 ---
 
-## 9. Dependencies
+# Part B — Trial order, cost, and commands
 
-| Dependency | Why it matters |
-| --- | --- |
-| Storybook (dev server locally, static build in CI) | Every test navigates to it; a build that breaks Storybook breaks every test |
-| Stencil build (`build:ci`) | Required before Storybook can render the components |
-| `gh` CLI and `GH_TOKEN` | Scope resolution for PRs and issue lookup |
-| `docs/component-graph/component-graph.json` | Source for parent scope; kept fresh by `build:graph` and `component-graph-check.yml` |
-| Master-sheet CSV | Optional plan source; gitignored; provided through `MASTER_SHEET_CSV` |
-| `CURSOR_API_KEY`, `QA_REQUEST_LOGINS` (or `QA_GITHUB_LOGINS`) | The API key is used by `ready for QA` and by heal. The login list decides who may comment `ready for QA` |
-| `BOT_PAT` | Optional. Token used to push synced or healed tests. Without it the push uses the default token, which does not start other workflows |
+Read this after sections 1–8. Counts for the current suites are in section 11. The November log is `SPIKE-REPORT-1449.md`.
 
----
+## 15. What was tried
 
-## 10. What the suite does not try to prove
+| Step | What happened | What we kept |
+| --- | --- | --- |
+| Comparison | Jest, the default-state accessibility check, the QA sheet, Storybook `play`, and Playwright | Jest and `a11y-check.yml`. Storybook `play` was dropped so public docs stay free of test code |
+| Switch | No Playwright files. The suite was written and run on the Storybook iframe | A suite can start from an empty folder. Playwright against Storybook is the browser check |
+| Logo, issue #1449 | No Playwright files. The same method, recorded in `SPIKE-REPORT-1449.md` | The same method on a second component |
+| Static build | Switch and Logo were run again on the dev server and on a static Storybook build. A Navbar axe flake from a remote avatar was fixed with a local image | Chromium on a static build is the CI path |
+| Navbar heal | Pull request #16 renamed "Main menu" to "Open menu". Chromium failed. Heal pull request #19 updated the test. Chromium passed. The feature branch was not edited | Heal is a reviewed side pull request. It tries once and cannot hide a failure |
+| App menu | App menu gained its own suite. An always-on generator was never run on a real pull request | The generator is removed. Cursor CLI runs only in GitHub Actions, on Composer 2.5 |
+| Still open | One `ready for QA` comment run still needs to be read | A missing suite stays a warning. See section 5 |
 
-These are boundaries of the package. Each one has a place in the design above, so they are not open framework defects.
+Public `*.stories.ts` files stay documentation. Tests live in this package and open the iframe URL (`/iframe.html?id=...`).
 
-| Boundary | Where it is handled |
-| --- | --- |
-| Stories ignore enum and select URL args. String and boolean args still arrive through the URL. | Prop tests call `setProp` (a DOM write). `setPropViaControls` runs only for a control the story wires into the component. A hardcoded story is asserted from its own markup. |
-| Performance numbers are hang checks (`8000` ms to open a story, `1000` ms to paint an update). The update clock is inside the page. | `chromium-perf`, one worker, `continue-on-error`. `test:browsers` does not run them. |
-| A changed component with no test folder does not fail the pull-request check. | The check warns. QA `verify` runs with `PLAYWRIGHT_REQUIRE_TESTS=1` and fails. Failing the pull-request check would block the job that writes the tests. |
-| Pull requests run Chromium. Firefox and WebKit run on the nightly and on a manual dispatch. | `playwright.yml` |
-| `agent:apply` is a local command. CI does not run it, because it writes `test.fixme` stubs. | The sync prompt. Removals in CI are edits the agent makes, then `verify` runs them. |
-| A master sheet drives `remove` only when it has an id column and an obsolete marker. The parser keeps a quoted line break inside one cell. | `plan.ts`, `master-sheet.ts`, `npm run test:unit` |
-| A file that is not a component, not shared, and not a doc or a test forces the full suite when it appears in a diff. Markdown, unit specs, snapshots, `src/components.d.ts`, `src/svg-assets/generated/`, and files under `playwright_automation/{tests,pages,specs}` do not. | `unscopedPaths()` |
-| Tests do not download the Navbar avatar. The story file still points at a remote image for people using Storybook. | `hermeticImages` |
-| The sync job and the heal job can run shell commands. Each token is read-only and each patch is limited to the test folders. | `verify` has no secrets. `publish` does not run the tests. A push without `BOT_PAT` uses the default token, which does not start other workflows. |
-| A failed Chromium run is healed only when this pull request made the old assertion wrong. The update waits on a review pull request. A product failure stays red, and that heal status is a failure. | `playwright-heal.yml`. One attempt per commit. |
-| No pixel baselines, RTL, reduced-motion, or React/Angular/Vue smoke tests. | README, "Out of this package" |
+## 16. Cost, metrics, and agent spend
 
-### Still open
+| Option | Cost | Covers | Does not cover |
+| --- | --- | --- | --- |
+| Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
+| Vitest + `newSpecPage` (Switch prototype) | Local/CI minutes | Fast markup and prop parity on leaf components | Storybook iframe, graph scope, heal |
+| `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
+| This package (Playwright) | $0 license; Actions minutes | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | RTL, reduced motion, framework wrappers |
+| Cursor CLI (Composer 2.5) | Spend-capped `CURSOR_API_KEY`; tokens on label + comment gates | `ready for QA` sync and labeled heal | Laptop runs; WebFetch denied in CLI config |
 
-1. **Four components have Playwright suites.** Logo and Switch have the full file set. Navbar and Table have stories, props, interactions or slots, and axe, and they do not have CSS, shadow-DOM, show-code, or performance specs. The other components get a folder when a pull request changes them. The QA verify job fails until that folder exists.
-2. **Three product defects are recorded with `test.fail`**, so a fix in the component turns the test red until the marker is removed:
-   - The Switch toggle is 0 by 0 pixels in the `ShadowDomParent` story. (`switch/shadow-dom.spec.ts`)
-   - A sorted Table header is `role="button"` and also has `aria-sort`, which axe reports as `aria-allowed-attr`. (`table/a11y.spec.ts`)
-   - The Navbar profile avatar (`size="sm"`, class `modus-wc-w-12`) renders larger than 40px. (`navbar/stories.spec.ts`)
-3. **This package has no lint script.** Root eslint ignores `playwright_automation` because its parser project is the component `tsconfig.json`. The static gates here are `npm run typecheck` and `npm run test:unit`.
+**Metrics collector:** `npm --prefix playwright_automation run metrics:collect` appends one JSON line to `playwright_automation/.agent/metrics.jsonl` (gitignored). It records pass rate, flakes, duration (time to green), heal outcome, reviewer rewrite share, and tokens when env vars are set.
 
-### Facts checked and found not to be problems
+| Metric | Source | Keep agent sync / heal when |
+| --- | --- | --- |
+| Pass & flake rates | JUnit `reports/results.xml` | Pass rate ≥95% over 14 days; flakes &lt;1% |
+| Time to green | `METRICS_DURATION_MS` / CI step | PR Chromium ≤15 min p95 |
+| Heal PR outcomes | `HEAL_OUTCOME` env | ≥50% merged; edits &lt;20% lines |
+| Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
+| Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
 
-- Kebab-case URL args such as `input-id` and `logo-name` match the story arg names.
-- `playwright.yml` resolves scope in CI.
-- Generated `.agent/` files are gitignored.
-- An outside click that closes the Navbar main menu emits `mainMenuOpenChange` with `false`, the same as the other menus.
+Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) (`npm run test:switch-comparison`).
+
+`@trimble-oss/modus-wc-qa` approves `qa-review` before `ready for QA`.
+
+## 17. Day to day
+
+From the repo root, with Node 20 or newer:
+
+```powershell
+npm run test:playwright
+```
+
+`npm --prefix playwright_automation run test:unit` runs the planner checks. Those do not start Storybook.
+
+`npm run test:playwright` runs every functional test on Chromium in parallel. The five performance tests are a separate project: `npm --prefix playwright_automation run test:perf`. Playwright starts `npm run storybook:start` unless something already answers on port 6006, and reuses it when it does. `npm run test:playwright:browsers` runs Chromium, Firefox, and WebKit, and does not run the performance project.
+
+Check types without running anything:
+
+```powershell
+npm --prefix playwright_automation run typecheck
+```
+
+Storybook already running on port 6006:
+
+```powershell
+$env:PLAYWRIGHT_SKIP_WEBSERVER = '1'
+npm run test:playwright -- tests/components/switch
+```
+
+Storybook on another port. `STORYBOOK_URL` also skips the web server:
+
+```powershell
+$env:STORYBOOK_URL = 'http://127.0.0.1:6007'
+npm run test:playwright
+```
+
+Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull request is in section 10.
+
+## 18. Architecture review outcomes (10 items)
+
+| # | Topic | Outcome |
+| --- | --- | --- |
+| 1 | Agent permissions | Sync/heal agent allowlists are read/write paths only (`Shell(*)` denied); agent step has no `GH_TOKEN`; spend-capped `CURSOR_API_KEY` |
+| 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION_RECORD.md](DECISION_RECORD.md)) |
+| 3 | New components | PR fails when a new `modus-wc-*` folder has no tests (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`); changed components warn; `npm run agent:scaffold-missing` uses CEM |
+| 4 | Committed graph | CI runs `build:ci` → `build:graph` before scope; automations read the in-run JSON; branch publish optional (`COMPONENT_GRAPH_PUBLISH_BRANCH`) for the HTML viewer only |
+| 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md); no new Stencil Puppeteer e2e |
+| 6 | Known defects | `fixtures/known-defect.ts`; AST guard over `playwright_automation/`; CI validates issue refs when set |
+| 7 | Governance | `qa-review` team approvals; CODEOWNERS on prompts, workflows, agent config, Playwright paths |
+| 8 | Metrics | Five metrics in §16; `metrics.jsonl` + CI artifact |
+| 9 | Documentation | This file + one-page [DECISION_RECORD.md](DECISION_RECORD.md) (replaces long external doc) |
+| 10 | Sequencing | Security/graph/labels before runner-specific expansion ([DECISION_RECORD.md](DECISION_RECORD.md)) |
+
+**Test target boundaries.** `reverseImpact` lists runtime parents (`composes`, `slot`, `hosts`). Storybook-only edges do not expand CI scope. Framework integration packages are out of scope for this suite.

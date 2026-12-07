@@ -101,7 +101,6 @@ export function resolveScope(
   options: { includeParents?: boolean; parentCap?: number } = {}
 ): ResolvedScope {
   const graph = loadGraph();
-  const parentCap = options.parentCap ?? 3;
   const parentSet = new Set<string>();
   const childSet = new Set<string>();
 
@@ -116,12 +115,17 @@ export function resolveScope(
     }
   }
 
-  const parentTags = [...parentSet].sort().slice(0, parentCap);
+  const sortedParents = [...parentSet].sort();
+  const parentCap = options.parentCap;
+  const parentTags =
+    parentCap !== undefined && parentCap >= 0
+      ? sortedParents.slice(0, parentCap)
+      : sortedParents;
   const composeChildTags = [...childSet].sort();
   const runSet = new Set<string>(changedTags);
   if (options.includeParents) {
-    for (const p of parentTags) {
-      runSet.add(p);
+    for (const parent of parentTags) {
+      runSet.add(parent);
     }
   }
 

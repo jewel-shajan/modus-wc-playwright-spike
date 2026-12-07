@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: playwright-${{ github.workflow }}-${{ github.ref }}
@@ -47,8 +46,17 @@ jobs:
         working-directory: playwright_automation
         run: npm run typecheck
 
+      - name: Playwright AST guards and unit tests
+        working-directory: playwright_automation
+        env:
+          VALIDATE_KNOWN_DEFECT_ISSUES: '1'
+        run: npm run test:unit
+
       - name: Build components
         run: npm run build:ci
+
+      - name: Regenerate component graph
+        run: npm run build:graph
 
       # The suite serves this static build in CI (see playwright.config.ts).
       # Calling storybook directly skips the lint step that storybook:build
@@ -65,18 +73,42 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BASE_SHA: origin/${{ github.event.pull_request.base.ref }}
-          # A change to a child (Logo) also runs up to three parents (Navbar).
+          # A change to a child (Logo) also runs every component that uses it
+          # (reverseImpact in docs/component-graph/component-graph.json).
           PLAYWRIGHT_SCOPE_PARENTS: '1'
+          PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS: '1'
         run: npm run agent:scope
 
       - name: Run tests
+        id: playwright_tests
         working-directory: playwright_automation
         run: |
+          start=$(date +%s%3N)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             npm run test:scoped -- --project=${{ matrix.browser }}
           else
             npx playwright test --project=${{ matrix.browser }}
           fi
+          end=$(date +%s%3N)
+          echo "duration_ms=$((end - start))" >> "$GITHUB_OUTPUT"
+
+      - name: Record Playwright metrics
+        if: always() && steps.playwright_tests.outcome != 'skipped'
+        working-directory: playwright_automation
+        env:
+          METRICS_RUN_KIND: ci-${{ github.event_name }}
+          METRICS_RUNNER: playwright
+          METRICS_DURATION_MS: ${{ steps.playwright_tests.outputs.duration_ms }}
+        run: npm run metrics:collect -- --run-kind "$METRICS_RUN_KIND" --runner "$METRICS_RUNNER" --duration-ms "$METRICS_DURATION_MS"
+
+      - name: Upload Playwright metrics log
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: playwright-metrics-${{ matrix.browser }}
+          path: playwright_automation/.agent/metrics.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Upload report
         if: always()

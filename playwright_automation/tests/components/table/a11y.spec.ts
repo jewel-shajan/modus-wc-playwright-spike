@@ -1,4 +1,8 @@
 import { runAxeOnStory } from '../../../fixtures/a11y.js';
+import {
+  annotateKnownDefect,
+  expectKnownDefect,
+} from '../../../fixtures/known-defect.js';
 import { expect, tc, test } from '../../../fixtures/test.js';
 import { MODUS_THEMES } from '../../../fixtures/themes.js';
 
@@ -19,16 +23,12 @@ test.describe('Table accessibility', () => {
 
   test(
     'should pass axe after a column is sorted',
-    tc('table-a11y-sorted'),
+    {
+      ...tc('table-a11y-sorted'),
+      ...annotateKnownDefect('table-sorted-header-axe'),
+    },
     async ({ tablePage, page }, testInfo) => {
-      // A sortable header gets role="button", which replaces its columnheader
-      // role. Once it is sorted it also carries aria-sort, which is not allowed
-      // on a button, so axe reports aria-allowed-attr. Remove this line when
-      // the table keeps the columnheader role on sortable headers.
-      test.fail(
-        true,
-        'Sorted header has aria-sort on role="button" (axe aria-allowed-attr)'
-      );
+      expectKnownDefect('table-sorted-header-axe');
 
       await tablePage.gotoStory({ storyId: tablePage.storyIds.sorting });
       await tablePage.sortHeader('Name').click();

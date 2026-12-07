@@ -106,6 +106,14 @@ jobs:
             exit 0
           fi
 
+          label_names=$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name]')
+          if ! printf '%s\n' "$label_names" | jq -e 'map(select(. == "playwright-heal")) | length > 0' >/dev/null; then
+            echo "Pull request is missing the playwright-heal label."
+            reason=missing-label
+            finish
+            exit 0
+          fi
+
           message=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}" --jq '.commit.message' | head -n 1)
           if printf '%s' "$message" | grep -q '^test: heal Playwright failures'; then
             echo "This commit is already a heal attempt."
@@ -211,7 +219,6 @@ jobs:
           {
             "permissions": {
               "allow": [
-                "Shell(git)",
                 "Read(src/**)",
                 "Read(playwright_automation/**)",
                 "Write(playwright_automation/tests/**)",
@@ -222,9 +229,8 @@ jobs:
                 "Write(playwright_automation/.agent/**)"
               ],
               "deny": [
-                "Shell(git:push)",
-                "Shell(git:commit)",
-                "Shell(rm)",
+                "WebFetch(*)",
+                "Shell(*)",
                 "Write(.github/**)",
                 "Write(src/**)",
                 "Write(package.json)",
@@ -470,9 +476,9 @@ jobs:
           git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
           heal_url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base "$HEAD_REF" --head "$branch" \
             --title "test: heal Playwright failures for #${PR}" \
-            --body "The Chromium run failed. These test updates passed a rerun. They are not on the pull request branch. jewel-shajan or Kavin-Trimble should review this diff and merge it before that run can go green.")
+            --body "The Chromium run failed. These test updates passed a rerun. They are not on the pull request branch. @trimble-oss/modus-wc-qa should review this diff and merge it before that run can go green.")
           echo "url=${heal_url}" >> "$GITHUB_OUTPUT"
-          gh pr edit "$heal_url" --add-reviewer jewel-shajan --add-reviewer Kavin-Trimble || true
+          gh pr edit "$heal_url" --add-reviewer trimble-oss/modus-wc-qa || true
 
       - name: Comment and set the heal status
         if: needs.decide.outputs.pr != ''

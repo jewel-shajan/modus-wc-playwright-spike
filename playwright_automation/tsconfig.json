@@ -10,5 +10,5 @@
     "noEmit": true
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", "reports", "test-results"]
+  "exclude": ["node_modules", "reports", "test-results", "vitest"]
 }

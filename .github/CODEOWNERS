@@ -1,6 +1,13 @@
-# Global reviewers - these users will be requested for review on all changes
+# Global reviewers
 * @trimble-oss/MWC-Maintainers
 
-# Playwright cases, including the bot commit from QA Playwright, are reviewed by
-# the QA approvers. The qa-review environment approval is still required.
-/playwright_automation/ @jewel-shajan @Kavin-Trimble
+# Playwright package and QA automation
+/playwright_automation/ @trimble-oss/modus-wc-qa @trimble-oss/MWC-Maintainers
+
+# Agent prompts and Playwright / QA workflows
+/.github/prompts/ @trimble-oss/modus-wc-qa
+/.github/workflows/playwright.yml @trimble-oss/modus-wc-qa
+/.github/workflows/playwright-heal.yml @trimble-oss/modus-wc-qa
+/.github/workflows/qa-playwright-cursor.yml @trimble-oss/modus-wc-qa
+/.github/workflows/qa-approval.yml @trimble-oss/modus-wc-qa
+/.cursor/ @trimble-oss/modus-wc-qa
