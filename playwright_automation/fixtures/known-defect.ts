@@ -2,12 +2,6 @@ import { test } from '@playwright/test';
 
 /** Registered product defects: expected to fail until the linked issue is fixed. */
 export const KNOWN_DEFECTS = {
-  'navbar-main-menu-outside-dismiss': {
-    issue: 'trimble-oss/modus-wc-2.0#0',
-    owner: '@trimble-oss/modus-wc-qa',
-    summary:
-      'Outside click does not emit mainMenuOpenChange while the main-menu drawer is open',
-  },
   'app-menu-list-axe': {
     issue: 'trimble-oss/modus-wc-2.0#0',
     owner: '@trimble-oss/modus-wc-qa',
