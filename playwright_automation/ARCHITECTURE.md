@@ -470,7 +470,7 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | Storybook 8.6 at the repo root | Every test opens an iframe story. Local runs use the dev server. CI uses the static build |
 | `npm run build:ci` | Stencil build before Storybook can render |
 | `gh` and `GH_TOKEN` | Pull-request diff and linked issue for scope and plan |
-| `docs/component-graph/component-graph.json` | Which parents to run. Generated in the job by `npm run build:ci` then `npm run build:graph` and gitignored. There is no `component-graph` branch and no graph status check |
+| `docs/component-graph/component-graph.json` | Which parents to run. Generated in the job by `npm run build:ci` (producing `src/custom-elements.json`) then `npm run build:graph` and gitignored. Automations read the in-run file; there is no `component-graph` branch or graph status check |
 | `CURSOR_API_KEY` | Heal and `ready for QA` |
 | `QA_REQUEST_LOGINS` | Who may comment `ready for QA` |
 | `BOT_PAT` | Optional. Push token for healed tests and for QA sync. Without it the default token is used, and that push does not start other workflows |

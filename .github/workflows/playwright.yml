@@ -55,6 +55,9 @@ jobs:
       - name: Build components
         run: npm run build:ci
 
+      - name: Verify custom elements manifest
+        run: test -f src/custom-elements.json
+
       - name: Regenerate component graph
         run: npm run build:graph
 

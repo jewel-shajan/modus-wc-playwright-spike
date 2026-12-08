@@ -49,6 +49,9 @@ coverage/
 # Playwright MCP local session artifacts (screenshots, snapshots)
 .playwright-mcp/
 
+# Component graph (generated in CI via npm run build:graph; not committed)
+docs/component-graph/component-graph.json
+
 # Playwright automation artifacts
 playwright_automation/node_modules/
 playwright_automation/test-results/

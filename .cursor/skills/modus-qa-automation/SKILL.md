@@ -55,7 +55,7 @@ For each changed tag from the PR diff:
 | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Changed component**                                                                            | Stories covering changed props/sizes (`QA-verify` if present). If empty, **all remaining stories** for that tag (default + variants), not the whole library. |
 | **Children it composes** (`edges` where `source` is changed tag, type `composes`/`slot`/`hosts`) | **Default story only**, and only if the change can show through the child (label, feedback, icon).                                                           |
-| **Parents in `reverseImpact[tag]`**                                                              | **Default story only** (e.g. select → date, table). Include every parent.                                                                                   |
+| **Parents in `reverseImpact[tag]`**                                                              | **Default story only** (e.g. select → date, table). Include every parent.                                                                                    |
 
 `reverseImpact` dependents are **mandatory**. Do not drop any of them. Do not walk components that are not in that list.
 

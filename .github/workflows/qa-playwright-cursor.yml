@@ -330,6 +330,7 @@ jobs:
           unset GH_TOKEN GITHUB_TOKEN NODE_AUTH_TOKEN || true
           npm ci
           npm run build:ci
+          test -f src/custom-elements.json
           npm run build:graph
           npm ci --prefix playwright_automation
 
@@ -568,6 +569,7 @@ jobs:
           npm ci
           npm ci --prefix playwright_automation
           npm run build:ci
+          test -f src/custom-elements.json
           npm run build:graph
           npx storybook build
           npm --prefix playwright_automation exec playwright install --with-deps chromium
