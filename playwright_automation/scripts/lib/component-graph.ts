@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { GRAPH_PATH } from './paths.js';
+import { graphPath } from './paths.js';
 
 export interface GraphEdge {
   source: string;
@@ -13,7 +13,7 @@ export interface ComponentGraph {
 }
 
 export function loadGraph(): ComponentGraph {
-  const raw = fs.readFileSync(GRAPH_PATH, 'utf8');
+  const raw = fs.readFileSync(graphPath(), 'utf8');
   return JSON.parse(raw) as ComponentGraph;
 }
 
@@ -88,9 +88,27 @@ export function parentDependents(
   return [...(graph.reverseImpact?.[tag] ?? [])].sort();
 }
 
+/** Specs that check whether a runtime parent's UI still renders. */
+export const UI_IMPACT_SPEC_NAMES = [
+  'hosts.spec.ts',
+  'stories.spec.ts',
+  'a11y.spec.ts',
+] as const;
+
+export function uiImpactSpecNames(present: readonly string[]): string[] {
+  return UI_IMPACT_SPEC_NAMES.filter((name) => present.includes(name));
+}
+
 export interface ResolvedScope {
   changedTags: string[];
+  /** Changed components. Each runs its full `tests/components/<slug>/` folder. */
+  directComponents: string[];
   parentTags: string[];
+  /**
+   * Runtime parents from `reverseImpact` that were not also edited in the diff.
+   * These run only `hosts`, `stories`, and `a11y` specs.
+   */
+  impactedParents: string[];
   composeChildTags: string[];
   /** Tags to run Playwright folders for (slugs derived separately). */
   runTags: string[];
@@ -122,7 +140,10 @@ export function resolveScope(
       ? sortedParents.slice(0, parentCap)
       : sortedParents;
   const composeChildTags = [...childSet].sort();
-  const runSet = new Set<string>(changedTags);
+  const directComponents = [...changedTags].sort();
+  const directSet = new Set(directComponents);
+  const impactedParents = parentTags.filter((tag) => !directSet.has(tag));
+  const runSet = new Set<string>(directComponents);
   if (options.includeParents) {
     for (const parent of parentTags) {
       runSet.add(parent);
@@ -131,7 +152,9 @@ export function resolveScope(
 
   return {
     changedTags,
+    directComponents,
     parentTags,
+    impactedParents,
     composeChildTags,
     runTags: [...runSet].sort(),
   };

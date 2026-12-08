@@ -1,8 +1,4 @@
 import { expectHostEvent } from '../../../assertions/events.js';
-import {
-  annotateKnownDefect,
-  expectKnownDefect,
-} from '../../../fixtures/known-defect.js';
 import { expect, tc, test } from '../../../fixtures/test.js';
 
 /**
@@ -53,13 +49,8 @@ test.describe('Navbar slots', () => {
 
   test(
     'should close the main-menu slot and emit mainMenuOpenChange when the page outside the drawer is clicked',
-    {
-      ...tc('navbar-slots-3'),
-      ...annotateKnownDefect('navbar-main-menu-outside-dismiss'),
-    },
+    tc('navbar-slots-3'),
     async ({ navbarPage, page }) => {
-      expectKnownDefect('navbar-main-menu-outside-dismiss');
-
       await navbarPage.gotoDefault();
       await navbarPage.buttonFor('mainMenu').click();
       await expect(navbarPage.mainMenuSlot).toBeVisible();

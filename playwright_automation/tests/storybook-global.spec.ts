@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 
 /**
  * One Storybook smoke pass. STORYBOOK_SMOKE_FILTER limits story ids (default
- * modus-wc-switch). Set it to * to walk every story in index.json.
+ * components-forms-switch). Set it to * to walk every story in index.json.
+ * Story ids use the Storybook title, not the custom-element tag.
  */
 test('hydrates Storybook stories without page errors', async ({ page, request, baseURL }) => {
   const filter = process.env.STORYBOOK_SMOKE_FILTER ?? 'components-forms-switch';

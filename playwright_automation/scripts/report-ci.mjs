@@ -159,8 +159,12 @@ function buildComment(options) {
   if (!scope) {
     lines.push('No scope file was produced, so the graph filter was not recorded.', '');
   } else {
-    lines.push(`- Changed tags: ${list(scope.changedTags)}`);
-    lines.push(`- Components that use the change: ${list(scope.parentTags)}`);
+    lines.push(
+      `- Direct components (full suite): ${list(scope.directComponents ?? scope.changedTags)}`
+    );
+    lines.push(
+      `- reverseImpact parents (UI-only: hosts, stories, a11y): ${list(scope.impactedParents ?? scope.parentTags)}`
+    );
     lines.push(
       `- Compose children listed from the graph: ${list(scope.composeChildTags)}`
     );

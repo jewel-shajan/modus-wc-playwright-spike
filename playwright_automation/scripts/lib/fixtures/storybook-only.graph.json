@@ -1,0 +1,10 @@
+{
+  "edges": [
+    {
+      "source": "modus-wc-navbar",
+      "target": "modus-wc-logo",
+      "type": "storybook"
+    }
+  ],
+  "reverseImpact": {}
+}

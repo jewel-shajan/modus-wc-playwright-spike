@@ -3,7 +3,7 @@
 **Audience:** component owners, QA, and anyone deciding whether this becomes a required check.  
 **Package:** `playwright_automation/` in the Modus Web Components repository.  
 **Where it has been exercised:** the spike repository `jewel-shajan/modus-wc-playwright-spike`. It is not yet a required check on Trimble `main`.  
-**How to read this:** sections 1–8 are the decision. Sections 9–14 are the design. Sections 15–18 are trial order, cost, metrics, and architecture-review outcomes. One-page decisions: [DECISION_RECORD.md](DECISION_RECORD.md). Rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
+**How to read this:** sections 1–8 are the decision. Sections 9–14 are the design. Sections 15–18 are trial order, cost, metrics, and architecture-review outcomes. One-page decisions: [DECISION-RECORD.md](DECISION-RECORD.md). Rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
 
 ## 1. Decision of the spike
 
@@ -14,7 +14,7 @@ A green Chromium check means the existing tests for the changed components passe
 Two follow-ups remain before this is required on Trimble `main`:
 
 1. Switch and Logo started with no Playwright files. Both suites were created with this method and run on Chromium. Navbar heal is the proof that a stale test can be updated (section 15).
-2. A component that still has no test folder stays a warning until one GitHub `ready for QA` comment run has been read (section 5).
+2. An existing component that still has no test folder stays a warning until one GitHub `ready for QA` comment run has been read (section 5).
 
 ## 2. What this is
 
@@ -38,8 +38,9 @@ Pull request opens
         │
         ▼
 Chromium tests for the components that changed
-and for every component that uses them
-(from the component graph)
+(full suite) and UI-only checks for every
+runtime parent in reverseImpact
+(hosts, stories, a11y)
         │
         ├── new modus-wc-* folder and no tests ──► fail
         │     (npm run agent:scaffold-missing from CEM)
@@ -105,7 +106,7 @@ These are the choices that change what a green check means. The spike decision i
 | A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Fail when the component folder is new (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`). Warn when an existing component changed and still has no suite, so a later `ready for QA` comment can still run |
 | Who may merge a healed test | Bot pushes to the feature branch. Or a person reviews a separate pull request | Keep the separate review pull request. This is already how heal works |
 | Who may accept generated tests | QA sync commits onto the feature branch after the tests pass. Or it also opens a review pull request | Keep the commit on the feature branch for now, and require a person to read the diff. Verify only checks that the run is green. A shallow test can pass. Move to a review pull request if that reading does not happen |
-| Where a changed component is used | Run every component in `reverseImpact`, or cap the list | Run every component that uses the change. The list is `reverseImpact` in `docs/component-graph/component-graph.json`. The workflow is written so `ready for QA` adds a suite for any of those that do not have one, and verify fails until those folders exist |
+| Where a changed component is used | Run every component in `reverseImpact`, or cap the list | Run UI-only checks (`hosts`, `stories`, `a11y`) for every runtime parent in `reverseImpact`. A parent that the same diff also edits keeps its full suite. Storybook-only edges stay out. `PLAYWRIGHT_PARENT_CAP` can limit the parent list |
 
 ## 6. Coverage today
 
@@ -119,7 +120,6 @@ Logo also checks that it paints inside Navbar and App menu (`tests/components/lo
 
 Known product defects use `annotateKnownDefect` / `expectKnownDefect` in `fixtures/known-defect.ts` (issue ref + owner). The AST guard rejects raw `test.skip`, `test.fixme`, or `test.fail` in specs.
 
-- Navbar: main menu outside dismiss (`mainMenuOpenChange`).
 - App menu: list layout axe (nested menu roles).
 - Table: sorted header axe (`aria-allowed-attr`).
 
@@ -301,7 +301,7 @@ Local Storybook is the dev server. CI serves the static `storybook-static` build
 
 | Trigger | What runs |
 | --- | --- |
-| Pull request to `main` | Install, typecheck, `build:ci`, then `build:graph` (setup only, not a status check), `npx storybook build`, Chromium only, 4 workers, scoped to the changed components and every component that uses them. A new `modus-wc-*` folder with no tests fails. An existing component with no suite warns |
+| Pull request to `main` | Install, typecheck, `build:ci`, then `build:graph` (setup only, not a status check), `npx storybook build`, Chromium only, 4 workers. Changed components run their full folder. `reverseImpact` runtime parents run `hosts`, `stories`, and `a11y` only. A new `modus-wc-*` folder with no tests fails. An existing component with no suite warns |
 | After that Chromium run | `chromium-perf`, one worker, `continue-on-error`. A hang check, not a merge blocker |
 | Manual run | Full Chromium suite, no scope filter |
 
@@ -310,11 +310,11 @@ Reports are kept for 7 days: `playwright-report-<browser>` and `playwright-repor
 **Scope rules used by that job**
 
 - A path under `src/components/modus-wc-<name>/` selects that component.
-- Every component in `reverseImpact` that uses a changed component is added. A Logo change runs Navbar and App menu. A Navbar change does not run Logo, because Logo is inside Navbar. Set `PLAYWRIGHT_PARENT_CAP` only to limit that list.
+- Every runtime parent in `reverseImpact` (`composes`, `slot`, `hosts`) is added for UI-only checks: `hosts.spec.ts`, `stories.spec.ts`, and `a11y.spec.ts`. A Logo change runs those files for Navbar and App menu, plus the full Logo folder (including `tests/components/logo/hosts.spec.ts`). Behavioral parent files (`props`, `slots`, `interactions`, `css`, `shadow-dom`, `show-code`, `performance`) are not run. A parent that the same pull request also edits keeps its full folder. A Navbar change does not run Logo, because Logo is inside Navbar. Set `PLAYWRIGHT_PARENT_CAP` only to limit the parent list. Storybook-only edges do not add parents.
 - Compose, slot, and hosts children are recorded and not run.
 - The full suite runs when the diff touches shared rendering or shared test code: `src/styles/`, `src/providers/`, `src/icons/`, the component-wide modules, Storybook or Stencil config, fixtures, assertions, or `pages/base.page.ts`. It also runs when no component file changed, or when a changed file is tied to no component.
 - `src/components.d.ts` and `src/svg-assets/generated/` are ignored, so a build does not expand the run.
-- A component with no `tests/components/<name>/` folder is left out of the pull-request run, and the check warns. `ready for QA` plans that component and every component that uses it, writes the missing suites, and verify fails until each of those folders exists. App menu is a `reverseImpact` parent of Logo; a Logo pull request runs `tests/components/app-menu/` when that folder exists.
+- A component with no `tests/components/<name>/` folder is left out of the pull-request run, and the check warns. `ready for QA` plans that component and every runtime parent, writes the missing suites, and verify fails until each of those folders exists. App menu is a `reverseImpact` parent of Logo; a Logo pull request runs App menu `hosts`, `stories`, and `a11y` when that folder exists.
 
 **`playwright-heal.yml`** starts from `main` only after Chromium fails on a same-repo pull request that carries the `playwright-heal` label. `build:ci` then `build:graph` run as non-gating setup before scope resolution. See section 12.
 
@@ -350,7 +350,7 @@ The Logo total includes three host checks in `logo/hosts.spec.ts` and its perfor
 | --- | --- |
 | Rendering | Logo and Switch render on the canvas, inside a shadow parent, and on the autodocs page. Navbar renders the embedded logo, the main-menu slot, and the profile avatar |
 | Properties | Logo: name, emblem, alt text, viewBoxes, and the emblem through Controls. Switch: size `lg`, label, checked, unchecked, indeterminate, disabled, value through Controls. Navbar: logo name, condensed mode, and each visibility flag, with condensed through Controls |
-| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss uses `expectKnownDefect` until the component emits. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
+| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. An outside click closes the user menu and the main menu and emits `false`. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
 | Accessibility | Axe on all six themes for Logo, Switch (enabled and disabled), and Navbar. ARIA snapshots for Logo (`img`) and Switch (`switch`). Focus outline on Switch |
 | Theme and shadow | Logo fill tokens. Switch radius token read from the stylesheet that declares it. Theme attribute crosses into the shadow wrapper for Logo and Switch |
 | Docs | Show code contains the component tag for Logo and Switch, and matches the canvas |
@@ -360,7 +360,7 @@ Navbar and App menu have no CSS, shadow-DOM, show-code, or performance specs. A 
 
 ### Logo inside Navbar and App menu
 
-The graph records Logo as composed into Navbar and into App menu (`reverseImpact` of Logo is `modus-wc-navbar` and `modus-wc-app-menu`). A Logo change therefore runs the Navbar and App menu suites when those folders exist. `tests/components/logo/hosts.spec.ts` also opens both hosts from the Logo folder and checks that each logo paints. A Navbar or App menu change does not run the Logo suite.
+The graph records Logo as composed into Navbar and into App menu (`reverseImpact` of Logo is `modus-wc-navbar` and `modus-wc-app-menu`). A Logo change runs the full Logo suite and UI-only checks on Navbar and App menu (`hosts`, `stories`, `a11y`) when those files exist. `tests/components/logo/hosts.spec.ts` opens both hosts from the Logo folder and checks that each logo paints. A Navbar or App menu change does not run the Logo suite. Storybook-only edges and framework wrapper packages stay out of scope.
 
 ### Plan rows
 
@@ -389,8 +389,8 @@ These use `expectKnownDefect` so the suite stays green and turns red when the co
 
 | Defect | File |
 | --- | --- |
-| Main menu does not emit `mainMenuOpenChange` on outside dismiss | `navbar/slots.spec.ts` |
 | App menu list layout fails axe (nested menu roles) | `app-menu/a11y.spec.ts` |
+| Sorted table header has `aria-sort` on `role="button"` | `table/a11y.spec.ts` |
 
 ### Outside this package
 
@@ -486,7 +486,7 @@ Jest, the root accessibility workflow, and the framework integration builds stay
 | `STORYBOOK_URL` | Use this Storybook and do not start a server |
 | `PLAYWRIGHT_SKIP_WEBSERVER` | `1` disables the web server |
 | `CI` | Four workers, one retry, static Storybook |
-| `PLAYWRIGHT_SCOPE_PARENTS` | `1` adds every component that uses a changed component, from `reverseImpact`. Pull requests and QA set this |
+| `PLAYWRIGHT_SCOPE_PARENTS` | `1` adds every runtime parent from `reverseImpact` for UI-only checks (`hosts`, `stories`, `a11y`). A parent also edited in the diff keeps its full suite. Pull requests and QA set this |
 | `PLAYWRIGHT_PARENT_CAP` | Optional maximum for that list. Unset means every component that uses the change |
 | `PLAYWRIGHT_REQUIRE_TESTS` | `1` fails scope when a changed component has no tests. QA verify sets this |
 | `PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS` | `1` on pull-request Chromium. Fails when a new `modus-wc-*` folder has no tests. Existing components without suites still warn |
@@ -537,7 +537,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
 | Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
 
-Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). On 8 Dec 2026, ten Playwright Switch runs were 100% pass / 0% flake (cold 14479 ms, warm mean 13754 ms). Ten Vitest browser runs plus the Switch Storybook smoke were also 100% / 0% (combined cold 8318 ms, warm mean 7328 ms). Cursor tokens were not metered.
+Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). On 8 Dec 2026, ten Playwright Switch runs (37 cases) were 100% pass / 0% flake. The first run took 14.5 s and repeat runs averaged 13.8 s (0.37 s per test). Six Vitest browser cases plus one Storybook smoke test were also 100% / 0%. The first run took 8.3 s and repeat runs averaged 7.3 s (1.04 s per test). Simulated heal rewrite share was 0% on both sides. Cursor tokens were not metered. Vitest Browser Mode still drives Chromium through Playwright, so pairing it with a Storybook smoke check means two browser harnesses, a custom Stencil and theme CSS loader, and synthetic HTML instead of composed Storybook stories (Controls, Show code, and host compositions such as Logo inside Navbar and App menu). Keep one Playwright harness for CI and heal. `npm run test:switch-comparison` writes a single-run JSON snapshot and does not replace that 10-run scorecard.
 
 `@trimble-oss/modus-wc-qa` approves `qa-review` before `ready for QA`.
 
@@ -580,14 +580,14 @@ Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull
 | # | Topic | Outcome |
 | --- | --- | --- |
 | 1 | Agent permissions | Sync/heal agent allowlists are read/write paths only (`Shell(*)` denied); agent step has no `GH_TOKEN`; spend-capped `CURSOR_API_KEY` |
-| 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION_RECORD.md](DECISION_RECORD.md)) |
+| 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION-RECORD.md](DECISION-RECORD.md)) |
 | 3 | New components | PR fails when a new `modus-wc-*` folder has no tests (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`); changed components warn; `npm run agent:scaffold-missing` uses CEM |
 | 4 | Dynamic graph | CI runs `build:ci` → `build:graph` before scope as setup only. `component-graph.json` is gitignored. No branch publish and no graph status check |
-| 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md); no new Stencil Puppeteer e2e |
+| 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md): one Playwright harness for CI and heal. Vitest browser mode is a second harness and stays Switch-only. No new Stencil Puppeteer e2e |
 | 6 | Known defects | `fixtures/known-defect.ts`; AST guard over `playwright_automation/`; CI validates issue refs when set |
 | 7 | Governance | `qa-review` team approvals; CODEOWNERS on prompts, workflows, agent config, Playwright paths |
 | 8 | Metrics | Five metrics in §16; `metrics.jsonl` + CI artifact |
-| 9 | Documentation | This file + one-page [DECISION_RECORD.md](DECISION_RECORD.md) (replaces long external doc) |
-| 10 | Sequencing | Security/graph/labels before runner-specific expansion ([DECISION_RECORD.md](DECISION_RECORD.md)) |
+| 9 | Documentation | This file + one-page [DECISION-RECORD.md](DECISION-RECORD.md) (replaces long external doc) |
+| 10 | Sequencing | Security/graph/labels before runner-specific expansion ([DECISION-RECORD.md](DECISION-RECORD.md)) |
 
-**Test target boundaries.** `reverseImpact` lists runtime parents (`composes`, `slot`, `hosts`). Storybook-only edges do not expand CI scope. Framework integration packages are out of scope for this suite.
+**Test target boundaries.** `reverseImpact` lists runtime parents (`composes`, `slot`, `hosts`). Directly changed components run their full suite. Those parents run UI-only checks (`hosts`, `stories`, `a11y`) unless the same diff also edits the parent. Storybook-only edges do not expand CI scope. Framework integration packages are out of scope for this suite.
