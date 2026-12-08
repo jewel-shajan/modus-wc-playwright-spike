@@ -1,0 +1,17 @@
+{
+  "edges": [
+    {
+      "source": "modus-wc-app-menu",
+      "target": "modus-wc-logo",
+      "type": "composes"
+    },
+    {
+      "source": "modus-wc-navbar",
+      "target": "modus-wc-logo",
+      "type": "composes"
+    }
+  ],
+  "reverseImpact": {
+    "modus-wc-logo": ["modus-wc-app-menu", "modus-wc-navbar"]
+  }
+}

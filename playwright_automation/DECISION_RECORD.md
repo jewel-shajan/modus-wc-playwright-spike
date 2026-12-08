@@ -11,7 +11,7 @@
 | `ready for QA` agent sync | `@trimble-oss/modus-wc-qa` | Pilot | One reviewed run; reviewer rewrite share &lt;40%; tokens/run logged |
 | `playwright-heal` | `@trimble-oss/modus-wc-qa` | Pilot | ≥50% heal PRs merged with ≤20% line edits; label `playwright-heal` required. **Revisit** unattended vs label-only once `healOutcome` counts exist in `metrics.jsonl` |
 | Required check on `main` | Leadership | Open | Above + every CEM tag at Tier A ([ROLLOUT-PLAN](ROLLOUT-PLAN.md)). Graph generation is non-gating setup (`build:ci` → `build:graph`) |
-| Runner: Playwright vs Vitest | QA | **Measured** | [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) — Playwright for Storybook browser scope; Vitest for markup parity only |
+| Runner: Playwright vs Vitest | QA | **Measured** | [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) — Playwright stays the CI and heal surface. Vitest browser mode is a faster Switch check (render, Space, axe, theme tokens) plus one Storybook smoke. Not rolled out past Switch |
 | Stencil Puppeteer e2e | — | **Excluded** | Deprecated Stencil v4.43+, removed v5 |
 
 ## Open decisions & owners

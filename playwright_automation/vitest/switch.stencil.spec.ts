@@ -1,10 +1,9 @@
 /**
- * Switch parity on Vitest + jsdom against `npm run build:ci` (`dist/loader`).
- * @vitest/browser and @stencil/vitest are not installed.
- * Gaps vs Playwright: layout, computed CSS tokens, six-theme axe contrast,
- * Storybook iframe/Controls, and Show code. jsdom does not apply the native
- * Space-activates-checkbox behavior, so the keyboard case sends keydown and
- * then click(), which is the activation Chromium performs for Space on a checkbox.
+ * Earlier Switch parity on Vitest + jsdom against `npm run build:ci`.
+ * `vitest.config.ts` includes only `*.browser.spec.ts`, so this file is not
+ * part of `test:vitest:switch`. The measured browser suite is
+ * `switch.browser.spec.ts`. jsdom does not apply native Space-on-checkbox
+ * behavior, so the keyboard case here sends keydown and then click().
  */
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

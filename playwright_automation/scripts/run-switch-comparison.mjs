@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Run Switch on Playwright vs Vitest (Stencil newSpecPage) and write comparison JSON + markdown.
+ * Single-run Switch snapshot: Playwright Chromium vs Vitest browser mode.
+ * Writes `.agent/switch-runner-comparison.json` only. The 10-run scorecard
+ * in SWITCH-RUNNER-COMPARISON.md is maintained by hand.
  */
 import { execFileSync, spawn } from 'child_process';
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'fs';
@@ -12,7 +14,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = join(ROOT, '..');
 const OUT_DIR = join(ROOT, '.agent');
 const OUT_JSON = join(OUT_DIR, 'switch-runner-comparison.json');
-const OUT_MD = join(ROOT, 'SWITCH-RUNNER-COMPARISON.md');
 
 function run(cmd, args, cwd, env = {}) {
   const start = Date.now();
@@ -32,28 +33,6 @@ function run(cmd, args, cwd, env = {}) {
       stdio: ['ignore', 'pipe', 'pipe'],
       maxBuffer: 64 * 1024 * 1024,
     });
-  } catch (err) {
-    status = err.status ?? 1;
-    stdout = `${err.stdout ?? ''}${err.stderr ?? ''}`;
-  }
-  return { status, durationMs: Date.now() - start, stdout };
-}
-
-function runStencilSwitchSpec(repoRoot) {
-  const start = Date.now();
-  let status = 0;
-  let stdout = '';
-  try {
-    stdout = execFileSync(
-      'npx stencil test --spec --max-workers=1 --testPathPattern=modus-wc-switch.spec',
-      {
-        cwd: repoRoot,
-        encoding: 'utf8',
-        shell: true,
-        stdio: ['ignore', 'pipe', 'pipe'],
-        maxBuffer: 64 * 1024 * 1024,
-      }
-    );
   } catch (err) {
     status = err.status ?? 1;
     stdout = `${err.stdout ?? ''}${err.stderr ?? ''}`;
@@ -176,18 +155,12 @@ function main() {
     linesRewritten: 0,
   });
 
-  const stencilUnit = runStencilSwitchSpec(REPO);
-  const vitest = run(
-    'npx',
-    ['vitest', 'run', '--config', 'vitest.config.ts'],
-    ROOT,
-    { CI: '1' }
-  );
+  const vitest = run('npx', ['vitest', 'run', '--config', 'vitest.config.ts'], ROOT, { CI: '1' });
   const vitestMetrics = buildMetricsRow({
     junit: join(ROOT, 'reports', 'vitest-results.xml'),
     runKind: 'comparison',
-    runner: 'vitest-stencil-newSpecPage',
-    durationMs: vitest.durationMs + stencilUnit.durationMs,
+    runner: 'vitest-browser',
+    durationMs: vitest.durationMs,
     tokens: 0,
     healOutcome: '',
     linesGenerated: 0,
@@ -196,76 +169,26 @@ function main() {
 
   const comparison = {
     generatedAt: new Date().toISOString(),
+    scorecard: 'SWITCH-RUNNER-COMPARISON.md is the 10-run scorecard and is not overwritten',
     scope:
-      'Switch only; Playwright opens Storybook iframe; Vitest uses Stencil newSpecPage (not deprecated Puppeteer e2e)',
+      'Switch only. Playwright opens Storybook iframes. Vitest browser mode mounts dist/ in headless Chromium. Stencil Puppeteer e2e is excluded.',
     playwright: {
       exitCode: pw.status,
       listedTests: list.listedTests,
       ...pwMetrics,
-      covers: [
-        'story iframe render',
-        'controls channel',
-        'keyboard',
-        'axe six themes',
-        'CSS tokens',
-        'shadow parent story',
-        'show-code',
-        'performance budgets',
-      ],
-    },
-    stencilUnit: {
-      exitCode: stencilUnit.status,
-      durationMs: stencilUnit.durationMs,
-      note: 'Stencil test --spec on modus-wc-switch.spec.ts (newSpecPage; not Puppeteer e2e)',
     },
     vitest: {
       exitCode: vitest.status,
       ...vitestMetrics,
-      covers: [
-        'markup render',
-        'prop/class on shadow toggle',
-        'label association',
-        'click toggle',
-        'disabled guard',
-      ],
-      doesNotCover: [
-        'Storybook iframe URL args',
-        'axe in real browser',
-        'theme loops',
-        'heal/CI scoped graph',
-      ],
+      covers: ['render', 'Space', 'axe', 'theme tokens on the host'],
+      doesNotCover: ['Storybook Controls', 'Show code', 'heal'],
     },
     recommendation:
-      vitest.status === 0 && pw.status === 0
-        ? 'Keep Playwright for Storybook browser behavior, graph-scoped CI, heal, and a11y; use Vitest+newSpecPage for fast markup/prop parity on leaf components. Do not add Stencil Puppeteer e2e (removed in Stencil v5).'
-        : existsSync(join(REPO, 'storybook-static'))
-          ? 'One runner failed in this snapshot — inspect exit codes in switch-runner-comparison.json.'
-          : 'Build Storybook static output (npx storybook build from repo root), then re-run.',
+      'Keep Playwright for CI and heal. Vitest browser mode is a Switch-only check. See SWITCH-RUNNER-COMPARISON.md.',
   };
 
   writeFileSync(OUT_JSON, `${JSON.stringify(comparison, null, 2)}\n`);
-
-  const md = `# Switch runner comparison (measured)
-
-Generated: ${comparison.generatedAt}
-
-| Metric | Playwright (Storybook) | Vitest (newSpecPage) |
-| --- | --- | --- |
-| Tests (JUnit) | ${pwMetrics.tests} | ${vitestMetrics.tests} |
-| Pass rate | ${(pwMetrics.passRate * 100).toFixed(1)}% | ${(vitestMetrics.passRate * 100).toFixed(1)}% |
-| Duration (ms) | ${pwMetrics.durationMs} | ${vitestMetrics.durationMs} |
-| Flakes (JUnit) | ${pwMetrics.flakeCount} | ${vitestMetrics.flakeCount} |
-| Listed Switch specs | ${list.listedTests} | 5 Vitest cases |
-| Heal / rewrite / tokens | n/a (baseline) | n/a (baseline) |
-| Coverage depth | Storybook + axe + perf | Markup + shadow props (4 parity cases skipped until implemented) |
-
-**Recommendation:** ${comparison.recommendation}
-
-Puppeteer Stencil e2e is excluded (deprecated v4.43+, removed v5).
-`;
-
-  writeFileSync(OUT_MD, md);
-  console.log(md);
+  console.log(JSON.stringify(comparison, null, 2));
 }
 
 main();
