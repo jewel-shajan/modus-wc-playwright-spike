@@ -1,9 +1,21 @@
-# Playwright automation — architecture for review
+# Playwright automation — architecture
 
 **Audience:** component owners, QA, and anyone deciding whether this becomes a required check.  
 **Package:** `playwright_automation/` in the Modus Web Components repository.  
-**Where it has been exercised:** the spike repository `jewel-shajan/modus-wc-playwright-spike`. It is not yet a required check on Trimble `main`.  
-**How to read this:** sections 1–8 are the decision. Sections 9–14 are the design. Sections 15–18 are trial order, cost, metrics, and architecture-review outcomes. One-page decisions: [DECISION-RECORD.md](DECISION-RECORD.md). Rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
+**Where it has been exercised:** the spike repository `jewel-shajan/modus-wc-playwright-spike`. It is not yet a required check on Trimble `main`.
+
+**Source of truth:** The long Google Doc should **link here** for design and workflows—not duplicate them. Use [DECISION-RECORD.md](DECISION-RECORD.md) for owners, thresholds, and revisit triggers; [README.md](README.md) for secrets and local commands.
+
+| Document | Role |
+| --- | --- |
+| [DECISION-RECORD.md](DECISION-RECORD.md) | One-page decisions and promotion gates |
+| **ARCHITECTURE.md** | Full design (this file). Google Doc thread answers: **§18** |
+| [README.md](README.md) | Operator setup |
+| [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md) | Coverage waves |
+| [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) | Switch runner benchmark |
+| [ARCHITECTURE-REVIEW.md](ARCHITECTURE-REVIEW.md) | Pointer into the rows above |
+
+**How to read this:** sections 1–8 are outcomes and open gates before Trimble `main`. Sections 9–14 are the design. Sections 15–18 are trial history, metrics, and the ten architecture-review items.
 
 ## 1. Decision of the spike
 
@@ -99,7 +111,7 @@ Heal cannot hide a failure. It is not allowed to add skip, fixme, or an expected
 
 ## 5. Decisions for this review
 
-These are the choices that change what a green check means. The spike decision is in the third column.
+These are the choices that change what a green check means. The spike decision is in the third column. Owners and revisit rules: [DECISION-RECORD.md](DECISION-RECORD.md) §2. Google Doc discussion map: **§18**.
 
 | Decision | Options | Spike decision |
 | --- | --- | --- |
@@ -138,19 +150,23 @@ This package does not check right-to-left layout, reduced motion, or the React, 
 | Path limit | Cursor may edit only the Playwright test folders. Anything else is dropped |
 | No hidden failures | Heal and QA sync may not add skip, fixme, or expected-fail to make a red test green |
 | One heal per commit | A commit that is already a heal is not healed again |
-| Tokens | Spent on `ready for QA` and on a Chromium failure that is eligible for heal. The merge comment spends none |
+| Heal gate | Same-repo PR with **`playwright-heal`** label (not every Chromium failure) |
+| Tokens | Spent on `ready for QA` and on labeled heal only. The merge comment spends none |
+| Agent CLI | Workflow writes `cli-config.json`: `Shell(*)` and `WebFetch(*)` denied; writes only the five Playwright folders; `unset GH_TOKEN` before `agent`. Scope, plan, scaffold run in the job shell |
 
 On the spike, the Angular, React, and Vue integration jobs inside merge-gate are skipped. They need Trimble package tokens and are outside this test package.
 
 ## 8. What we need from reviewers
 
-1. Accept Chromium on each pull request as the browser check.
-2. Accept heal as a reviewed side pull request, and leave a real product failure red.
-3. Choose the merge rule for a component that still has no tests (section 5, first row).
-4. Agree that generated tests are read by a person before the pull request merges, until a second proof says otherwise.
-5. Treat every known-defect entry in section 6 as a product bug with an owner and issue, not framework debt.
+Items in **§18** are implemented in the spike. Before required status on Trimble `main`, confirm:
 
-Switch and Logo show that a suite can be written from no files. Navbar heal shows that a stale test can be updated without editing the feature branch. After items 3 and 4 are agreed, and one GitHub `ready for QA` comment run has been read, this package can be proposed as a required check on Trimble `main`.
+1. PR Chromium is the browser gate; Firefox/WebKit stay nightly or manual.
+2. Heal stays a reviewed side PR; maintainers add **`playwright-heal`** when appropriate; product bugs stay red.
+3. New component folders must have tests; changed components without suites still warn (section 5)—already enforced in CI.
+4. Promotion counts in [DECISION-RECORD.md](DECISION-RECORD.md) §3 and at least one **`ready for QA`** run read by a person.
+5. Known defects in section 6 use real GitHub issues, not `#0` placeholders.
+
+Evidence in this repo: Switch/Logo from empty folders; Navbar heal on PR #16 / heal PR #19.
 
 ---
 
@@ -408,13 +424,20 @@ agent -p --force --trust --sandbox disabled --model composer-2.5
 
 The prompt is read from the default branch, not from the pull-request branch. The agent must save files. A note that names a file is not an edit until that file is on disk. The agent does not run Playwright, commit, push, or comment. The workflow does those steps after the agent exits.
 
+Each sync/heal job installs CLI permissions before `agent`:
+
+- **Deny:** `Shell(*)`, `WebFetch(*)`, writes outside `playwright_automation/{tests,pages,specs,assertions,fixtures}`.
+- **Agent env:** `unset GH_TOKEN GITHUB_TOKEN` (gate/decide steps still use `gh` with `github.token` or `BOT_PAT` on publish).
+- **Pre-agent:** `agent:scope`, `agent:plan`, `agent:scaffold-missing` (sync only) run as workflow steps, not via agent shell.
+- **Org:** use a spend-capped `CURSOR_API_KEY` in Actions secrets.
+
 ### Heal — after Chromium fails
 
 Workflow: `playwright-heal.yml`. Prompt: `.github/prompts/playwright-heal.md`.
 
 | Step | What happens |
 | --- | --- |
-| Decide | Reads the Chromium JUnit report. A functional failure can be healed once. A missing report, a fork, a performance-only failure, or a commit already titled `test: heal Playwright failures` stops here |
+| Decide | Requires open same-repo PR and **`playwright-heal`** label. Reads Chromium JUnit. Heals once per eligible failure. Stops on missing report, missing label, fork, performance-only failure, or commit titled `test: heal Playwright failures` |
 | Heal | Cursor may edit test folders only. It updates a test when this pull request made the old assertion wrong (a renamed label, a renamed story, an intentional behavior change). A test that still describes the correct behavior is left as it is |
 | Verify | Applies that patch with no secrets, typechecks, and reruns the changed spec files |
 | Publish | Opens a review pull request on `playwright-heal/<pull-request>-<commit>`. It does not push onto the feature branch. `@trimble-oss/modus-wc-qa` reviews it |
@@ -469,7 +492,7 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | Node 20 or newer | The repo pins 20.19.2. Node 22 also builds |
 | Storybook 8.6 at the repo root | Every test opens an iframe story. Local runs use the dev server. CI uses the static build |
 | `npm run build:ci` | Stencil build before Storybook can render |
-| `gh` and `GH_TOKEN` | Pull-request diff and linked issue for scope and plan |
+| `gh` and `GH_TOKEN` | Workflow gate, decide, scope/plan, and publish—not available to the Cursor agent step |
 | `docs/component-graph/component-graph.json` | Which parents to run. Generated in the job by `npm run build:ci` (producing `src/custom-elements.json`) then `npm run build:graph` and gitignored. Automations read the in-run file; there is no `component-graph` branch or graph status check |
 | `CURSOR_API_KEY` | Heal and `ready for QA` |
 | `QA_REQUEST_LOGINS` | Who may comment `ready for QA` |
@@ -577,17 +600,19 @@ Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull
 
 ## 18. Architecture review outcomes (10 items)
 
-| # | Topic | Outcome |
-| --- | --- | --- |
-| 1 | Agent permissions | Sync/heal agent allowlists are read/write paths only (`Shell(*)` denied); agent step has no `GH_TOKEN`; spend-capped `CURSOR_API_KEY` |
-| 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION-RECORD.md](DECISION-RECORD.md)) |
-| 3 | New components | PR fails when a new `modus-wc-*` folder has no tests (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`); changed components warn; `npm run agent:scaffold-missing` uses CEM |
-| 4 | Dynamic graph | CI runs `build:ci` → `build:graph` before scope as setup only. `component-graph.json` is gitignored. No branch publish and no graph status check |
-| 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md): one Playwright harness for CI and heal. Vitest browser mode is a second harness and stays Switch-only. No new Stencil Puppeteer e2e |
-| 6 | Known defects | `fixtures/known-defect.ts`; AST guard over `playwright_automation/`; CI validates issue refs when set |
-| 7 | Governance | `qa-review` team approvals; CODEOWNERS on prompts, workflows, agent config, Playwright paths |
-| 8 | Metrics | Five metrics in §16; `metrics.jsonl` + CI artifact |
-| 9 | Documentation | This file + one-page [DECISION-RECORD.md](DECISION-RECORD.md) (replaces long external doc) |
-| 10 | Sequencing | Security/graph/labels before runner-specific expansion ([DECISION-RECORD.md](DECISION-RECORD.md)) |
+Short answers for the Google Doc threads. Detail is in the sections listed.
+
+| # | Topic | Spike answer | See |
+| --- | --- | --- | --- |
+| 1 | Agent permissions | Path-only writes; `Shell(*)` / `WebFetch` denied; no `GH_TOKEN` on agent; capped API key (org secret) | §7, §12 |
+| 2 | Heal trigger | **`playwright-heal`** label + same-repo only | §3, §12 |
+| 3 | New components | Fail new `modus-wc-*` without tests; warn on changed existing; CEM scaffold | §1, §3, §11 |
+| 4 | Dynamic graph | `build:ci` → `build:graph` in job; JSON gitignored; no graph branch | §13 |
+| 5 | Runner choice | Keep Playwright; Switch benchmark in companion doc | §16, [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) |
+| 6 | Known defects | Registry + AST guard; **open:** real issues instead of `#0` | §6 |
+| 7 | Governance | `qa-review` team + CODEOWNERS on QA paths | §7 |
+| 8 | Metrics | `metrics.jsonl` + artifact; gates in decision record | §16, [DECISION-RECORD.md](DECISION-RECORD.md) §3 |
+| 9 | Documentation | **Long doc links here** + decision record | Top of file |
+| 10 | Sequencing | Hardening and graph before runner migration | Row 5 |
 
 **Test target boundaries.** `reverseImpact` lists runtime parents (`composes`, `slot`, `hosts`). Directly changed components run their full suite. Those parents run UI-only checks (`hosts`, `stories`, `a11y`) unless the same diff also edits the parent. Storybook-only edges do not expand CI scope. Framework integration packages are out of scope for this suite.

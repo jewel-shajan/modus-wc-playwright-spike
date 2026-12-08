@@ -2,7 +2,7 @@
 
 **Status:** Active. Advisory for existing components. Blocking when a brand-new `modus-wc-*` folder has no tests.  
 **Scope:** `playwright_automation/` (exercised on `jewel-shajan/modus-wc-playwright-spike`).  
-**Technical design:** [ARCHITECTURE.md](ARCHITECTURE.md).
+**Technical design (long Google Doc links here, do not duplicate):** [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## 1. What a green check means
 
