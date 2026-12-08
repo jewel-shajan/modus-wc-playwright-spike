@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import path from 'node:path';
+import { before, describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { resolveScope, splitMissingTests } from './component-graph.js';
 import {
   needsFullRun,
@@ -160,6 +162,13 @@ describe('unscopedPaths', () => {
 });
 
 describe('resolveScope', () => {
+  before(() => {
+    process.env.COMPONENT_GRAPH_PATH = path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      'fixtures/logo-parents.graph.json'
+    );
+  });
+
   it('runs the changed component and every component that uses it', () => {
     const scope = resolveScope(['modus-wc-logo'], { includeParents: true });
     assert.deepEqual(scope.parentTags, ['modus-wc-app-menu', 'modus-wc-navbar']);

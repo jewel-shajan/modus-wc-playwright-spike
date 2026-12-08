@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { GRAPH_PATH } from './paths.js';
+import { graphPath } from './paths.js';
 
 export interface GraphEdge {
   source: string;
@@ -13,7 +13,7 @@ export interface ComponentGraph {
 }
 
 export function loadGraph(): ComponentGraph {
-  const raw = fs.readFileSync(GRAPH_PATH, 'utf8');
+  const raw = fs.readFileSync(graphPath(), 'utf8');
   return JSON.parse(raw) as ComponentGraph;
 }
 

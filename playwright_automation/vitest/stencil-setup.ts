@@ -1,2 +1,2 @@
-/** Vitest jsdom hooks for Switch comparison (no Jest stencil framework shim). */
+/** Kept for the earlier jsdom Switch file. Browser mode does not load this setup. */
 export {};

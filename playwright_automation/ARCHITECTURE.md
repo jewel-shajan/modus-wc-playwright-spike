@@ -522,7 +522,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Option | Cost | Covers | Does not cover |
 | --- | --- | --- | --- |
 | Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
-| Vitest + `newSpecPage` (Switch prototype) | Local/CI minutes | Fast markup and prop parity on leaf components | Storybook iframe, graph scope, heal |
+| Vitest browser mode (Switch prototype) | Local/CI minutes | Chromium render, Space, axe, theme tokens on `dist/` | Storybook Controls, Show code, heal |
 | `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
 | This package (Playwright) | $0 license; Actions minutes | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | RTL, reduced motion, framework wrappers |
 | Cursor CLI (Composer 2.5) | Spend-capped `CURSOR_API_KEY`; tokens on label + comment gates | `ready for QA` sync and labeled heal | Laptop runs; WebFetch denied in CLI config |
@@ -537,7 +537,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
 | Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
 
-Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) (`npm run test:switch-comparison`).
+Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). On 8 Dec 2026, ten Playwright Switch runs (37 cases, 378 spec lines + 59 page lines) were 100% pass / 0% flake (cold 14479 ms, warm mean 13754 ms). Ten Vitest browser runs (6 cases, 118 lines) plus the Switch Storybook smoke (1 case, 47 lines) were also 100% / 0% (combined cold 8318 ms, warm mean 7328 ms). Simulated heal rewrite share was 0% on both sides. Cursor tokens were not metered. Keep Playwright for CI and heal. Vitest browser mode stays a Switch-only check. `npm run test:switch-comparison` writes a single-run JSON snapshot and does not replace that 10-run scorecard.
 
 `@trimble-oss/modus-wc-qa` approves `qa-review` before `ready for QA`.
 
@@ -583,7 +583,7 @@ Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull
 | 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION_RECORD.md](DECISION_RECORD.md)) |
 | 3 | New components | PR fails when a new `modus-wc-*` folder has no tests (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`); changed components warn; `npm run agent:scaffold-missing` uses CEM |
 | 4 | Dynamic graph | CI runs `build:ci` → `build:graph` before scope as setup only. `component-graph.json` is gitignored. No branch publish and no graph status check |
-| 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md); no new Stencil Puppeteer e2e |
+| 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md): Playwright stays CI/heal; Vitest browser mode is Switch-only. No new Stencil Puppeteer e2e |
 | 6 | Known defects | `fixtures/known-defect.ts`; AST guard over `playwright_automation/`; CI validates issue refs when set |
 | 7 | Governance | `qa-review` team approvals; CODEOWNERS on prompts, workflows, agent config, Playwright paths |
 | 8 | Metrics | Five metrics in §16; `metrics.jsonl` + CI artifact |
