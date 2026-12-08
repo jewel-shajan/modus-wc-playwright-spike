@@ -462,7 +462,7 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | Storybook 8.6 at the repo root | Every test opens an iframe story. Local runs use the dev server. CI uses the static build |
 | `npm run build:ci` | Stencil build before Storybook can render |
 | `gh` and `GH_TOKEN` | Pull-request diff and linked issue for scope and plan |
-| `docs/component-graph/component-graph.json` | Which parents to run. Playwright and QA workflows run `npm run build:ci` then `npm run build:graph` in CI (not a stale checkout). The `component-graph` branch is published on `main` merges for the HTML viewer only; automations read the in-run file |
+| `docs/component-graph/component-graph.json` | Which parents to run. Generated dynamically in CI: `npm run build:ci` (produces `src/custom-elements.json` via `stencil:build` → `build:cem-json`) then `npm run build:graph`. Not committed to Git; automations read the in-run file |
 | `CURSOR_API_KEY` | Heal and `ready for QA` |
 | `QA_REQUEST_LOGINS` | Who may comment `ready for QA` |
 | `BOT_PAT` | Optional. Push token for healed tests and for QA sync. Without it the default token is used, and that push does not start other workflows |
@@ -573,7 +573,7 @@ Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull
 | 1 | Agent permissions | Sync/heal agent allowlists are read/write paths only (`Shell(*)` denied); agent step has no `GH_TOKEN`; spend-capped `CURSOR_API_KEY` |
 | 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION_RECORD.md](DECISION_RECORD.md)) |
 | 3 | New components | PR fails when a new `modus-wc-*` folder has no tests (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`); changed components warn; `npm run agent:scaffold-missing` uses CEM |
-| 4 | Committed graph | CI runs `build:ci` → `build:graph` before scope; automations read the in-run JSON; branch publish optional (`COMPONENT_GRAPH_PUBLISH_BRANCH`) for the HTML viewer only |
+| 4 | Committed graph | CI runs `build:ci` → `build:graph` before scope; `component-graph.json` is gitignored; `component-graph` branch publishing removed; automations read the in-run JSON |
 | 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md); no new Stencil Puppeteer e2e |
 | 6 | Known defects | `fixtures/known-defect.ts`; AST guard over `playwright_automation/`; CI validates issue refs when set |
 | 7 | Governance | `qa-review` team approvals; CODEOWNERS on prompts, workflows, agent config, Playwright paths |
