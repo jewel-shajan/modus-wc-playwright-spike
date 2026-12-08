@@ -522,7 +522,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Option | Cost | Covers | Does not cover |
 | --- | --- | --- | --- |
 | Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
-| Vitest + `newSpecPage` (Switch prototype) | Local/CI minutes | Fast markup and prop parity on leaf components | Storybook iframe, graph scope, heal |
+| Vitest browser mode (Switch prototype) | Local/CI minutes | Chromium render, Space, axe, theme tokens on `dist/` | Storybook Controls, Show code, heal |
 | `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
 | This package (Playwright) | $0 license; Actions minutes | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | RTL, reduced motion, framework wrappers |
 | Cursor CLI (Composer 2.5) | Spend-capped `CURSOR_API_KEY`; tokens on label + comment gates | `ready for QA` sync and labeled heal | Laptop runs; WebFetch denied in CLI config |
@@ -537,7 +537,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
 | Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
 
-Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) (`npm run test:switch-comparison`).
+Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). On 8 Dec 2026, ten Playwright Switch runs were 100% pass / 0% flake (cold 14479 ms, warm mean 13754 ms). Ten Vitest browser runs plus the Switch Storybook smoke were also 100% / 0% (combined cold 8318 ms, warm mean 7328 ms). Cursor tokens were not metered.
 
 `@trimble-oss/modus-wc-qa` approves `qa-review` before `ready for QA`.
 
