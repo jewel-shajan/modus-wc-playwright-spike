@@ -16,6 +16,6 @@ export default defineConfig({
     setupFiles: ['vitest/stencil-setup.ts'],
     testTimeout: 60_000,
     reporters: ['default', 'junit'],
-    outputFile: { junit: 'reports/vitest-switch.xml' },
+    outputFile: { junit: 'reports/vitest-results.xml' },
   },
 });

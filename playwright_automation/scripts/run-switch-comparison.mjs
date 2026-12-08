@@ -184,7 +184,7 @@ function main() {
     { CI: '1' }
   );
   const vitestMetrics = buildMetricsRow({
-    junit: join(ROOT, 'reports', 'vitest-switch.xml'),
+    junit: join(ROOT, 'reports', 'vitest-results.xml'),
     runKind: 'comparison',
     runner: 'vitest-stencil-newSpecPage',
     durationMs: vitest.durationMs + stencilUnit.durationMs,

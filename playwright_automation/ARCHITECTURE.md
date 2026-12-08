@@ -537,7 +537,9 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
 | Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
 
-Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) (`npm run test:switch-comparison`).
+Empirical Switch comparison (10 consecutive runs, 8 Dec 2026, this workspace): [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). Playwright Chromium Switch, perf excluded: 10/10 runs passed, 37 tests each, flake rate 0%, cold 14479 ms, warm mean 13754 ms. Vitest jsdom parity: 10/10 runs passed, 4 tests each, flake rate 0%, cold 6222 ms, warm mean 6351 ms. `npm run build:ci` was 92.2 s. `npx storybook build` was 14615 ms and is only on the Playwright path. `@vitest/browser` and `@stencil/vitest` are not installed, so Vitest does not cover layout, computed tokens, six-theme axe, Storybook Controls, or Show code.
+
+**Metrics collector:** `npm --prefix playwright_automation run metrics:collect` appends one JSON line to `playwright_automation/.agent/metrics.jsonl` (gitignored). It records pass rate, flakes, duration (time to green), heal outcome, reviewer rewrite share, and tokens when env vars are set.
 
 `@trimble-oss/modus-wc-qa` approves `qa-review` before `ready for QA`.
 
