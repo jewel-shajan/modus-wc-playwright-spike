@@ -1,4 +1,4 @@
-> Historical review. Current architecture and how the findings were resolved are [ARCHITECTURE.md](ARCHITECTURE.md) and [DECISION_RECORD.md](DECISION_RECORD.md).
+> Historical review. Current architecture and how the findings were resolved are [ARCHITECTURE.md](ARCHITECTURE.md) and [DECISION-RECORD.md](DECISION-RECORD.md).
 
 # Architecture Review: Playwright Automation for Modus Web Components
 

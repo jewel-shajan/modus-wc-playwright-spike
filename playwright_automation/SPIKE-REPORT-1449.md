@@ -1,4 +1,4 @@
-> Historical log. Current architecture and review decisions are [ARCHITECTURE.md](ARCHITECTURE.md) and [DECISION_RECORD.md](DECISION_RECORD.md).
+> Historical log. Current architecture and review decisions are [ARCHITECTURE.md](ARCHITECTURE.md) and [DECISION-RECORD.md](DECISION-RECORD.md).
 
 # Spike report: local CI-equivalent run and go/no-go ([#1449](https://github.com/trimble-oss/modus-wc-2.0/issues/1449))
 

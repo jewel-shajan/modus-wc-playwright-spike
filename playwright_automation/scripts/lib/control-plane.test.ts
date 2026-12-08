@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import { resolveScope, splitMissingTests } from './component-graph.js';
+import path from 'node:path';
+import { before, describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import {
+  resolveScope,
+  splitMissingTests,
+  uiImpactSpecNames,
+} from './component-graph.js';
 import {
   needsFullRun,
   parseLinkedIssueNumber,
@@ -160,14 +166,59 @@ describe('unscopedPaths', () => {
 });
 
 describe('resolveScope', () => {
+  before(() => {
+    process.env.COMPONENT_GRAPH_PATH = path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      'fixtures/logo-parents.graph.json'
+    );
+  });
+
   it('runs the changed component and every component that uses it', () => {
     const scope = resolveScope(['modus-wc-logo'], { includeParents: true });
+    assert.deepEqual(scope.directComponents, ['modus-wc-logo']);
+    assert.deepEqual(scope.impactedParents, [
+      'modus-wc-app-menu',
+      'modus-wc-navbar',
+    ]);
     assert.deepEqual(scope.parentTags, ['modus-wc-app-menu', 'modus-wc-navbar']);
     assert.deepEqual(scope.runTags, [
       'modus-wc-app-menu',
       'modus-wc-logo',
       'modus-wc-navbar',
     ]);
+  });
+
+  it('keeps the full suite when a runtime parent is also in the diff', () => {
+    const scope = resolveScope(['modus-wc-logo', 'modus-wc-navbar'], {
+      includeParents: true,
+    });
+    assert.deepEqual(scope.directComponents, ['modus-wc-logo', 'modus-wc-navbar']);
+    assert.deepEqual(scope.impactedParents, ['modus-wc-app-menu']);
+  });
+
+  it('does not add a parent from a Storybook-only edge', () => {
+    const logoGraph = process.env.COMPONENT_GRAPH_PATH;
+    process.env.COMPONENT_GRAPH_PATH = path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      'fixtures/storybook-only.graph.json'
+    );
+    const scope = resolveScope(['modus-wc-logo'], { includeParents: true });
+    process.env.COMPONENT_GRAPH_PATH = logoGraph;
+    assert.deepEqual(scope.impactedParents, []);
+    assert.deepEqual(scope.directComponents, ['modus-wc-logo']);
+  });
+
+  it('selects only UI impact specs for a parent folder', () => {
+    assert.deepEqual(
+      uiImpactSpecNames([
+        'props.spec.ts',
+        'hosts.spec.ts',
+        'stories.spec.ts',
+        'a11y.spec.ts',
+        'slots.spec.ts',
+      ]),
+      ['hosts.spec.ts', 'stories.spec.ts', 'a11y.spec.ts']
+    );
   });
 
   it('keeps a parent cap only when one is set', () => {

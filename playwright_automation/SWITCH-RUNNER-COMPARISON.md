@@ -12,8 +12,9 @@ Generated: 2026-12-08. Switch only. `src/` was not changed.
 | Cases | 37 | 6 browser + 1 smoke |
 | Pass rate | 100% | 100% |
 | Flake rate | 0% | 0% |
-| Cold wall (ms) | 14479 | 8318 (5337 + 2981) |
-| Warm mean, runs 2–10 (ms) | 13754 | 7328 |
+| First run (ms) | 14479 | 8318 (5337 + 2981) |
+| Repeat runs, mean of runs 2–10 (ms) | 13754 | 7328 |
+| Time per test on repeat runs | 0.37 s (37 tests) | 1.04 s (7 tests) |
 | (B) Vitest walls (ms) | — | 5337, 4346, 4681, 4434, 4332, 4255, 4327, 4308, 4273, 4400 |
 | (B) smoke walls (ms) | — | 2981, 3036, 2901, 2945, 2929, 2993, 2919, 2964, 2910, 2996 |
 | (A) walls (ms) | 14479, 13625, 13645, 13678, 13715, 13678, 13716, 13923, 13701, 14104 | — |
@@ -25,4 +26,4 @@ Generated: 2026-12-08. Switch only. `src/` was not changed.
 
 (B) does not cover Storybook Controls, Show code, or the rest of the per-component Playwright assertions (focus/blur stories, performance project). `modus-wc-switch` is light DOM, so the browser spec asserts that fact rather than piercing a shadow root. Heal was simulated from JUnit text. The Cursor CLI was not invoked.
 
-**Recommendation:** Keep the per-component Playwright suite as the CI and heal surface. Use Vitest browser mode as a faster Switch check for render, events, keyboard, axe, and theme tokens, and keep one filtered Storybook smoke for iframe hydration. Do not replace the Playwright Switch specs with this prototype, and do not roll it out to the other components from this spike.
+**Recommendation:** Keep one Playwright harness for CI and heal. Vitest Browser Mode drives Chromium through Playwright, so pairing it with a Storybook smoke check means two browser harnesses, a custom Stencil and theme CSS loader, and synthetic HTML instead of composed Storybook stories (Controls, Show code, and host compositions such as Logo inside Navbar and App menu). Do not replace the Playwright Switch specs with this prototype, and do not roll it out to the other components from this spike.

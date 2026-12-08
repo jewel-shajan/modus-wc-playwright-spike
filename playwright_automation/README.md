@@ -8,7 +8,7 @@ The suite size is reported by `npx playwright test --list` (Switch alone lists *
 
 ## Review packet
 
-Part B (trial, cost, metrics, commands): [ARCHITECTURE.md](ARCHITECTURE.md) sections 15–18. Decisions: [DECISION_RECORD.md](DECISION_RECORD.md). Add tests: section 11; rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
+Part B (trial, cost, metrics, commands): [ARCHITECTURE.md](ARCHITECTURE.md) sections 15–18. Decisions: [DECISION-RECORD.md](DECISION-RECORD.md). Add tests: section 11; rollout: [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md).
 
 ## Limits (why this is not a full Go)
 

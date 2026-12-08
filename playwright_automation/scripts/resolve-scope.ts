@@ -119,7 +119,8 @@ function writeStepSummary(): void {
     lines.push('Full suite: no component source changed.', '');
   } else {
     lines.push(
-      `Scoped to: ${runnableSlugs.map((e) => `\`${e.slug}\``).join(', ') || 'nothing runnable'}`,
+      `Full suite: ${scope.directComponents.map((tag) => `\`${slugFromTag(tag)}\``).join(', ') || 'none'}`,
+      `UI-only reverseImpact parents (hosts, stories, a11y): ${scope.impactedParents.map((tag) => `\`${slugFromTag(tag)}\``).join(', ') || 'none'}`,
       ''
     );
   }
@@ -176,7 +177,10 @@ if (process.argv.includes('--json')) {
   console.log('Playwright scope');
   console.log(`Changed tags: ${scope.changedTags.join(', ') || '(none)'}`);
   console.log(
-    `Where used (reverseImpact${parentCap !== undefined ? `, cap ${parentCap}` : ''}): ${scope.parentTags.join(', ') || '(none)'}`
+    `Direct components (full suite): ${scope.directComponents.join(', ') || '(none)'}`
+  );
+  console.log(
+    `reverseImpact parents, UI-only (hosts, stories, a11y)${parentCap !== undefined ? `, cap ${parentCap}` : ''}: ${scope.impactedParents.join(', ') || '(none)'}`
   );
   console.log(
     `Compose children: ${scope.composeChildTags.join(', ') || '(none)'}`
