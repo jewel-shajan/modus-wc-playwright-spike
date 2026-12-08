@@ -1,5 +1,5 @@
-import { dirname, resolve } from 'path';
-import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -10,12 +10,21 @@ export default defineConfig({
       '@repo': repoRoot,
     },
   },
+  server: {
+    fs: {
+      allow: [repoRoot],
+    },
+  },
   test: {
-    include: ['vitest/**/*.spec.ts'],
-    environment: 'jsdom',
-    setupFiles: ['vitest/stencil-setup.ts'],
+    include: ['vitest/**/*.browser.spec.ts'],
     testTimeout: 60_000,
     reporters: ['default', 'junit'],
-    outputFile: { junit: 'reports/vitest-switch.xml' },
+    outputFile: { junit: 'reports/vitest-results.xml' },
+    browser: {
+      enabled: true,
+      provider: 'playwright',
+      headless: true,
+      instances: [{ browser: 'chromium' }],
+    },
   },
 });
