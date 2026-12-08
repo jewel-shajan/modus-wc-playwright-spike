@@ -430,7 +430,7 @@ export class ModusWcNavbar {
             {this.visibility?.mainMenu && (
               <Fragment>
                 <modus-wc-button
-                  aria-label="Main menu"
+                  aria-label="Open menu"
                   onButtonClick={this.toggleMainMenu}
                   shape="square"
                   size="sm"
