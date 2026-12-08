@@ -120,7 +120,6 @@ Logo also checks that it paints inside Navbar and App menu (`tests/components/lo
 
 Known product defects use `annotateKnownDefect` / `expectKnownDefect` in `fixtures/known-defect.ts` (issue ref + owner). The AST guard rejects raw `test.skip`, `test.fixme`, or `test.fail` in specs.
 
-- Navbar: main menu outside dismiss (`mainMenuOpenChange`).
 - App menu: list layout axe (nested menu roles).
 - Table: sorted header axe (`aria-allowed-attr`).
 
@@ -351,7 +350,7 @@ The Logo total includes three host checks in `logo/hosts.spec.ts` and its perfor
 | --- | --- |
 | Rendering | Logo and Switch render on the canvas, inside a shadow parent, and on the autodocs page. Navbar renders the embedded logo, the main-menu slot, and the profile avatar |
 | Properties | Logo: name, emblem, alt text, viewBoxes, and the emblem through Controls. Switch: size `lg`, label, checked, unchecked, indeterminate, disabled, value through Controls. Navbar: logo name, condensed mode, and each visibility flag, with condensed through Controls |
-| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. The user menu closes on an outside click with `false`; the main menu outside dismiss uses `expectKnownDefect` until the component emits. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
+| Slots and events | Navbar menus open and close and emit `mainMenuOpenChange`, `notifications`, and `apps`. An outside click closes the user menu and the main menu and emits `false`. App menu emits `itemClick` and `layoutChange`. Switch emits `inputChange` with the new checked value, including Space, and does not emit when disabled. Focus and blur follow Tab |
 | Accessibility | Axe on all six themes for Logo, Switch (enabled and disabled), and Navbar. ARIA snapshots for Logo (`img`) and Switch (`switch`). Focus outline on Switch |
 | Theme and shadow | Logo fill tokens. Switch radius token read from the stylesheet that declares it. Theme attribute crosses into the shadow wrapper for Logo and Switch |
 | Docs | Show code contains the component tag for Logo and Switch, and matches the canvas |
@@ -390,8 +389,8 @@ These use `expectKnownDefect` so the suite stays green and turns red when the co
 
 | Defect | File |
 | --- | --- |
-| Main menu does not emit `mainMenuOpenChange` on outside dismiss | `navbar/slots.spec.ts` |
 | App menu list layout fails axe (nested menu roles) | `app-menu/a11y.spec.ts` |
+| Sorted table header has `aria-sort` on `role="button"` | `table/a11y.spec.ts` |
 
 ### Outside this package
 

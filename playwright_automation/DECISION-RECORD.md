@@ -38,7 +38,6 @@ Raw `test.skip`, `test.fixme`, and `test.fail` are blocked. Each row is a produc
 
 | Component | Defect | Spec | Issue | Owner |
 | --- | --- | --- | --- | --- |
-| `modus-wc-navbar` | Marker still expects the main menu to stay open on an outside click. The latest Chromium run passed that assertion, so the marker fails the job until it is removed | `tests/components/navbar/slots.spec.ts` | `#0` | `@trimble-oss/modus-wc-qa` |
 | `modus-wc-app-menu` | List layout fails axe (nested menu roles) | `tests/components/app-menu/a11y.spec.ts` | `#0` | `@trimble-oss/modus-wc-qa` |
 | `modus-wc-table` | Sorted header has `role="button"` and `aria-sort` | `tests/components/table/a11y.spec.ts` | `#0` | `@trimble-oss/modus-wc-qa` |
 

@@ -12,7 +12,7 @@ Read:
 
 - `playwright_automation/.agent/scope.json`
 - `docs/component-graph/component-graph.json` (`reverseImpact`, and edges of type `composes`, `slot`, `hosts`)
-- `playwright_automation/specs/<slug>.md` for each tag in `scope.json` `runTags` (the changed components and every component that uses them)
+- `playwright_automation/specs/<slug>.md` for each tag in `scope.json` `directComponents` and `impactedParents`
 - the pull request and linked issue (the plan command already loads them)
 - `playwright_automation/.agent/master-sheet.csv` when that file exists
 
@@ -29,7 +29,11 @@ Allowed paths only:
 - `playwright_automation/fixtures/**`
 - `playwright_automation/.agent/qa-sync-notes.md`
 
-For each tag in `scope.json` `runTags` (the component that changed, and every component in `reverseImpact` that uses it):
+`directComponents` are the components whose source changed. Write or update the full suite under `tests/components/<slug>/` for each of them.
+
+`impactedParents` are runtime parents from `reverseImpact` (`composes`, `slot`, `hosts` only). A parent that is also in `directComponents` stays on the full suite. For every other parent, touch only `hosts.spec.ts`, `stories.spec.ts`, and `a11y.spec.ts`. Those checks must show the changed component loading inside the parent. Do not add or edit that parent's `props`, `slots`, `interactions`, `css`, `shadow-dom`, `show-code`, or `performance` specs. Storybook-only edges are not parents.
+
+For each tag in `directComponents`, and for UI-only files of each `impactedParents` tag:
 
 | Plan action | What you do                                                                                                                                                                                                                                                                             |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -42,7 +46,7 @@ When a spec says `Status: **NEED CLARIFICATION**`, its `## Conflicts` section li
 
 Edit the spec until the scenario list matches the sheet, issue, and graph, then set `Status: **READY**`. Implement `add` rows as real tests. Do not add `test.skip` or `test.fixme`. Do not run `agent:apply` (it writes `test.fixme` stubs).
 
-`runTags` in `scope.json` is the changed components plus every component that uses them (`reverseImpact` in `docs/component-graph/component-graph.json`). `PLAYWRIGHT_SCOPE_PARENTS=1` turns that on for pull requests and for `ready for QA`. There is no cap unless `PLAYWRIGHT_PARENT_CAP` is set. Do not delete a test in a component that uses the change unless that component's plan lists the id as `remove`.
+`PLAYWRIGHT_SCOPE_PARENTS=1` turns parent UI checks on for pull requests and for `ready for QA`. There is no cap unless `PLAYWRIGHT_PARENT_CAP` is set. Do not delete a test in a component that uses the change unless that component's plan lists the id as `remove`. A changed component is always tested. A component that uses it is tested through the UI-only files above. A component the change uses is not pulled in unless that component's own source also changed.
 
 Page objects stay in `playwright_automation/pages/<slug>.page.ts` and extend `BaseStorybookPage`. Use the page object fixtures (`switchPage`, `logoPage`, and so on) from `fixtures/test.js`. Prefer role locators (`getByRole`) and web-first assertions (`toBeChecked`, `toHaveAccessibleName`) over CSS selectors and `evaluate`. Set props with the page object's `setX` methods. Those write the DOM property. A Storybook control is wired only when that story's `render` reads `args` and sets them on the component. Call `setPropViaControls` only for a wired control, on a story that wires it, and pass a value different from the current one. That check must fail when the Controls channel does not apply the change. One such check per wired control is enough. Do not repeat it on every story that shares the same template. A story whose `render` ignores `args` and hardcodes the markup has no wired controls. Do not call `setPropViaControls` there. Assert the values written in that story. Capture events with `expectHostEvent`. Give every test its own `tc` id (`switch-props-1`); do not reuse an id across tests.
 
