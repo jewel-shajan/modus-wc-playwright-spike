@@ -1,27 +1,28 @@
 # Switch runner comparison (measured)
 
-10 consecutive runs on 8 Dec 2026. Playwright is Chromium against static Storybook (`STORYBOOK_URL=http://127.0.0.1:6010`), performance project excluded. Vitest is jsdom against `dist/` from `npm run build:ci`. `@vitest/browser` and `@stencil/vitest` are not installed. Stencil Puppeteer e2e was not run.
+Generated: 2026-12-08. Switch only. `src/` was not changed.
 
-| Metric | Playwright (Storybook) | Vitest (jsdom + dist) |
+(A) is the existing per-component Playwright + Storybook suite (`--project=chromium components/switch`, 37 tests). Those ten runs were measured earlier the same day against a static Storybook on port 6010.
+
+(B) is Vitest 3.2.7 browser mode (headless Chromium, `@vitest/browser` provider `playwright`) mounting `dist/` plus one global Storybook smoke (`tests/storybook-global.spec.ts`, filter `components-forms-switch`). Ten runs of each layer, then summed per index. Shared setup is `npm run build:ci` (92.2 s) and `npx storybook build` (14.6 s). Smoke reused the already-built `storybook-static` server.
+
+| Metric | (A) Playwright + Storybook | (B) Vitest browser + one Storybook smoke |
 | --- | --- | --- |
-| Runs | 10 | 10 |
-| Tests per run | 37 | 4 |
-| Passed runs | 10 | 10 |
-| Failed runs | 0 | 0 |
+| Runs | 10/10 | 10/10 (both layers) |
+| Cases | 37 | 6 browser + 1 smoke |
 | Pass rate | 100% | 100% |
 | Flake rate | 0% | 0% |
-| Setup | `build:ci` 92.2 s + `storybook build` 14615 ms | `build:ci` 92.2 s |
-| Cold execution | 14479 ms | 6222 ms |
-| Warm execution (mean of runs 2–10) | 13754 ms | 6351 ms |
-| Heal JUnit extract | 1 failed case, `Power` vs `Power-changed` | 1 failed case, same string |
-| Heal diff if the assertion is updated | 1 line | 1 line |
-| Heal outcome (simulated, no Cursor API call) | `merged_unchanged` if that line is the whole patch | `merged_unchanged` if that line is the whole patch |
-| LOC for the suite | 378 spec lines + 59 page-object lines | 96 lines in one spec |
-| Reviewer rewrite share | 0% on the 1-line assertion fix | 0% on the 1-line assertion fix |
-| Estimated sync context | ~6821 tokens (prompt 7263 chars + Switch specs/page/fixture 20024 chars, ÷4) | ~2886 tokens (same prompt + 4279 char spec, ÷4) |
-| `CURSOR_TOKENS_USED` | not metered (CLI not invoked) | not metered (CLI not invoked) |
-| Coverage | Storybook iframe, Controls, keyboard Space, six-theme axe, CSS tokens, shadow host, Show code | Render, label/`inputId`, size, disabled, checked, indeterminate, `inputChange` payload, disabled click silence |
+| Cold wall (ms) | 14479 | 8318 (5337 + 2981) |
+| Warm mean, runs 2–10 (ms) | 13754 | 7328 |
+| (B) Vitest walls (ms) | — | 5337, 4346, 4681, 4434, 4332, 4255, 4327, 4308, 4273, 4400 |
+| (B) smoke walls (ms) | — | 2981, 3036, 2901, 2945, 2929, 2993, 2919, 2964, 2910, 2996 |
+| (A) walls (ms) | 14479, 13625, 13645, 13678, 13715, 13678, 13716, 13923, 13701, 14104 | — |
+| LOC | 378 spec + 59 page | 118 browser spec + 47 smoke |
+| Simulated heal | JUnit name `Power`; rewrite share 0% | Same method; rewrite share 0% |
+| Cursor tokens | `CURSOR_TOKENS_USED` unset | `CURSOR_TOKENS_USED` unset |
 
-**Recommendation:** Keep Playwright for browser behavior, graph-scoped CI, heal, and accessibility. Use Vitest only as a fast markup and prop check for leaf components. Do not replace the Playwright Switch suite. Do not add Stencil Puppeteer e2e.
+(B) covers render, label/`inputId`, light DOM (host `shadowRoot` is null; the checkbox is a child), `size` / `disabled` / `value` / `indeterminate`, `inputChange` `detail.target.checked`, real Space, disabled non-emission, focus outline, axe `wcag2a`+`wcag2aa` on the host, and computed `--rounded-badge` (`32px`) on six themes. The smoke opens each Switch story iframe, expects `body.sb-show-main`, no `.sb-show-errordisplay`, `componentOnReady()`, and no `pageerror`. Static-server `Failed to load resource` 404s (favicon and manager chunks) are ignored.
 
-`list-failed-tests.mjs` parsed both JUnit reports. The intentional `Power-changed` assertions were reverted. `npm run build:graph` wrote 62 nodes and is gitignored. It is not a pull-request gate.
+(B) does not cover Storybook Controls, Show code, or the rest of the per-component Playwright assertions (focus/blur stories, performance project). `modus-wc-switch` is light DOM, so the browser spec asserts that fact rather than piercing a shadow root. Heal was simulated from JUnit text. The Cursor CLI was not invoked.
+
+**Recommendation:** Keep the per-component Playwright suite as the CI and heal surface. Use Vitest browser mode as a faster Switch check for render, events, keyboard, axe, and theme tokens, and keep one filtered Storybook smoke for iframe hydration. Do not replace the Playwright Switch specs with this prototype, and do not roll it out to the other components from this spike.

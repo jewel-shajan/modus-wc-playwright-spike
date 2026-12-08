@@ -522,7 +522,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Option | Cost | Covers | Does not cover |
 | --- | --- | --- | --- |
 | Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
-| Vitest + `newSpecPage` (Switch prototype) | Local/CI minutes | Fast markup and prop parity on leaf components | Storybook iframe, graph scope, heal |
+| Vitest browser mode (Switch prototype) | Local/CI minutes | Chromium render, Space, axe, theme tokens on `dist/` | Storybook Controls, Show code, heal |
 | `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
 | This package (Playwright) | $0 license; Actions minutes | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | RTL, reduced motion, framework wrappers |
 | Cursor CLI (Composer 2.5) | Spend-capped `CURSOR_API_KEY`; tokens on label + comment gates | `ready for QA` sync and labeled heal | Laptop runs; WebFetch denied in CLI config |
@@ -537,7 +537,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
 | Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
 
-Empirical Switch comparison (10 consecutive runs, 8 Dec 2026, this workspace): [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). Playwright Chromium Switch, perf excluded: 10/10 runs passed, 37 tests each, flake rate 0%, cold 14479 ms, warm mean 13754 ms. Vitest jsdom parity: 10/10 runs passed, 4 tests each, flake rate 0%, cold 6222 ms, warm mean 6351 ms. `npm run build:ci` was 92.2 s. `npx storybook build` was 14615 ms and is only on the Playwright path. `@vitest/browser` and `@stencil/vitest` are not installed, so Vitest does not cover layout, computed tokens, six-theme axe, Storybook Controls, or Show code.
+Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). On 8 Dec 2026, ten Playwright Switch runs were 100% pass / 0% flake (cold 14479 ms, warm mean 13754 ms). Ten Vitest browser runs plus the Switch Storybook smoke were also 100% / 0% (combined cold 8318 ms, warm mean 7328 ms). Cursor tokens were not metered.
 
 **Metrics collector:** `npm --prefix playwright_automation run metrics:collect` appends one JSON line to `playwright_automation/.agent/metrics.jsonl` (gitignored). It records pass rate, flakes, duration (time to green), heal outcome, reviewer rewrite share, and tokens when env vars are set.
 
