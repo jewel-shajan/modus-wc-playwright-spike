@@ -1,3 +1,5 @@
+> Historical review. Current architecture and how the findings were resolved are [ARCHITECTURE.md](ARCHITECTURE.md) and [DECISION_RECORD.md](DECISION_RECORD.md).
+
 # Architecture Review: Playwright Automation for Modus Web Components
 
 Reviewer stance: senior test automation engineer. Companion to [`ARCHITECTURE.md`](./ARCHITECTURE.md), which describes the system as built.

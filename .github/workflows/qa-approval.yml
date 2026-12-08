@@ -1,7 +1,7 @@
 name: QA Approval
 
-# One approval per pull request. jewel-shajan or Kavin-Trimble approves the
-# qa-review environment. Either one is enough. A new commit cancels the
+# One approval per pull request. @trimble-oss/modus-wc-qa approves the
+# qa-review environment. A new commit cancels the
 # approval that is still waiting and asks for approval of the new commit.
 # Dependabot pull requests use qa-review-bot-bypass.
 

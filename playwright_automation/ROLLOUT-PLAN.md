@@ -1,6 +1,6 @@
 # Playwright rollout — all components
 
-**57** tags in `docs/component-graph/component-graph.json`. **5** have suites today (Logo, Switch, Navbar, App menu, Table). **52** need a first folder.  
+Component tags are resolved from `src/custom-elements.json` when `npm run build:ci` then `npm run build:graph` run. `docs/component-graph/component-graph.json` is generated and gitignored. **5** suites exist today (Logo, Switch, Navbar, App menu, Table). A new `modus-wc-*` folder needs tests on the same pull request (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS` and `npm run agent:scaffold-missing`).  
 **How to add tests:** [ARCHITECTURE.md](ARCHITECTURE.md) section 11. **Commands:** [README.md](README.md).
 
 ## Done when

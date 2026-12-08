@@ -18,8 +18,14 @@ function run(cmd, args, cwd, env = {}) {
   const start = Date.now();
   let status = 0;
   let stdout = '';
+  const localBin =
+    cmd === 'npx' && args[0] === 'playwright'
+      ? [process.execPath, join(ROOT, 'node_modules', '@playwright', 'test', 'cli.js'), ...args.slice(1)]
+      : cmd === 'npx' && args[0] === 'vitest'
+        ? [process.execPath, join(ROOT, 'node_modules', 'vitest', 'vitest.mjs'), ...args.slice(1)]
+        : null;
   try {
-    stdout = execFileSync(cmd, args, {
+    stdout = execFileSync(localBin ? localBin[0] : cmd, localBin ? localBin.slice(1) : args, {
       cwd,
       encoding: 'utf8',
       env: { ...process.env, ...env },
@@ -58,7 +64,7 @@ function runStencilSwitchSpec(repoRoot) {
 function listPlaywrightSwitchTests(pwEnv = {}) {
   const out = run(
     'npx',
-    ['playwright', 'test', 'tests/components/switch', '--list'],
+    ['playwright', 'test', '--list', '--project=chromium', 'components/switch'],
     ROOT,
     pwEnv
   );
@@ -75,16 +81,36 @@ function startStaticStorybookServer() {
     return { env: {}, stop: () => {}, ready: false };
   }
   const url = `http://127.0.0.1:${STORYBOOK_PORT}`;
-  const child = spawn(
-    'npx',
-    ['--yes', 'http-server@14.1.1', 'storybook-static', '-p', STORYBOOK_PORT, '-s'],
-    { cwd: REPO, stdio: 'ignore', detached: true }
-  );
-  child.unref();
-  const deadline = Date.now() + 60_000;
+  const alreadyUp = (() => {
+    try {
+      execFileSync(
+        process.execPath,
+        ['-e', `fetch('${url}/index.json').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))`],
+        { cwd: ROOT, stdio: 'ignore', timeout: 5_000 }
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+  const command = `npx --yes http-server@14.1.1 storybook-static -p ${STORYBOOK_PORT} -s`;
+  const child = alreadyUp
+    ? null
+    : process.platform === 'win32'
+      ? spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', command], {
+          cwd: REPO,
+          stdio: 'ignore',
+        })
+      : spawn('npx', ['--yes', 'http-server@14.1.1', 'storybook-static', '-p', STORYBOOK_PORT, '-s'], {
+          cwd: REPO,
+          stdio: 'ignore',
+          detached: true,
+        });
+  if (child && process.platform !== 'win32') child.unref();
+  const deadline = Date.now() + (alreadyUp ? 1_000 : 120_000);
   while (Date.now() < deadline) {
     try {
-      execFileSync('npx', ['--yes', 'wait-on@7.2.0', `${url}/index.json`], {
+      execFileSync(process.execPath, ['-e', `fetch('${url}/index.json').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))`], {
         cwd: ROOT,
         stdio: 'ignore',
         timeout: 5_000,
@@ -98,7 +124,8 @@ function startStaticStorybookServer() {
         },
         stop: () => {
           try {
-            process.kill(-child.pid);
+            if (child && process.platform === 'win32') child.kill();
+            else if (child) process.kill(-child.pid);
           } catch {
             /* ignore */
           }
@@ -129,7 +156,7 @@ function main() {
     try {
       pw = run(
         'npx',
-        ['playwright', 'test', 'tests/components/switch', '--project=chromium'],
+        ['playwright', 'test', '--project=chromium', 'components/switch'],
         ROOT,
         server.env
       );

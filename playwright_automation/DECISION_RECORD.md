@@ -2,7 +2,17 @@
 
 **Status:** Proposed for Trimble `main` — Advisory → Required pending graduation criteria below.
 
+**Owners:** `@trimble-oss/modus-wc-qa` (QA + approvals) · `@trimble-oss/modus-wc-maintainers` (library; GitHub team `@trimble-oss/MWC-Maintainers` in CODEOWNERS)  
 **Links:** [ARCHITECTURE.md](ARCHITECTURE.md) · [ROLLOUT-PLAN.md](ROLLOUT-PLAN.md) · [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md)
+
+| Decision | Owner | Status | Promotion criteria |
+| --- | --- | --- | --- |
+| Chromium on PRs | QA + Maintainers | Spike | ≥95% pass rate over 14 CI days; ≤1 flake per 100 runs (metrics.jsonl) |
+| `ready for QA` agent sync | `@trimble-oss/modus-wc-qa` | Pilot | One reviewed run; reviewer rewrite share &lt;40%; tokens/run logged |
+| `playwright-heal` | `@trimble-oss/modus-wc-qa` | Pilot | ≥50% heal PRs merged with ≤20% line edits; label `playwright-heal` required. **Revisit** unattended vs label-only once `healOutcome` counts exist in `metrics.jsonl` |
+| Required check on `main` | Leadership | Open | Above + every CEM tag at Tier A ([ROLLOUT-PLAN](ROLLOUT-PLAN.md)). Graph generation is non-gating setup (`build:ci` → `build:graph`) |
+| Runner: Playwright vs Vitest | QA | **Measured** | [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md) — Playwright for Storybook browser scope; Vitest for markup parity only |
+| Stencil Puppeteer e2e | — | **Excluded** | Deprecated Stencil v4.43+, removed v5 |
 
 ## Open decisions & owners
 

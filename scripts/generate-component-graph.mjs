@@ -11,7 +11,8 @@
  *   (light-DOM children the parent manages, e.g. button-group → button).
  *
  * Outputs (under docs/component-graph/; Playwright/QA regenerate in CI via
- * `npm run build:ci` then `npm run build:graph`; JSON is gitignored):
+ * `npm run build:graph` after `npm run build:ci`. The JSON is gitignored.
+ * There is no component-graph branch publish):
  * - component-graph.json  machine-readable graph + precomputed reverse-impact map
  *   (QA impact uses composes/slot/hosts only; storybook edges are demo-only)
  * - component-graph.mmd   Mermaid flowchart of all edge types

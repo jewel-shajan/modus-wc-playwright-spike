@@ -7,9 +7,9 @@
 
 ## 1. Decision of the spike
 
-The spike adopts this suite as the browser check for components that already have tests. A component that has no tests yet stays advisory.
+The spike adopts this suite as the browser check for components that already have tests. A brand-new `src/components/modus-wc-*/` folder with no `tests/components/<name>/` fails the pull request when `PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS=1` (set on pull-request Chromium). An existing component that changed and still has no suite stays a non-blocking warning until a `ready for QA` run is reviewed.
 
-A green Chromium check means the existing tests for the changed components passed in Chrome against Storybook. It does not mean every component in the library was tested, and it does not mean a brand-new component was opened at all.
+A green Chromium check means the existing tests for the changed components passed in Chrome against Storybook. It does not mean every component in the library was tested. A brand-new component folder without tests does not pass.
 
 Two follow-ups remain before this is required on Trimble `main`:
 
@@ -41,9 +41,16 @@ Chromium tests for the components that changed
 and for every component that uses them
 (from the component graph)
         │
+        ├── new modus-wc-* folder and no tests ──► fail
+        │     (npm run agent:scaffold-missing from CEM)
         ├── pass ──────────────────────────────────────► reviewer may merge
+        │     (ready-for-qa label + qa-review approval
+        │      before a ready for QA comment)
         │
         └── fail
+              │
+              ▼
+        Heal only if same-repo PR and playwright-heal label
               │
               ▼
         Heal reads the failure
@@ -72,9 +79,10 @@ Do not put both phrases in one comment. The QA job refuses that mix.
 
 | Situation | What to do |
 | --- | --- |
-| An existing test failed because a label or behavior in this pull request changed on purpose | Wait for the heal review pull request, review it, merge it, wait for Chromium to pass |
+| An existing test failed because a label or behavior in this pull request changed on purpose | Add the `playwright-heal` label (same-repo PR). Wait for the heal review pull request, review it, merge it, wait for Chromium to pass |
 | An existing test failed because the component is wrong | Fix the component. Leave the test red |
-| A component changed and has no tests | Comment `ready for QA` |
+| A brand-new `modus-wc-*` folder has no tests | The pull request fails. Run `npm run agent:scaffold-missing`, then add the suite |
+| An existing component changed and has no tests | Warning only. Comment `ready for QA` after the `ready-for-qa` label and `qa-review` approval |
 | Chromium is green and no new tests are needed | Comment `Testing completed — ready to merge` |
 
 ## 4. What has been proven
@@ -94,7 +102,7 @@ These are the choices that change what a green check means. The spike decision i
 
 | Decision | Options | Spike decision |
 | --- | --- | --- |
-| A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Keep the warning, so a later `ready for QA` comment can still run. Do not require the `qa-playwright` status until one comment run has been read. Until then an untested component can merge |
+| A changed component has no tests | Warn, and still pass Chromium. Or fail the pull request. Or require the QA status before merge | Fail when the component folder is new (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`). Warn when an existing component changed and still has no suite, so a later `ready for QA` comment can still run |
 | Who may merge a healed test | Bot pushes to the feature branch. Or a person reviews a separate pull request | Keep the separate review pull request. This is already how heal works |
 | Who may accept generated tests | QA sync commits onto the feature branch after the tests pass. Or it also opens a review pull request | Keep the commit on the feature branch for now, and require a person to read the diff. Verify only checks that the run is green. A shallow test can pass. Move to a review pull request if that reading does not happen |
 | Where a changed component is used | Run every component in `reverseImpact`, or cap the list | Run every component that uses the change. The list is `reverseImpact` in `docs/component-graph/component-graph.json`. The workflow is written so `ready for QA` adds a suite for any of those that do not have one, and verify fails until those folders exist |
@@ -293,7 +301,7 @@ Local Storybook is the dev server. CI serves the static `storybook-static` build
 
 | Trigger | What runs |
 | --- | --- |
-| Pull request to `main` | Install, typecheck, `build:ci`, `npx storybook build`, Chromium only, 4 workers, scoped to the changed components and every component that uses them. A missing test folder is a warning. The job still passes |
+| Pull request to `main` | Install, typecheck, `build:ci`, then `build:graph` (setup only, not a status check), `npx storybook build`, Chromium only, 4 workers, scoped to the changed components and every component that uses them. A new `modus-wc-*` folder with no tests fails. An existing component with no suite warns |
 | After that Chromium run | `chromium-perf`, one worker, `continue-on-error`. A hang check, not a merge blocker |
 | Manual run | Full Chromium suite, no scope filter |
 
@@ -308,7 +316,7 @@ Reports are kept for 7 days: `playwright-report-<browser>` and `playwright-repor
 - `src/components.d.ts` and `src/svg-assets/generated/` are ignored, so a build does not expand the run.
 - A component with no `tests/components/<name>/` folder is left out of the pull-request run, and the check warns. `ready for QA` plans that component and every component that uses it, writes the missing suites, and verify fails until each of those folders exists. App menu is a `reverseImpact` parent of Logo; a Logo pull request runs `tests/components/app-menu/` when that folder exists.
 
-**`playwright-heal.yml`** starts from `main` only after Chromium fails on a pull request. See section 12.
+**`playwright-heal.yml`** starts from `main` only after Chromium fails on a same-repo pull request that carries the `playwright-heal` label. `build:ci` then `build:graph` run as non-gating setup before scope resolution. See section 12.
 
 **`qa-playwright-cursor.yml`** starts from `main` when an allowlisted user comments `ready for QA`. See section 12.
 
@@ -462,7 +470,7 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | Storybook 8.6 at the repo root | Every test opens an iframe story. Local runs use the dev server. CI uses the static build |
 | `npm run build:ci` | Stencil build before Storybook can render |
 | `gh` and `GH_TOKEN` | Pull-request diff and linked issue for scope and plan |
-| `docs/component-graph/component-graph.json` | Which parents to run. Generated dynamically in CI: `npm run build:ci` (produces `src/custom-elements.json` via `stencil:build` → `build:cem-json`) then `npm run build:graph`. Not committed to Git; automations read the in-run file |
+| `docs/component-graph/component-graph.json` | Which parents to run. Generated in the job by `npm run build:ci` (producing `src/custom-elements.json`) then `npm run build:graph` and gitignored. Automations read the in-run file; there is no `component-graph` branch or graph status check |
 | `CURSOR_API_KEY` | Heal and `ready for QA` |
 | `QA_REQUEST_LOGINS` | Who may comment `ready for QA` |
 | `BOT_PAT` | Optional. Push token for healed tests and for QA sync. Without it the default token is used, and that push does not start other workflows |
@@ -480,7 +488,8 @@ Jest, the root accessibility workflow, and the framework integration builds stay
 | `CI` | Four workers, one retry, static Storybook |
 | `PLAYWRIGHT_SCOPE_PARENTS` | `1` adds every component that uses a changed component, from `reverseImpact`. Pull requests and QA set this |
 | `PLAYWRIGHT_PARENT_CAP` | Optional maximum for that list. Unset means every component that uses the change |
-| `PLAYWRIGHT_REQUIRE_TESTS` | `1` fails scope when a changed component has no tests. QA verify sets this. Pull-request Chromium does not |
+| `PLAYWRIGHT_REQUIRE_TESTS` | `1` fails scope when a changed component has no tests. QA verify sets this |
+| `PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS` | `1` on pull-request Chromium. Fails when a new `modus-wc-*` folder has no tests. Existing components without suites still warn |
 | `PR_NUMBER` | Use `gh pr diff` for the file list |
 | `BASE_SHA` | Diff base when there is no pull-request number. Default `origin/main` |
 | `MASTER_SHEET_CSV` | Path to the sheet |
@@ -573,7 +582,7 @@ Jest (`npm test`) and `a11y-check.yml` stay as they are. The run flow for a pull
 | 1 | Agent permissions | Sync/heal agent allowlists are read/write paths only (`Shell(*)` denied); agent step has no `GH_TOKEN`; spend-capped `CURSOR_API_KEY` |
 | 2 | Heal trigger | `playwright-heal` label + same-repo gate; revisit auto-trigger once heal metrics exist ([DECISION_RECORD.md](DECISION_RECORD.md)) |
 | 3 | New components | PR fails when a new `modus-wc-*` folder has no tests (`PLAYWRIGHT_FAIL_NEW_COMPONENT_TESTS`); changed components warn; `npm run agent:scaffold-missing` uses CEM |
-| 4 | Committed graph | CI runs `build:ci` → `build:graph` before scope; `component-graph.json` is gitignored; `component-graph` branch publishing removed; automations read the in-run JSON |
+| 4 | Dynamic graph | CI runs `build:ci` → `build:graph` before scope as setup only. `component-graph.json` is gitignored. No branch publish and no graph status check |
 | 5 | Runner choice | Switch compared in [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md); no new Stencil Puppeteer e2e |
 | 6 | Known defects | `fixtures/known-defect.ts`; AST guard over `playwright_automation/`; CI validates issue refs when set |
 | 7 | Governance | `qa-review` team approvals; CODEOWNERS on prompts, workflows, agent config, Playwright paths |
