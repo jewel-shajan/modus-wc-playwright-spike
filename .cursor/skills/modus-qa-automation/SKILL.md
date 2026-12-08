@@ -21,9 +21,9 @@ QA wakes on **label added** only (`qa-full`, `qa-rerun`, `qa-skip`). Independent
 
 `ready for QA` updates and runs Playwright. It is not merge approval.
 
-A failed Chromium check on a pull request starts Playwright heal. That check updates a test only when the pull request made the old assertion wrong, then reruns it and opens a review pull request for `jewel-shajan` or `Kavin-Trimble`. It does not change the pull request branch. A correct assertion stays red and the heal check fails. A heal commit is not healed again.
+A failed Chromium check on a pull request starts Playwright heal. That check updates a test only when the pull request made the old assertion wrong, then reruns it and opens a review pull request for `@trimble-oss/modus-wc-qa`. It does not change the pull request branch. A correct assertion stays red and the heal check fails. A heal commit is not healed again.
 
-1. `qa-approval` has succeeded on the latest commit. `jewel-shajan` or `Kavin-Trimble` approves the one `qa-review` deployment. Either approval is enough.
+1. `qa-approval` has succeeded on the latest commit. `@trimble-oss/modus-wc-qa` approves the one `qa-review` deployment. The pull request needs the `ready-for-qa` label.
 2. Every review thread on the pull request is resolved.
 3. Merge Gate, spelling, accessibility, Chromium, and every other check except `qa-playwright` are green.
 4. A user in `QA_REQUEST_LOGINS` (or `QA_GITHUB_LOGINS` when the request list is unset) comments `ready for QA`.

@@ -27,8 +27,8 @@ name: QA Playwright
 # - Variable QA_REQUEST_LOGINS: comma-separated GitHub usernames who may comment
 #   "ready for QA". QA_GITHUB_LOGINS is still accepted when QA_REQUEST_LOGINS is unset.
 # - Secret MASTER_SHEET_CSV (optional): CSV export of the QA master sheet.
-# - Environment qa-review: required reviewers are jewel-shajan and Kavin-Trimble.
-#   Either one may approve the deployment.
+# - Environment qa-review: required reviewers are @trimble-oss/modus-wc-qa.
+#   A member of that team approves the deployment. The pull request also needs the ready-for-qa label.
 #
 # This comment is only for creating or updating tests. A later note
 # "Testing completed — ready to merge" does not match this trigger and does
@@ -368,12 +368,15 @@ jobs:
                 "Write(playwright_automation/pages/**)",
                 "Write(playwright_automation/specs/**)",
                 "Write(playwright_automation/assertions/**)",
-                "Write(playwright_automation/fixtures/**)",
-                "Write(playwright_automation/.agent/**)"
+                "Write(playwright_automation/fixtures/**)"
               ],
               "deny": [
                 "WebFetch(*)",
                 "Shell(*)",
+                "Shell(node)",
+                "Shell(npm)",
+                "Shell(npx)",
+                "Shell(gh)",
                 "Write(.github/**)",
                 "Write(src/**)",
                 "Write(package.json)",
@@ -898,7 +901,7 @@ jobs:
           if [ "$result" = "success" ]; then
             {
               echo
-              echo "Playwright is green on \`${sha}\`. This run does not approve the pull request. jewel-shajan or Kavin-Trimble approves the single \`qa-review\` deployment. A later commit asks for that approval again."
+              echo "Playwright is green on \`${sha}\`. This run does not approve the pull request. @trimble-oss/modus-wc-qa approves the single \`qa-review\` deployment. A later commit asks for that approval again."
             } >> "$RUNNER_TEMP/qa-comment.md"
           fi
 

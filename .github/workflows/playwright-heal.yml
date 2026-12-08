@@ -225,12 +225,15 @@ jobs:
                 "Write(playwright_automation/pages/**)",
                 "Write(playwright_automation/specs/**)",
                 "Write(playwright_automation/assertions/**)",
-                "Write(playwright_automation/fixtures/**)",
-                "Write(playwright_automation/.agent/**)"
+                "Write(playwright_automation/fixtures/**)"
               ],
               "deny": [
                 "WebFetch(*)",
                 "Shell(*)",
+                "Shell(node)",
+                "Shell(npm)",
+                "Shell(npx)",
+                "Shell(gh)",
                 "Write(.github/**)",
                 "Write(src/**)",
                 "Write(package.json)",
@@ -258,6 +261,7 @@ jobs:
           BASE_SHA: origin/${{ needs.decide.outputs.base_ref }}
         run: |
           set -o pipefail
+          unset GH_TOKEN GITHUB_TOKEN || true
           agent -p --force --trust --sandbox disabled --model composer-2.5 --output-format text \
             "$(cat "$RUNNER_TEMP/heal-prompt.md")" | tee "$RUNNER_TEMP/heal.log"
 
@@ -500,7 +504,7 @@ jobs:
             cat > "$RUNNER_TEMP/heal-comment.md" << EOF
           ## Playwright heal is waiting for review
 
-          Run 1 failed. The failing tests were updated and the rerun passed. The update is in ${HEAL_URL}. It is not on this pull request. jewel-shajan or Kavin-Trimble reviews that diff. Chromium stays red until it is merged.
+          Run 1 failed. The failing tests were updated and the rerun passed. The update is in ${HEAL_URL}. It is not on this pull request. @trimble-oss/modus-wc-qa reviews that diff. Chromium stays red until it is merged.
           EOF
           elif [ "$CHANGED" = "true" ]; then
             state=failure
