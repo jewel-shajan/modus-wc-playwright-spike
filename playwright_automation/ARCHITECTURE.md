@@ -489,7 +489,7 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | `@playwright/test` 1.51 or newer (package declares `^1.51.0`) | The runner |
 | `@axe-core/playwright` (`^4.10.2`) | Accessibility checks inside the specs |
 | `tsx` and `typescript` | Run the control-plane scripts and `typecheck` |
-| Node 20 or newer | The repo pins 20.19.2. Node 22 also builds |
+| Node 24 | Development and CI use the version pinned in the root `package.json` |
 | Storybook 8.6 at the repo root | Every test opens an iframe story. Local runs use the dev server. CI uses the static build |
 | `npm run build:ci` | Stencil build before Storybook can render |
 | `gh` and `GH_TOKEN` | Workflow gate, decide, scope/plan, and publish—not available to the Cursor agent step |
@@ -499,6 +499,8 @@ The commit `publish` pushes is a new commit, so `qa-approval` is requested again
 | `BOT_PAT` | Optional. Push token for healed tests and for QA sync. Without it the default token is used, and that push does not start other workflows |
 | `MASTER_SHEET_CSV` | Optional. QA master sheet. Gitignored. Without it the plan uses tests on disk or the three starter rows |
 | `qa-review` environment | Approval from `@trimble-oss/modus-wc-qa` before test generation |
+
+QA and heal jobs that check out a pull request head use the base branch's Node pin, including for branches created before a Node upgrade.
 
 Jest, the root accessibility workflow, and the framework integration builds stay where they are. This package does not replace them. On the spike, the Angular, React, and Vue jobs inside merge-gate are skipped because they need Trimble package tokens.
 
@@ -566,7 +568,7 @@ Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARI
 
 ## 17. Day to day
 
-From the repo root, with Node 20 or newer:
+From the repo root, with the Node version pinned in the root `package.json`:
 
 ```powershell
 npm run test:playwright

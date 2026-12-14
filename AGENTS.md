@@ -46,7 +46,7 @@ Don't commit these incidental regenerations unless the change is intentional.
 
 ### Environment / commands
 
-- Node `>=20` (repo Volta-pins `20.19.2`); the toolchain also builds/tests fine on Node 22.
+- Use Node 24 for development and CI; the exact version is pinned in the root `package.json`.
 - `npm start` → Stencil watch + Storybook on port **6006** + lint (via wireit).
 - `npm run build:ci` builds the Stencil library only (faster than full `npm run build`,
   which also builds Storybook).
