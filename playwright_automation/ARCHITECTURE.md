@@ -547,7 +547,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Option | Cost | Covers | Does not cover |
 | --- | --- | --- | --- |
 | Jest `newSpecPage` (already in `merge-gate.yml`) | CI minutes already paid | Markup and prop render | Click, keyboard, real events |
-| Vitest browser mode (Switch prototype) | Local/CI minutes | Chromium render, Space, axe, theme tokens on `dist/` | Storybook Controls, Show code, heal |
+| `@stencil/vitest` browser mode (Switch prototype) | Local/CI minutes | Chromium render, props, keyboard, events, and axe on `dist/` | Storybook Controls, Show code, heal |
 | `a11y-check.yml` | CI minutes already paid | Axe on the default render | Open, focused, or expanded states |
 | This package (Playwright) | $0 license; Actions minutes | Browser behavior, keyboard, events, axe on a real state, token color, SVG geometry | RTL, reduced motion, framework wrappers |
 | Cursor CLI (Composer 2.5) | Spend-capped `CURSOR_API_KEY`; tokens on label + comment gates | `ready for QA` sync and labeled heal | Laptop runs; WebFetch denied in CLI config |
@@ -562,7 +562,7 @@ Public `*.stories.ts` files stay documentation. Tests live in this package and o
 | Reviewer rewrite share | `QA_LINES_*` on publish | &lt;40% rewritten |
 | Tokens per run | `CURSOR_TOKENS_USED` | Under org spend cap |
 
-Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). On 8 Dec 2026, ten Playwright Switch runs (37 cases) were 100% pass / 0% flake. The first run took 14.5 s and repeat runs averaged 13.8 s (0.37 s per test). Six Vitest browser cases plus one Storybook smoke test were also 100% / 0%. The first run took 8.3 s and repeat runs averaged 7.3 s (1.04 s per test). Simulated heal rewrite share was 0% on both sides. Cursor tokens were not metered. Vitest Browser Mode still drives Chromium through Playwright, so pairing it with a Storybook smoke check means two browser harnesses, a custom Stencil and theme CSS loader, and synthetic HTML instead of composed Storybook stories (Controls, Show code, and host compositions such as Logo inside Navbar and App menu). Keep one Playwright harness for CI and heal. `npm run test:switch-comparison` writes a single-run JSON snapshot and does not replace that 10-run scorecard.
+Empirical Switch comparison: [SWITCH-RUNNER-COMPARISON.md](SWITCH-RUNNER-COMPARISON.md). Ten runs of the 37 Playwright Storybook tests and 22 additional `@stencil/vitest` component tests all passed without retries. A separate 15-story / 22-component split also passed ten times but loses some Storybook-context assertions. One Chromium run of all 134 existing tests passed using the experimental `@stencil/playwright` fixture. Other browsers and adapter configuration helpers were not evaluated. Keep the existing Playwright harness for CI and heal for now. `npm run test:switch-comparison` remains the older unequal-coverage prototype, not the new adapter scorecard.
 
 `@trimble-oss/modus-wc-qa` approves `qa-review` before `ready for QA`.
 
