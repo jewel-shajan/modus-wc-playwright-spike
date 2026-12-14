@@ -18,7 +18,7 @@
 
 ## Dependencies
 
-- Node (>= v16)
+- Node 24 (the exact version is pinned in the root `package.json`)
 - npm CLI (>= v7)
 - For **Blazor RCL generation only**: GitHub Packages access — see [NPM auth setup](./docs/npm-auth-setup.md)
 

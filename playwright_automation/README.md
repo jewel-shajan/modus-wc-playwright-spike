@@ -52,7 +52,7 @@ Set `PLAYWRIGHT_SCOPE_PARENTS=1` to include every component that uses a changed 
 
 The same commands are in [ARCHITECTURE.md](ARCHITECTURE.md) section 17.
 
-From the repo root, with Node 20+:
+From the repo root, with the Node version pinned in the root `package.json`:
 
 ```powershell
 npm run test:playwright

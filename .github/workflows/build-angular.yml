@@ -13,12 +13,6 @@ jobs:
     strategy:
       matrix:
         angular-version: [20, 21]
-        include:
-          # Angular 20+ requires Node.js >=20.19 or >=22.12
-          - angular-version: 20
-            node-version: '22.12'
-          - angular-version: 21
-            node-version: '22.12'
 
     steps:
       - name: Checkout code
@@ -29,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: ${{ matrix.node-version || vars.NODE_VERSION }}
+          node-version-file: 'package.json'
           cache: 'npm'
 
       # - uses: google/wireit@setup-github-actions-caching/v2
