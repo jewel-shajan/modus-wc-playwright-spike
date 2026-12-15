@@ -1,0 +1,187 @@
+{
+  "components": {
+    "components-card": {
+      "id": "components-card",
+      "name": "modus-wc-card",
+      "path": "./src/components/modus-wc-card/modus-wc-card.stories.ts",
+      "description": "A customizable card component used to group and display content in a way that is easily readable.\n\nThis component supports multiple `<slot>` elements including 'header' for images or custom content, 'title', 'subtitle', a default slot for main content, 'actions' for buttons or interactive elements, and 'footer'.",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "background-figure": {
+          "name": "background-figure",
+          "description": "Makes any \\<figure> in the 'header' slot cover the background",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Adds a hard border to the card",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Determines how the card is laid out",
+          "type": {
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'vertical' | 'horizontal'"
+            },
+            "defaultValue": {
+              "summary": "'vertical'"
+            },
+            "category": "attributes"
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "Determines the interior padding size",
+          "type": {
+            "name": "enum",
+            "value": [
+              "compact",
+              "comfortable"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'compact' | 'comfortable'"
+            },
+            "defaultValue": {
+              "summary": "'compact'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcCardAttributes = {\n  /** Makes any \\<figure> in the 'header' slot cover the background */\n  'background-figure'?: boolean = false;\n  /** Adds a hard border to the card */\n  bordered?: boolean = false;\n  /** Custom CSS class to apply */\n  'custom-class'?: string = '';\n  /** Determines how the card is laid out */\n  layout?: 'vertical' | 'horizontal' = 'vertical';\n  /** Determines the interior padding size */\n  padding?: 'compact' | 'comfortable' = 'compact';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcCardProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable card component used to group and display content in a way that is easily readable.\n\nThis component supports multiple `<slot>` elements including 'header' for images or custom content, 'title', 'subtitle', a default slot for main content, 'actions' for buttons or interactive elements, and 'footer'.",
+          "name": "ModusWcCard",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "background-figure",
+              "fieldName": "backgroundFigure",
+              "default": "false",
+              "description": "Makes any \\<figure> in the 'header' slot cover the background",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "default": "false",
+              "description": "Adds a hard border to the card",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "layout",
+              "fieldName": "layout",
+              "default": "'vertical'",
+              "description": "Determines how the card is laid out",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "name": "padding",
+              "fieldName": "padding",
+              "default": "'compact'",
+              "description": "Determines the interior padding size",
+              "type": {
+                "text": "'compact' | 'comfortable'"
+              }
+            }
+          ],
+          "tagName": "modus-wc-card",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

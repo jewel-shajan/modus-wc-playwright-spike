@@ -1,0 +1,372 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "modus-wc-button",
+      "path": "./src/components/modus-wc-button/modus-wc-button.stories.ts",
+      "description": "A customizable button component used to create buttons with different sizes, variants, and types.\n\nThe component supports a `<slot>` for injecting content within the button, similar to a native HTML button.",
+      "jsDocTags": {},
+      "argTypes": {
+        "buttonClick-event": {
+          "name": "buttonClick",
+          "description": "Event emitted when the button is clicked or activated via keyboard.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<MouseEvent | KeyboardEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<MouseEvent | KeyboardEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "aria-current": {
+          "name": "aria-current",
+          "description": "Maps to the inner button's aria-current attribute.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Maps to the inner button's aria-label attribute.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color variant of the button.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "tertiary",
+              "warning",
+              "danger",
+              "neutral",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "| 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'warning'\n    | 'danger'\n    | 'neutral'\n    | 'success'"
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the button element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "If true, the button will be disabled.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "full-width": {
+          "name": "full-width",
+          "description": "If true, the button will take the full width of its container.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "pressed": {
+          "name": "pressed",
+          "description": "If true, the button will be in a pressed state (for toggle buttons).",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "The shape of the button.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "circle",
+              "ellipse",
+              "rectangle",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'circle' | 'ellipse' | 'rectangle' | 'square'"
+            },
+            "defaultValue": {
+              "summary": "'rectangle'"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the button.",
+          "type": {
+            "name": "other",
+            "value": "DaisySize | 'xl'"
+          },
+          "table": {
+            "type": {
+              "summary": "DaisySize | 'xl'"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "The type of the button.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "button",
+              "submit",
+              "reset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'button' | 'submit' | 'reset'"
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the button.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "borderless",
+              "filled",
+              "outlined"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'borderless' | 'filled' | 'outlined'"
+            },
+            "defaultValue": {
+              "summary": "'filled'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcButtonAttributes = {\n  /** Maps to the inner button's aria-current attribute. */\n  'aria-current'?: string;\n  /** Maps to the inner button's aria-label attribute. */\n  'aria-label'?: string;\n  /** The color variant of the button. */\n  color?: | 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'warning'\n    | 'danger'\n    | 'neutral'\n    | 'success' = 'primary';\n  /** Custom CSS class to apply to the button element. */\n  'custom-class'?: string = '';\n  /** If true, the button will be disabled. */\n  disabled?: boolean = false;\n  /** If true, the button will take the full width of its container. */\n  'full-width'?: boolean = false;\n  /** If true, the button will be in a pressed state (for toggle buttons). */\n  pressed?: boolean = false;\n  /** The shape of the button. */\n  shape?: 'circle' | 'ellipse' | 'rectangle' | 'square' = 'rectangle';\n  /** The size of the button. */\n  size?: DaisySize | 'xl' = 'md';\n  /** The type of the button. */\n  type?: 'button' | 'submit' | 'reset' = 'button';\n  /** The variant of the button. */\n  variant?: 'borderless' | 'filled' | 'outlined' = 'filled';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcButtonProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcButtonEvents = {\n  /** Event emitted when the button is clicked or activated via keyboard. */\n  buttonClick: EventEmitter<MouseEvent | KeyboardEvent>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable button component used to create buttons with different sizes, variants, and types.\n\nThe component supports a `<slot>` for injecting content within the button, similar to a native HTML button.",
+          "name": "ModusWcButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "aria-current",
+              "fieldName": "currentAria",
+              "description": "Maps to the inner button's aria-current attribute.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "aria-label",
+              "fieldName": "buttonAriaLabel",
+              "description": "Maps to the inner button's aria-label attribute.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "color",
+              "fieldName": "color",
+              "default": "'primary'",
+              "description": "The color variant of the button.",
+              "type": {
+                "text": "| 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'warning'\n    | 'danger'\n    | 'neutral'\n    | 'success'"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the button element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "fieldName": "disabled",
+              "default": "false",
+              "description": "If true, the button will be disabled.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "full-width",
+              "fieldName": "fullWidth",
+              "default": "false",
+              "description": "If true, the button will take the full width of its container.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "pressed",
+              "fieldName": "pressed",
+              "default": "false",
+              "description": "If true, the button will be in a pressed state (for toggle buttons).",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "shape",
+              "fieldName": "shape",
+              "default": "'rectangle'",
+              "description": "The shape of the button.",
+              "type": {
+                "text": "'circle' | 'ellipse' | 'rectangle' | 'square'"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the button.",
+              "type": {
+                "text": "DaisySize | 'xl'"
+              }
+            },
+            {
+              "name": "type",
+              "fieldName": "type",
+              "default": "'button'",
+              "description": "The type of the button.",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              }
+            },
+            {
+              "name": "variant",
+              "fieldName": "variant",
+              "default": "'filled'",
+              "description": "The variant of the button.",
+              "type": {
+                "text": "'borderless' | 'filled' | 'outlined'"
+              }
+            }
+          ],
+          "tagName": "modus-wc-button",
+          "events": [
+            {
+              "name": "buttonClick",
+              "type": {
+                "text": "EventEmitter<MouseEvent | KeyboardEvent>"
+              },
+              "description": "Event emitted when the button is clicked or activated via keyboard."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

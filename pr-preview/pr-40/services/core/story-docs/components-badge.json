@@ -1,0 +1,91 @@
+{
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "name": "modus-wc-badge",
+      "path": "./src/components/modus-wc-badge/modus-wc-badge.stories.ts",
+      "stories": {
+        "components-badge--default": {
+          "id": "components-badge--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-badge\ncolor=\"${'primary'}\"\ncustom-class=\"${ifDefined(undefined)}\"\nshape=\"${ifDefined(undefined)}\"\nsize=\"${'md'}\"\nvariant=\"${'filled'}\"\n>\nBadge\n</modus-wc-badge>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-badge\ncolor=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\ncustom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\"\nshape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "undefined"
+            },
+            ")}\"\nsize=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\nvariant=\"${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'filled'"
+            },
+            "}\"\n>\nBadge\n</modus-wc-badge>\n  `;\n};"
+          ]
+        },
+        "components-badge--shape-variants": {
+          "id": "components-badge--shape-variants",
+          "name": "Shape Variants",
+          "snippet": "const ShapeVariants = () => {\n  const variants = ['counter', 'filled', 'outlined', 'text'] as const;\n  const shapes = [undefined, 'ellipse', 'rectangle'] as const;\n  // prettier-ignore\n  return html`\n<div style=\"display: grid; grid-template-columns: repeat(4, max-content); gap: 16px; align-items: center;\">\n<span></span>\n${shapes.map((shape) => html`<strong>${shape ?? 'unset (default)'}</strong>`)}\n${variants.map(\n  (variant) => html`\n<strong>${variant}</strong>\n${shapes.map(\n  (shape) => html`\n<modus-wc-badge color=\"${'primary'}\" shape=\"${ifDefined(shape)}\" size=\"${'md'}\" variant=\"${variant}\">\n  ${variant === 'counter' ? '5' : 'Badge'}\n</modus-wc-badge>`\n)}`\n)}\n</div>\n  `;\n};",
+          "template": [
+            "const ShapeVariants = () => {\n  const variants = ['counter', 'filled', 'outlined', 'text'] as const;\n  const shapes = [undefined, 'ellipse', 'rectangle'] as const;\n  // prettier-ignore\n  return html`\n<div style=\"display: grid; grid-template-columns: repeat(4, max-content); gap: 16px; align-items: center;\">\n<span></span>\n${shapes.map((shape) => html`<strong>${shape ?? 'unset (default)'}</strong>`)}\n${variants.map(\n  (variant) => html`\n<strong>${variant}</strong>\n${shapes.map(\n  (shape) => html`\n<modus-wc-badge color=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\" shape=\"${ifDefined(shape)}\" size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\" variant=\"${variant}\">\n  ${variant === 'counter' ? '5' : 'Badge'}\n</modus-wc-badge>`\n)}`\n)}\n</div>\n  `;\n};"
+          ]
+        },
+        "components-badge--with-icon": {
+          "id": "components-badge--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  // prettier-ignore\n  return html`\n<style>\n.modus-wc-icon {\n  padding-inline-end: 4px;\n}\n</style>\n<modus-wc-badge>\n<modus-wc-icon decorative name=\"check\" size=\"xs\"></modus-wc-icon>\nItem\n</modus-wc-badge>\n  `;\n};",
+          "template": [
+            "const WithIcon = () => {\n  // prettier-ignore\n  return html`\n<style>\n.modus-wc-icon {\n  padding-inline-end: 4px;\n}\n</style>\n<modus-wc-badge>\n<modus-wc-icon decorative name=\"check\" size=\"xs\"></modus-wc-icon>\nItem\n</modus-wc-badge>\n  `;\n};"
+          ]
+        },
+        "components-badge--shadow-dom-parent": {
+          "id": "components-badge--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('badge-shadow-host')) {\n    const BadgeShadowHost = createShadowHostClass<BadgeArgs>({\n      componentTag: 'modus-wc-badge',\n      propsMapper: (v: BadgeArgs, el: HTMLElement) => {\n        const badgeEl = el as unknown as {\n          color: string;\n          customClass: string;\n          shape?: string;\n          size: string;\n          variant: string;\n        };\n        badgeEl.color = v.color;\n        badgeEl.customClass = v['custom-class'] || '';\n        badgeEl.shape = v.shape;\n        badgeEl.size = v.size;\n        badgeEl.variant = v.variant;\n      },\n      defaultContent: 'Badge',\n    });\n    customElements.define('badge-shadow-host', BadgeShadowHost);\n  }\n\n  return html`<badge-shadow-host .props=${{ ...{ color: 'primary', size: 'md', variant: 'filled' } }}></badge-shadow-host>`;\n};"
+        },
+        "components-badge--migration": {
+          "id": "components-badge--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

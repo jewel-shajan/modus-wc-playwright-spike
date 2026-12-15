@@ -1,0 +1,103 @@
+{
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "name": "modus-wc-accordion",
+      "path": "./src/components/modus-wc-accordion/modus-wc-accordion.stories.ts",
+      "description": "A customizable accordion component used for showing and hiding related groups of content.\n\nThe component supports a `<slot>` called 'content' for injecting `<modus-wc-collapse>` elements. See [Collapse](/docs/components-collapse--docs) docs for additional info.",
+      "jsDocTags": {},
+      "argTypes": {
+        "expandedChange-event": {
+          "name": "expandedChange",
+          "description": "When a collapse expanded state is changed, this event outputs the relevant index and state",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    expanded: boolean;\n    index: number;\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    expanded: boolean;\n    index: number;\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the inner div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcAccordionAttributes = {\n  /** Custom CSS class to apply to the inner div. */\n  'custom-class'?: string = '';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcAccordionProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcAccordionEvents = {\n  /** When a collapse expanded state is changed, this event outputs the relevant index and state */\n  expandedChange: EventEmitter<{\n    expanded: boolean;\n    index: number;\n  }>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable accordion component used for showing and hiding related groups of content.\n\nThe component supports a `<slot>` called 'content' for injecting `<modus-wc-collapse>` elements. See [Collapse](/docs/components-collapse--docs) docs for additional info.",
+          "name": "ModusWcAccordion",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the inner div.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-accordion",
+          "events": [
+            {
+              "kind": "field",
+              "name": "expandedChange",
+              "type": {
+                "text": "EventEmitter<{\n    expanded: boolean;\n    index: number;\n  }>"
+              },
+              "description": "When a collapse expanded state is changed, this event outputs the relevant index and state"
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

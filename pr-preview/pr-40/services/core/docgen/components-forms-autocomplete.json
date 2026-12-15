@@ -1,0 +1,1064 @@
+{
+  "components": {
+    "components-forms-autocomplete": {
+      "id": "components-forms-autocomplete",
+      "name": "modus-wc-autocomplete",
+      "path": "./src/components/modus-wc-autocomplete/modus-wc-autocomplete.stories.ts",
+      "description": "A customizable autocomplete component used to create searchable text inputs.\n\nThe component supports a `<slot>` for injecting custom content.",
+      "jsDocTags": {},
+      "argTypes": {
+        "chipRemove-event": {
+          "name": "chipRemove",
+          "description": "Event emitted when a selected item chip is removed.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<IAutocompleteItem>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<IAutocompleteItem>"
+            },
+            "category": "events"
+          }
+        },
+        "chipsExpansionChange-event": {
+          "name": "chipsExpansionChange",
+          "description": "Event emitted when chips expansion state changes.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ expanded: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ expanded: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "clearClick-event": {
+          "name": "clearClick",
+          "description": "Event emitted when the clear button is clicked.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<void>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<void>"
+            },
+            "category": "events"
+          }
+        },
+        "inputBlur-event": {
+          "name": "inputBlur",
+          "description": "Event emitted when the input loses focus.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<FocusEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<FocusEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "inputChange-event": {
+          "name": "inputChange",
+          "description": "Event emitted when the input value changes.\nThis event is debounced based on the debounceMs prop.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<Event>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<Event>"
+            },
+            "category": "events"
+          }
+        },
+        "inputFocus-event": {
+          "name": "inputFocus",
+          "description": "Event emitted when the input gains focus.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<FocusEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<FocusEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "itemSelect-event": {
+          "name": "itemSelect",
+          "description": "Event emitted when a menu item is selected.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<IAutocompleteItem>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<IAutocompleteItem>"
+            },
+            "category": "events"
+          }
+        },
+        "clearInput-method": {
+          "name": "clearInput",
+          "description": "Clear the input value and reset items",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "closeMenu-method": {
+          "name": "closeMenu",
+          "description": "Programmatically close the menu",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "focusInput-method": {
+          "name": "focusInput",
+          "description": "Programmatically set focus to input",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "openMenu-method": {
+          "name": "openMenu",
+          "description": "Programmatically open the menu",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "selectItem-method": {
+          "name": "selectItem",
+          "description": "Programmatically select an item",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: IAutocompleteItem | null)"
+            },
+            "category": "methods"
+          }
+        },
+        "toggleMenu-method": {
+          "name": "toggleMenu",
+          "description": "Programmatically toggle the menu open/closed",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "auto-complete": {
+          "name": "auto-complete",
+          "description": "Hint for form autofill feature.",
+          "type": {
+            "name": "other",
+            "value": "AutocompleteTypes"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AutocompleteTypes"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Indicates that the autocomplete should have a border.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-blur": {
+          "name": "custom-blur",
+          "description": "Custom blur handler - if provided, overrides default blur behavior",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: FocusEvent) => void"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to host element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-input-change": {
+          "name": "custom-input-change",
+          "description": "Custom input change handler - if provided, overrides default search filtering",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "custom-item-select": {
+          "name": "custom-item-select",
+          "description": "Custom item selection handler - if provided, overrides default selection logic",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: IAutocompleteItem) => void"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "custom-key-down": {
+          "name": "custom-key-down",
+          "description": "Custom key down handler - if provided, overrides default keyboard navigation",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: KeyboardEvent) => void"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "debounce-ms": {
+          "name": "debounce-ms",
+          "description": "The debounce timeout in milliseconds.\nSet to 0 to disable debouncing.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the form control is disabled.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "feedback": {
+          "name": "feedback",
+          "description": "Feedback state for the input field.",
+          "type": {
+            "name": "other",
+            "value": "IInputFeedbackProp"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "IInputFeedbackProp"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "include-clear": {
+          "name": "include-clear",
+          "description": "Show the clear button within the input field.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "include-search": {
+          "name": "include-search",
+          "description": "Show the search icon within the input field.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "input-id": {
+          "name": "input-id",
+          "description": "The ID of the input element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "input-tab-index": {
+          "name": "input-tab-index",
+          "description": "Determine the control's relative ordering for sequential focus navigation (typically with the Tab key).",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "The items to display in the menu.\nCreating a new array of items will ensure proper component re-render.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "IAutocompleteItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "IAutocompleteItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The text to display within the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "leave-menu-open": {
+          "name": "leave-menu-open",
+          "description": "Whether the menu should remain open after an item is selected.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "max-chips": {
+          "name": "max-chips",
+          "description": "Maximum number of chips to display. When exceeded, shows expand/collapse button. Set to -1 to disable limit.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "-1"
+            },
+            "category": "attributes"
+          }
+        },
+        "min-chars": {
+          "name": "min-chars",
+          "description": "The minimum number of characters required to render the menu.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "min-input-width": {
+          "name": "min-input-width",
+          "description": "Minimum width for the text input in pixels. When chips would make input smaller, container height increases instead.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            },
+            "category": "attributes"
+          }
+        },
+        "multi-select": {
+          "name": "multi-select",
+          "description": "Whether the input allows multiple items to be selected.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the form control. Submitted with the form as part of a name/value pair.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "no-results": {
+          "name": "no-results",
+          "description": "The content to display when no results are found.",
+          "type": {
+            "name": "other",
+            "value": "IAutocompleteNoResults"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "IAutocompleteNoResults"
+            },
+            "defaultValue": {
+              "summary": "{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword', }"
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Text that appears in the form control when it has no value set.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "read-only": {
+          "name": "read-only",
+          "description": "Whether the value is editable.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "A value is required for the form to be submittable.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "show-menu-on-focus": {
+          "name": "show-menu-on-focus",
+          "description": "Whether to show the menu whenever the input has focus, regardless of input value.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "show-spinner": {
+          "name": "show-spinner",
+          "description": "A spinner that appears when set to true",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the autocomplete (input and menu).",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the control.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcAutocompleteAttributes = {\n  /** Hint for form autofill feature. */\n  'auto-complete'?: AutocompleteTypes;\n  /** Indicates that the autocomplete should have a border. */\n  bordered?: boolean = true;\n  /** Custom blur handler - if provided, overrides default blur behavior */\n  'custom-blur'?: (event: FocusEvent) => void;\n  /** Custom CSS class to apply to host element. */\n  'custom-class'?: string = '';\n  /** Custom input change handler - if provided, overrides default search filtering */\n  'custom-input-change'?: (value: string) => void;\n  /** Custom item selection handler - if provided, overrides default selection logic */\n  'custom-item-select'?: (item: IAutocompleteItem) => void;\n  /** Custom key down handler - if provided, overrides default keyboard navigation */\n  'custom-key-down'?: (event: KeyboardEvent) => void;\n  /**\n   * The debounce timeout in milliseconds.\n   * Set to 0 to disable debouncing.\n   */\n  'debounce-ms'?: number = 300;\n  /** Whether the form control is disabled. */\n  disabled?: boolean = false;\n  /** Feedback state for the input field. */\n  feedback?: IInputFeedbackProp;\n  /** Show the clear button within the input field. */\n  'include-clear'?: boolean = false;\n  /** Show the search icon within the input field. */\n  'include-search'?: boolean = false;\n  /** The ID of the input element. */\n  'input-id'?: string;\n  /** Determine the control's relative ordering for sequential focus navigation (typically with the Tab key). */\n  'input-tab-index'?: number;\n  /**\n   * The items to display in the menu.\n   * Creating a new array of items will ensure proper component re-render.\n   */\n  items?: IAutocompleteItem[] = [];\n  /** The text to display within the label. */\n  label?: string;\n  /** Whether the menu should remain open after an item is selected. */\n  'leave-menu-open'?: boolean = false;\n  /** Maximum number of chips to display. When exceeded, shows expand/collapse button. Set to -1 to disable limit. */\n  'max-chips'?: number = -1;\n  /** The minimum number of characters required to render the menu. */\n  'min-chars'?: number = 0;\n  /** Minimum width for the text input in pixels. When chips would make input smaller, container height increases instead. */\n  'min-input-width'?: number = 10;\n  /** Whether the input allows multiple items to be selected. */\n  'multi-select'?: boolean = false;\n  /** Name of the form control. Submitted with the form as part of a name/value pair. */\n  name?: string;\n  /** The content to display when no results are found. */\n  'no-results'?: IAutocompleteNoResults = { ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword', };\n  /** Text that appears in the form control when it has no value set. */\n  placeholder?: string = '';\n  /** Whether the value is editable. */\n  'read-only'?: boolean = false;\n  /** A value is required for the form to be submittable. */\n  required?: boolean = false;\n  /** Whether to show the menu whenever the input has focus, regardless of input value. */\n  'show-menu-on-focus'?: boolean = false;\n  /** A spinner that appears when set to true */\n  'show-spinner'?: boolean = false;\n  /** The size of the autocomplete (input and menu). */\n  size?: ModusSize = 'md';\n  /** The value of the control. */\n  value?: string = '';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcAutocompleteProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcAutocompleteEvents = {\n  /** Event emitted when a selected item chip is removed. */\n  chipRemove: EventEmitter<IAutocompleteItem>;\n  /** Event emitted when chips expansion state changes. */\n  chipsExpansionChange: EventEmitter<{ expanded: boolean }>;\n  /** Event emitted when the clear button is clicked. */\n  clearClick: EventEmitter<void>;\n  /** Event emitted when the input loses focus. */\n  inputBlur: EventEmitter<FocusEvent>;\n  /**\n   * Event emitted when the input value changes.\n   * This event is debounced based on the debounceMs prop.\n   */\n  inputChange: EventEmitter<Event>;\n  /** Event emitted when the input gains focus. */\n  inputFocus: EventEmitter<FocusEvent>;\n  /** Event emitted when a menu item is selected. */\n  itemSelect: EventEmitter<IAutocompleteItem>;\n}\n```\n\n## Methods\n\n```\nexport type ModusWcAutocompleteMethods = {\n  /** Clear the input value and reset items */\n  clearInput(): void;\n  /** Programmatically close the menu */\n  closeMenu(): void;\n  /** Programmatically set focus to input */\n  focusInput(): void;\n  /** Programmatically open the menu */\n  openMenu(): void;\n  /** Programmatically select an item */\n  selectItem(item: IAutocompleteItem | null): void;\n  /** Programmatically toggle the menu open/closed */\n  toggleMenu(): void;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable autocomplete component used to create searchable text inputs.\n\nThe component supports a `<slot>` for injecting custom content.",
+          "name": "ModusWcAutocomplete",
+          "members": [
+            {
+              "kind": "method",
+              "name": "clearInput",
+              "description": "Clear the input value and reset items"
+            },
+            {
+              "kind": "method",
+              "name": "closeMenu",
+              "description": "Programmatically close the menu"
+            },
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            },
+            {
+              "kind": "method",
+              "name": "focusInput",
+              "description": "Programmatically set focus to input"
+            },
+            {
+              "kind": "method",
+              "name": "openMenu",
+              "description": "Programmatically open the menu"
+            },
+            {
+              "kind": "method",
+              "name": "selectItem",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "IAutocompleteItem | null"
+                  }
+                }
+              ],
+              "description": "Programmatically select an item"
+            },
+            {
+              "kind": "method",
+              "name": "toggleMenu",
+              "description": "Programmatically toggle the menu open/closed"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "auto-complete",
+              "fieldName": "autoComplete",
+              "description": "Hint for form autofill feature.",
+              "type": {
+                "text": "AutocompleteTypes"
+              }
+            },
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "default": "true",
+              "description": "Indicates that the autocomplete should have a border.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "custom-blur",
+              "fieldName": "customBlur",
+              "description": "Custom blur handler - if provided, overrides default blur behavior",
+              "type": {
+                "text": "(event: FocusEvent) => void"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to host element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "custom-input-change",
+              "fieldName": "customInputChange",
+              "description": "Custom input change handler - if provided, overrides default search filtering",
+              "type": {
+                "text": "(value: string) => void"
+              }
+            },
+            {
+              "name": "custom-item-select",
+              "fieldName": "customItemSelect",
+              "description": "Custom item selection handler - if provided, overrides default selection logic",
+              "type": {
+                "text": "(item: IAutocompleteItem) => void"
+              }
+            },
+            {
+              "name": "custom-key-down",
+              "fieldName": "customKeyDown",
+              "description": "Custom key down handler - if provided, overrides default keyboard navigation",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "name": "debounce-ms",
+              "fieldName": "debounceMs",
+              "default": "300",
+              "description": "The debounce timeout in milliseconds.\nSet to 0 to disable debouncing.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "disabled",
+              "fieldName": "disabled",
+              "default": "false",
+              "description": "Whether the form control is disabled.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "feedback",
+              "fieldName": "feedback",
+              "description": "Feedback state for the input field.",
+              "type": {
+                "text": "IInputFeedbackProp"
+              }
+            },
+            {
+              "name": "include-clear",
+              "fieldName": "includeClear",
+              "default": "false",
+              "description": "Show the clear button within the input field.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "include-search",
+              "fieldName": "includeSearch",
+              "default": "false",
+              "description": "Show the search icon within the input field.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "input-id",
+              "fieldName": "inputId",
+              "description": "The ID of the input element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "input-tab-index",
+              "fieldName": "inputTabIndex",
+              "description": "Determine the control's relative ordering for sequential focus navigation (typically with the Tab key).",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "items",
+              "fieldName": "items",
+              "default": "[]",
+              "description": "The items to display in the menu.\nCreating a new array of items will ensure proper component re-render.",
+              "type": {
+                "text": "IAutocompleteItem[]"
+              }
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "description": "The text to display within the label.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "leave-menu-open",
+              "fieldName": "leaveMenuOpen",
+              "default": "false",
+              "description": "Whether the menu should remain open after an item is selected.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "max-chips",
+              "fieldName": "maxChips",
+              "default": "-1",
+              "description": "Maximum number of chips to display. When exceeded, shows expand/collapse button. Set to -1 to disable limit.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min-chars",
+              "fieldName": "minChars",
+              "default": "0",
+              "description": "The minimum number of characters required to render the menu.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min-input-width",
+              "fieldName": "minInputWidth",
+              "default": "10",
+              "description": "Minimum width for the text input in pixels. When chips would make input smaller, container height increases instead.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "multi-select",
+              "fieldName": "multiSelect",
+              "default": "false",
+              "description": "Whether the input allows multiple items to be selected.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "fieldName": "name",
+              "description": "Name of the form control. Submitted with the form as part of a name/value pair.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "no-results",
+              "fieldName": "noResults",
+              "default": "{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword', }",
+              "description": "The content to display when no results are found.",
+              "type": {
+                "text": "IAutocompleteNoResults"
+              }
+            },
+            {
+              "name": "placeholder",
+              "fieldName": "placeholder",
+              "default": "''",
+              "description": "Text that appears in the form control when it has no value set.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "read-only",
+              "fieldName": "readOnly",
+              "default": "false",
+              "description": "Whether the value is editable.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "required",
+              "fieldName": "required",
+              "default": "false",
+              "description": "A value is required for the form to be submittable.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "show-menu-on-focus",
+              "fieldName": "showMenuOnFocus",
+              "default": "false",
+              "description": "Whether to show the menu whenever the input has focus, regardless of input value.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "show-spinner",
+              "fieldName": "showSpinner",
+              "default": "false",
+              "description": "A spinner that appears when set to true",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the autocomplete (input and menu).",
+              "type": {
+                "text": "ModusSize"
+              }
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "default": "''",
+              "description": "The value of the control.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-autocomplete",
+          "events": [
+            {
+              "kind": "field",
+              "name": "chipRemove",
+              "type": {
+                "text": "EventEmitter<IAutocompleteItem>"
+              },
+              "description": "Event emitted when a selected item chip is removed."
+            },
+            {
+              "kind": "field",
+              "name": "chipsExpansionChange",
+              "type": {
+                "text": "EventEmitter<{ expanded: boolean }>"
+              },
+              "description": "Event emitted when chips expansion state changes."
+            },
+            {
+              "kind": "field",
+              "name": "clearClick",
+              "type": {
+                "text": "EventEmitter<void>"
+              },
+              "description": "Event emitted when the clear button is clicked."
+            },
+            {
+              "kind": "field",
+              "name": "inputBlur",
+              "type": {
+                "text": "EventEmitter<FocusEvent>"
+              },
+              "description": "Event emitted when the input loses focus."
+            },
+            {
+              "kind": "field",
+              "name": "inputChange",
+              "type": {
+                "text": "EventEmitter<Event>"
+              },
+              "description": "Event emitted when the input value changes.\nThis event is debounced based on the debounceMs prop."
+            },
+            {
+              "kind": "field",
+              "name": "inputFocus",
+              "type": {
+                "text": "EventEmitter<FocusEvent>"
+              },
+              "description": "Event emitted when the input gains focus."
+            },
+            {
+              "kind": "field",
+              "name": "itemSelect",
+              "type": {
+                "text": "EventEmitter<IAutocompleteItem>"
+              },
+              "description": "Event emitted when a menu item is selected."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

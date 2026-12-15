@@ -1,0 +1,121 @@
+{
+  "components": {
+    "components-dropdown-menu": {
+      "id": "components-dropdown-menu",
+      "name": "modus-wc-dropdown-menu",
+      "path": "./src/components/modus-wc-dropdown-menu/modus-wc-dropdown-menu.stories.ts",
+      "stories": {
+        "components-dropdown-menu--default": {
+          "id": "components-dropdown-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  let selectedValue = '';\n\n  const handleItemSelect = (event: CustomEvent) => {\n    selectedValue = event.detail.value;\n    const displayElement = document.querySelector('#selected-value');\n    if (displayElement) {\n      displayElement.textContent = selectedValue;\n    }\n\n    // Close the dropdown menu when an item is selected\n    const dropdownMenu = event.target as HTMLElement;\n    const dropdownMenuElement = dropdownMenu.closest(\n      'modus-wc-dropdown-menu'\n    );\n    if (dropdownMenuElement) {\n      dropdownMenuElement.menuVisible = false;\n    }\n  };\n\n  // prettier-ignore\n  return html`\n<style>\n/* Storybook styling */\ndiv#story--components-dropdown-menu--default--primary-inner {\n  display: flex;\n  align-items: center;\n  height: 240px;\n}\n\n[slot=\"button\"] {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.value {\n  font-size: 14px;\n  padding-top: 12px;\n}\n</style>\n\n\n\n<modus-wc-dropdown-menu\nbutton-aria-label=${ifDefined('Dropdown menu button')}\nbutton-color=${ifDefined('primary')}\nbutton-shape=${ifDefined('rectangle')}\nbutton-size=${ifDefined('md')}\nbutton-variant=${ifDefined('filled')}\ncustom-class=${ifDefined(undefined)}\n?disabled=${false}\n?menu-bordered=${true}\nmenu-offset=${ifDefined(14)}\nmenu-placement=${ifDefined('bottom-start')}\nmenu-size=${ifDefined('md')}\nmenu-strategy=${ifDefined('absolute')}\n?menu-visible=${false}\n>\n<div slot=\"button\">\n  Button\n  <modus-wc-icon name=\"expand_more\" size=\"sm\" />\n</div>\n\n<div slot=\"menu\">\n  <modus-wc-menu-item label=\"Item One\" value=\"1\" @itemSelect=${handleItemSelect}></modus-wc-menu-item>\n  <modus-wc-menu-item label=\"Item Two\" value=\"2\" @itemSelect=${handleItemSelect} /></modus-wc-menu-item>\n  <modus-wc-menu-item label=\"Item Three\" value=\"3\" @itemSelect=${handleItemSelect} /></modus-wc-menu-item>\n</div>\n</modus-wc-dropdown-menu>\n<script>\n// //  Adding this block to handle menu item selection to update a label and close the dropdown via JS.\n// let selectedValue = '';\n\n// const handleItemSelect = (event) => {\n// //  Update the \"Selected Value\" label\n//   selectedValue = event.detail.value;\n//   const displayElement = document.querySelector('#selected-value');\n//   if (displayElement) {\n//     displayElement.textContent = selectedValue;\n//   }\n\n//   // Close the dropdown menu when an item is selected\n//   const dropdownMenu = event.target;\n//   const dropdownMenuElement = dropdownMenu.closest(\n//     'modus-wc-dropdown-menu'\n//   );\n//   if (dropdownMenuElement) {\n//     dropdownMenuElement.menuVisible = false;\n//   }\n// };\n//  const menuItems = document.querySelectorAll('modus-wc-menu-item');\n//   menuItems.forEach(item => {\n//     item.addEventListener('itemSelect', handleItemSelect);\n//   });\n</script>\n\n<div class=\"value\">\nSelected Value:\n<span id=\"selected-value\"></span>\n</div>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  let selectedValue = '';\n\n  const handleItemSelect = (event: CustomEvent) => {\n    selectedValue = event.detail.value;\n    const displayElement = document.querySelector('#selected-value');\n    if (displayElement) {\n      displayElement.textContent = selectedValue;\n    }\n\n    // Close the dropdown menu when an item is selected\n    const dropdownMenu = event.target as HTMLElement;\n    const dropdownMenuElement = dropdownMenu.closest(\n      'modus-wc-dropdown-menu'\n    );\n    if (dropdownMenuElement) {\n      dropdownMenuElement.menuVisible = false;\n    }\n  };\n\n  // prettier-ignore\n  return html`\n<style>\n/* Storybook styling */\ndiv#story--components-dropdown-menu--default--primary-inner {\n  display: flex;\n  align-items: center;\n  height: 240px;\n}\n\n[slot=\"button\"] {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.value {\n  font-size: 14px;\n  padding-top: 12px;\n}\n</style>\n\n\n\n<modus-wc-dropdown-menu\nbutton-aria-label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "button-aria-label",
+              "text": "'Dropdown menu button'"
+            },
+            ")}\nbutton-color=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "button-color",
+              "text": "'primary'"
+            },
+            ")}\nbutton-shape=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "button-shape",
+              "text": "'rectangle'"
+            },
+            ")}\nbutton-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "button-size",
+              "text": "'md'"
+            },
+            ")}\nbutton-variant=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "button-variant",
+              "text": "'filled'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n?menu-bordered=${",
+            {
+              "kind": "code",
+              "arg": "menu-bordered",
+              "text": "true"
+            },
+            "}\nmenu-offset=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "menu-offset",
+              "text": "14"
+            },
+            ")}\nmenu-placement=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "menu-placement",
+              "text": "'bottom-start'"
+            },
+            ")}\nmenu-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "menu-size",
+              "text": "'md'"
+            },
+            ")}\nmenu-strategy=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "menu-strategy",
+              "text": "'absolute'"
+            },
+            ")}\n?menu-visible=${",
+            {
+              "kind": "code",
+              "arg": "menu-visible",
+              "text": "false"
+            },
+            "}\n>\n<div slot=\"button\">\n  Button\n  <modus-wc-icon name=\"expand_more\" size=\"sm\" />\n</div>\n\n<div slot=\"menu\">\n  <modus-wc-menu-item label=\"Item One\" value=\"1\" @itemSelect=${handleItemSelect}></modus-wc-menu-item>\n  <modus-wc-menu-item label=\"Item Two\" value=\"2\" @itemSelect=${handleItemSelect} /></modus-wc-menu-item>\n  <modus-wc-menu-item label=\"Item Three\" value=\"3\" @itemSelect=${handleItemSelect} /></modus-wc-menu-item>\n</div>\n</modus-wc-dropdown-menu>\n<script>\n// //  Adding this block to handle menu item selection to update a label and close the dropdown via JS.\n// let selectedValue = '';\n\n// const handleItemSelect = (event) => {\n// //  Update the \"Selected Value\" label\n//   selectedValue = event.detail.value;\n//   const displayElement = document.querySelector('#selected-value');\n//   if (displayElement) {\n//     displayElement.textContent = selectedValue;\n//   }\n\n//   // Close the dropdown menu when an item is selected\n//   const dropdownMenu = event.target;\n//   const dropdownMenuElement = dropdownMenu.closest(\n//     'modus-wc-dropdown-menu'\n//   );\n//   if (dropdownMenuElement) {\n//     dropdownMenuElement.menuVisible = false;\n//   }\n// };\n//  const menuItems = document.querySelectorAll('modus-wc-menu-item');\n//   menuItems.forEach(item => {\n//     item.addEventListener('itemSelect', handleItemSelect);\n//   });\n</script>\n\n<div class=\"value\">\nSelected Value:\n<span id=\"selected-value\"></span>\n</div>\n  `;\n};"
+          ]
+        },
+        "components-dropdown-menu--icon-only-dropdown-menu": {
+          "id": "components-dropdown-menu--icon-only-dropdown-menu",
+          "name": "Icon Only Dropdown Menu",
+          "snippet": "const IconOnlyDropdownMenu = () => {\n  // prettier-ignore\n  return html`\n<style>\n/* Storybook styling */\ndiv[id^='story--components-dropdown-menu--icon-only-dropdown-menu'] {\n  height: 60px;\n}\n</style>\n\n<modus-wc-dropdown-menu button-shape=\"square\">\n<div slot=\"button\">\n  <modus-wc-icon decorative name=\"more_vertical\"></modus-wc-icon>\n</div>\n<div slot=\"menu\">\n  <modus-wc-menu-item label=\"Item One\"></modus-wc-menu-item>\n</div>\n</modus-wc-dropdown-menu>\n  `;\n};",
+          "template": [
+            "const IconOnlyDropdownMenu = () => {\n  // prettier-ignore\n  return html`\n<style>\n/* Storybook styling */\ndiv[id^='story--components-dropdown-menu--icon-only-dropdown-menu'] {\n  height: 60px;\n}\n</style>\n\n<modus-wc-dropdown-menu button-shape=\"square\">\n<div slot=\"button\">\n  <modus-wc-icon decorative name=\"more_vertical\"></modus-wc-icon>\n</div>\n<div slot=\"menu\">\n  <modus-wc-menu-item label=\"Item One\"></modus-wc-menu-item>\n</div>\n</modus-wc-dropdown-menu>\n  `;\n};"
+          ]
+        },
+        "components-dropdown-menu--with-tree-menu": {
+          "id": "components-dropdown-menu--with-tree-menu",
+          "name": "With Tree Menu",
+          "snippet": "\n<modus-wc-dropdown-menu\n  button-variant=\"filled\"\n  button-color=\"primary\"\n  menu-placement=\"bottom-end\"\n  menu-size=\"sm\"\n  id=\"tree-dropdown-menu\"\n>\n  <div slot=\"button\">\n    Browse\n    <modus-wc-icon name=\"expand_more\" size=\"sm\"></modus-wc-icon>\n  </div>\n    <modus-wc-tree-menu slot=\"menu\" aria-label=\"Tree menu\" bordered=\"true\" size=\"sm\">\n      <modus-wc-tree-item label=\"Projects\" value=\"projects\"></modus-wc-tree-item>\n      <modus-wc-tree-item label=\"Explorer\" value=\"explorer\"></modus-wc-tree-item>\n    </modus-wc-tree-menu>\n</modus-wc-dropdown-menu>\n\n<div>\n  Selected Value: <span id=\"tree-dropdown-selected-value\"></span>\n</div>\n<script>\n  const dropdown = document.getElementById('tree-dropdown-menu');\n  const display = document.getElementById('tree-dropdown-selected-value');\n\n  dropdown.addEventListener('itemSelect', (e) => {\n    display.textContent = e.detail.value;\n    dropdown.menuVisible = false;\n  });\n</script>\n"
+        },
+        "components-dropdown-menu--lazy-loading": {
+          "id": "components-dropdown-menu--lazy-loading",
+          "name": "Lazy Loading",
+          "snippet": "\n<style>\n  main {\n    align-items: center;\n    display: flex;\n    justify-content: center;\n    min-block-size: 100vh;\n  }\n\n  [slot='button'] {\n    align-items: center;\n    display: flex;\n    gap: 4px;\n  }\n\n  .lazy-menu-loading {\n    align-items: center;\n    display: flex;\n    justify-content: center;\n    min-block-size: 2.5rem;\n    min-inline-size: 6rem;\n    padding-block: var(--modus-wc-spacing-sm);\n    padding-inline: var(--modus-wc-spacing-md);\n  }\n</style>\n\n<modus-wc-dropdown-menu\n  id=\"lazy-dropdown\"\n  button-aria-label=\"Open lazy menu\"\n  button-variant=\"filled\"\n  button-color=\"primary\"\n  button-size=\"sm\"\n>\n  <div slot=\"button\">\n    Load on open\n    <modus-wc-icon decorative name=\"expand_more\" size=\"xs\"></modus-wc-icon>\n  </div>\n  <div slot=\"menu\"></div>\n</modus-wc-dropdown-menu>\n\n<script>\n  customElements.whenDefined('modus-wc-dropdown-menu').then(() => {\n    const dropdown = document.getElementById('lazy-dropdown');\n    if (!dropdown) return;\n\n    let status = 'idle';\n    let pendingLoad = false;\n\n    const getMenuSlot = () => {\n      const slot = dropdown.querySelector('[slot=\"menu\"]');\n      if (!(slot instanceof HTMLDivElement)) {\n        throw new Error('Expected a stable div[slot=\"menu\"].');\n      }\n      return slot;\n    };\n\n    const resetMenuSlot = (slot) => {\n      slot.replaceChildren();\n      slot.removeAttribute('aria-busy');\n      slot.removeAttribute('aria-live');\n      slot.className = '';\n    };\n\n    const showLoader = () => {\n      const slot = getMenuSlot();\n      resetMenuSlot(slot);\n      slot.className = 'lazy-menu-loading';\n      slot.setAttribute('aria-busy', 'true');\n      slot.setAttribute('aria-live', 'polite');\n      const loader = document.createElement('modus-wc-loader');\n      loader.setAttribute('variant', 'spinner');\n      loader.setAttribute('size', 'sm');\n      slot.appendChild(loader);\n    };\n\n    const showMenuItems = (items) => {\n      const slot = getMenuSlot();\n      resetMenuSlot(slot);\n      items.forEach(({ label, value }) => {\n        const item = document.createElement('modus-wc-menu-item');\n        item.setAttribute('label', label);\n        item.setAttribute('value', value);\n        slot.appendChild(item);\n      });\n    };\n\n    let loadTimeoutId;\n\n    const clearLoadTimeout = () => {\n      if (loadTimeoutId === undefined) return;\n      window.clearTimeout(loadTimeoutId);\n      loadTimeoutId = undefined;\n    };\n\n    // Fetch on first open. Keep div[slot=\"menu\"] mounted; swap its contents only.\n    dropdown.addEventListener('menuVisibilityChange', (e) => {\n      if (!e.detail.isVisible || status !== 'idle' || pendingLoad) return;\n\n      pendingLoad = true;\n      status = 'loading';\n      showLoader();\n\n      clearLoadTimeout();\n      loadTimeoutId = window.setTimeout(() => {\n        loadTimeoutId = undefined;\n        showMenuItems([\n          { label: 'Fetched One', value: '1' },\n          { label: 'Fetched Two', value: '2' },\n          { label: 'Fetched Three', value: '3' },\n        ]);\n        status = 'ready';\n        pendingLoad = false;\n      }, 1200);\n    });\n  });\n</script>\n"
+        },
+        "components-dropdown-menu--shadow-dom-parent": {
+          "id": "components-dropdown-menu--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('dropdown-menu-shadow-host')) {\n    const DropdownMenuShadowHost = createShadowHostClass<DropdownMenuArgs>({\n      componentTag: 'modus-wc-dropdown-menu',\n      propsMapper: (v: DropdownMenuArgs, el: HTMLElement) => {\n        const dropdownEl = el as unknown as {\n          buttonAriaLabel: string;\n          buttonColor: string;\n          buttonShape: string;\n          buttonSize: DaisySize;\n          buttonVariant: string;\n          customClass: string;\n          disabled: boolean;\n          menuBordered: boolean;\n          menuOffset: number;\n          menuPlacement: PopoverPlacement;\n          menuSize: ModusSize;\n          menuStrategy: 'absolute' | 'fixed';\n          menuVisible: boolean;\n        };\n        dropdownEl.buttonAriaLabel = v['button-aria-label'] || '';\n        dropdownEl.buttonColor = v['button-color'] || 'primary';\n        dropdownEl.buttonShape = v['button-shape'] || 'rectangle';\n        dropdownEl.buttonSize = v['button-size'] as DaisySize;\n        dropdownEl.buttonVariant = v['button-variant'] || 'filled';\n        dropdownEl.customClass = v['custom-class'] || '';\n        dropdownEl.disabled = Boolean(v.disabled);\n        dropdownEl.menuBordered = Boolean(v['menu-bordered']);\n        dropdownEl.menuOffset = v['menu-offset'] ?? 10;\n        dropdownEl.menuPlacement = v['menu-placement'] as PopoverPlacement;\n        dropdownEl.menuSize = v['menu-size'] as ModusSize;\n        dropdownEl.menuStrategy = v['menu-strategy'] || 'absolute';\n        dropdownEl.menuVisible = Boolean(v['menu-visible']);\n\n        // On first render: add slot content and append the Selected Value\n        // display as a sibling of el inside the helper's display:contents\n        // wrapper — both become direct layout children of the shadow root.\n        if (!el.hasAttribute('data-layout-built')) {\n          el.setAttribute('data-layout-built', '');\n\n          const wrapper = el.parentElement!;\n\n          const buttonSlot = document.createElement('div');\n          buttonSlot.setAttribute('slot', 'button');\n          buttonSlot.style.cssText =\n            'display: flex; align-items: center; gap: 4px;';\n          buttonSlot.appendChild(document.createTextNode('Button'));\n          const expandIcon = document.createElement('modus-wc-icon');\n          expandIcon.setAttribute('name', 'expand_more');\n          expandIcon.setAttribute('size', 'sm');\n          buttonSlot.appendChild(expandIcon);\n\n          const menuSlot = document.createElement('div');\n          menuSlot.setAttribute('slot', 'menu');\n          [\n            { label: 'Item One', value: '1' },\n            { label: 'Item Two', value: '2' },\n            { label: 'Item Three', value: '3' },\n          ].forEach(({ label, value }) => {\n            const item = document.createElement('modus-wc-menu-item');\n            item.setAttribute('label', label);\n            item.setAttribute('value', value);\n            menuSlot.appendChild(item);\n          });\n\n          el.appendChild(buttonSlot);\n          el.appendChild(menuSlot);\n\n          // Selected value display as sibling in wrapper\n          const valueDiv = document.createElement('div');\n          valueDiv.style.cssText = 'font-size: 14px; padding-top: 12px;';\n          valueDiv.textContent = 'Selected Value: ';\n          const valueSpan = document.createElement('span');\n          valueDiv.appendChild(valueSpan);\n          wrapper.appendChild(valueDiv);\n\n          el.addEventListener('itemSelect', (e: Event) => {\n            const custom = e as CustomEvent<{ value: string }>;\n            valueSpan.textContent = custom.detail?.value ?? '';\n            (el as unknown as { menuVisible: boolean }).menuVisible = false;\n          });\n        }\n      },\n    });\n    customElements.define(\n      'dropdown-menu-shadow-host',\n      DropdownMenuShadowHost\n    );\n  }\n\n  return html`<dropdown-menu-shadow-host\n    .props=${{ ...{ 'button-aria-label': 'Dropdown menu button', 'button-color': 'primary', 'button-shape': 'rectangle', 'button-size': 'md', 'button-variant': 'filled', disabled: false, 'menu-bordered': true, 'menu-offset': 14, 'menu-placement': 'bottom-start', 'menu-size': 'md', 'menu-strategy': 'absolute', 'menu-visible': false } }}\n  ></dropdown-menu-shadow-host>`;\n};"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

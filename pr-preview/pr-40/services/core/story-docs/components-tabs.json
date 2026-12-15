@@ -1,0 +1,215 @@
+{
+  "components": {
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "modus-wc-tabs",
+      "path": "./src/components/modus-wc-tabs/modus-wc-tabs.stories.ts",
+      "stories": {
+        "components-tabs--default": {
+          "id": "components-tabs--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(undefined)}\"\naria-label=\"Tab group\"\ntab-style=\"${ifDefined('bordered')}\"\n.tabs=${[{ label: 'Tab 1' }, { label: 'Tab 2' }, { label: 'Tab 3', disabled: true }, { icon: 'home' }]}\nsize=\"${ifDefined('md')}\"\n>\n</modus-wc-tabs>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "activeTabIndex",
+              "text": "undefined"
+            },
+            ")}\"\naria-label=\"Tab group\"\ntab-style=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tab-style",
+              "text": "'bordered'"
+            },
+            ")}\"\n.tabs=${",
+            {
+              "kind": "code",
+              "arg": "tabs",
+              "text": "[{ label: 'Tab 1' }, { label: 'Tab 2' }, { label: 'Tab 3', disabled: true }, { icon: 'home' }]"
+            },
+            "}\nsize=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n>\n</modus-wc-tabs>\n  `;\n};"
+          ]
+        },
+        "components-tabs--custom-content": {
+          "id": "components-tabs--custom-content",
+          "name": "Custom Content",
+          "snippet": "const CustomContent = () => {\n  return html`\n  <style>\n    .red-icon {\n      color: red;\n    }\n    /* Style for disabled badge and icon components */\n    modus-wc-badge[disabled=\"true\"],\n    modus-wc-icon[disabled=\"true\"] ,\n    button[disabled] modus-wc-badge,\n    button[disabled] modus-wc-icon {\n      opacity: 0.3;\n      pointer-events: none;\n    }\n  </style>\n  <modus-wc-tabs\n    .tabs=${[{ icon: 'home', iconPosition: 'left', label: 'Home', slotName: 'home-tab-content' }, { icon: 'clipboard', iconPosition: 'right', label: 'Tasks' }, { slotName: 'actions-tab-content' }, { slotName: 'notifications-tab-content' }]}\n    size=\"${ifDefined('md')}\"\n    tab-style=\"${ifDefined('bordered')}\"\n    active-tab-index=\"${ifDefined(undefined)}\"\n    aria-label=\"Custom tab group\"\n  >\n    <span\n      slot=\"home-tab-content\" \n    >\n      <modus-wc-badge\n        color=\"warning\"\n        size=\"${ifDefined('md')}\"\n        variant=\"filled\"\n      >\n        <modus-wc-icon decorative=\"\" name=\"home\" size=\"xs\"></modus-wc-icon>\n        Home\n      </modus-wc-badge>\n    </span>\n    <span\n      slot=\"actions-tab-content\"\n      style=\"display: inline-flex; align-items: center; gap: 8px;\"\n    >\n      Actions\n      <modus-wc-icon\n        name=\"warning\"\n        variant=\"solid\"\n        size=\"${ifDefined('md')}\"\n        custom-class=\"red-icon\"\n      ></modus-wc-icon>\n    </span>\n    <span\n      slot=\"notifications-tab-content\"\n      style=\"display: inline-flex; align-items: center; gap: 8px;\"\n    >\n      Notifications\n      <modus-wc-badge\n        color=\"primary\"\n        size=\"${ifDefined('md')}\"\n        variant=\"counter\"\n        >5</modus-wc-badge\n      >\n    </span>\n  </modus-wc-tabs>\n  \n`;\n};",
+          "template": [
+            "const CustomContent = () => {\n  return html`\n  <style>\n    .red-icon {\n      color: red;\n    }\n    /* Style for disabled badge and icon components */\n    modus-wc-badge[disabled=\"true\"],\n    modus-wc-icon[disabled=\"true\"] ,\n    button[disabled] modus-wc-badge,\n    button[disabled] modus-wc-icon {\n      opacity: 0.3;\n      pointer-events: none;\n    }\n  </style>\n  <modus-wc-tabs\n    .tabs=${",
+            {
+              "kind": "code",
+              "arg": "tabs",
+              "text": "[{ icon: 'home', iconPosition: 'left', label: 'Home', slotName: 'home-tab-content' }, { icon: 'clipboard', iconPosition: 'right', label: 'Tasks' }, { slotName: 'actions-tab-content' }, { slotName: 'notifications-tab-content' }]"
+            },
+            "}\n    size=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n    tab-style=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tab-style",
+              "text": "'bordered'"
+            },
+            ")}\"\n    active-tab-index=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "activeTabIndex",
+              "text": "undefined"
+            },
+            ")}\"\n    aria-label=\"Custom tab group\"\n  >\n    <span\n      slot=\"home-tab-content\" \n    >\n      <modus-wc-badge\n        color=\"warning\"\n        size=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n        variant=\"filled\"\n      >\n        <modus-wc-icon decorative=\"\" name=\"home\" size=\"xs\"></modus-wc-icon>\n        Home\n      </modus-wc-badge>\n    </span>\n    <span\n      slot=\"actions-tab-content\"\n      style=\"display: inline-flex; align-items: center; gap: 8px;\"\n    >\n      Actions\n      <modus-wc-icon\n        name=\"warning\"\n        variant=\"solid\"\n        size=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n        custom-class=\"red-icon\"\n      ></modus-wc-icon>\n    </span>\n    <span\n      slot=\"notifications-tab-content\"\n      style=\"display: inline-flex; align-items: center; gap: 8px;\"\n    >\n      Notifications\n      <modus-wc-badge\n        color=\"primary\"\n        size=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n        variant=\"counter\"\n        >5</modus-wc-badge\n      >\n    </span>\n  </modus-wc-tabs>\n  \n`;\n};"
+          ]
+        },
+        "components-tabs--active-and-disabled": {
+          "id": "components-tabs--active-and-disabled",
+          "name": "Active And Disabled",
+          "snippet": "const ActiveAndDisabled = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(1)}\"\naria-label=\"Tab group\"\ntab-style=\"${ifDefined('bordered')}\"\n.tabs=${[{ label: 'Normal' }, { label: 'Active' }, { label: 'Disabled', disabled: true }]}\nsize=\"${ifDefined('md')}\"\n>\n</modus-wc-tabs>\n  `;\n};",
+          "template": [
+            "const ActiveAndDisabled = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "activeTabIndex",
+              "text": "1"
+            },
+            ")}\"\naria-label=\"Tab group\"\ntab-style=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tab-style",
+              "text": "'bordered'"
+            },
+            ")}\"\n.tabs=${",
+            {
+              "kind": "code",
+              "arg": "tabs",
+              "text": "[{ label: 'Normal' }, { label: 'Active' }, { label: 'Disabled', disabled: true }]"
+            },
+            "}\nsize=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n>\n</modus-wc-tabs>\n  `;\n};"
+          ]
+        },
+        "components-tabs--icons": {
+          "id": "components-tabs--icons",
+          "name": "Icons",
+          "snippet": "const Icons = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(undefined)}\"\naria-label=\"Tab group\"\ntab-style=\"${ifDefined('bordered')}\"\n.tabs=${[{ icon: 'home' }, { icon: 'settings', iconPosition: 'left', label: 'Settings' }, { icon: 'alert', iconPosition: 'right', label: 'Alerts' }]}\nsize=\"${ifDefined('md')}\"\n>\n</modus-wc-tabs>\n  `;\n};",
+          "template": [
+            "const Icons = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "activeTabIndex",
+              "text": "undefined"
+            },
+            ")}\"\naria-label=\"Tab group\"\ntab-style=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tab-style",
+              "text": "'bordered'"
+            },
+            ")}\"\n.tabs=${",
+            {
+              "kind": "code",
+              "arg": "tabs",
+              "text": "[{ icon: 'home' }, { icon: 'settings', iconPosition: 'left', label: 'Settings' }, { icon: 'alert', iconPosition: 'right', label: 'Alerts' }]"
+            },
+            "}\nsize=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n>\n</modus-wc-tabs>\n  `;\n};"
+          ]
+        },
+        "components-tabs--tabs-with-panel": {
+          "id": "components-tabs--tabs-with-panel",
+          "name": "Tabs With Panel",
+          "snippet": "const TabsWithPanel = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(undefined)}\"\naria-label=\"Tab group\"\ncustom-class=\"${ifDefined(undefined)}\"\n?img-src=\"${undefined}\"\ntab-style=\"${ifDefined('bordered')}\"\n.tabs=${[{ label: 'Tab 1' }, { label: 'Tab 2' }, { label: 'Tab 3', disabled: true }, { icon: 'home' }]}\nsize=\"${ifDefined('md')}\"\n>\n<p slot=\"tab-0\">\n  Modus (noun) : a mode of procedure : a way of doing something\n</p>\n<p slot=\"tab-1\">\n  input (noun) : information fed into a data processing system or computer\n</p>\n<p slot=\"tab-2\">\n  secret (noun) : kept from knowledge or view : hidden\n</p>\n<p slot=\"tab-3\">\n  snapshot (noun) : an impression or view of something brief or transitory\n</p>\n</modus-wc-tabs>\n  `;\n};",
+          "template": [
+            "const TabsWithPanel = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tabs\nactive-tab-index=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "activeTabIndex",
+              "text": "undefined"
+            },
+            ")}\"\naria-label=\"Tab group\"\ncustom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\"\n?img-src=\"${",
+            {
+              "kind": "code",
+              "arg": "img-src",
+              "text": "undefined"
+            },
+            "}\"\ntab-style=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tab-style",
+              "text": "'bordered'"
+            },
+            ")}\"\n.tabs=${",
+            {
+              "kind": "code",
+              "arg": "tabs",
+              "text": "[{ label: 'Tab 1' }, { label: 'Tab 2' }, { label: 'Tab 3', disabled: true }, { icon: 'home' }]"
+            },
+            "}\nsize=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\"\n>\n<p slot=\"tab-0\">\n  Modus (noun) : a mode of procedure : a way of doing something\n</p>\n<p slot=\"tab-1\">\n  input (noun) : information fed into a data processing system or computer\n</p>\n<p slot=\"tab-2\">\n  secret (noun) : kept from knowledge or view : hidden\n</p>\n<p slot=\"tab-3\">\n  snapshot (noun) : an impression or view of something brief or transitory\n</p>\n</modus-wc-tabs>\n  `;\n};"
+          ]
+        },
+        "components-tabs--shadow-dom-parent": {
+          "id": "components-tabs--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('tabs-shadow-host')) {\n    const TabsShadowHost = createShadowHostClass<TabsArgs>({\n      componentTag: 'modus-wc-tabs',\n      propsMapper: (v: TabsArgs, el: HTMLElement) => {\n        const tabsEl = el as unknown as {\n          activeTabIndex: number;\n          customClass: string;\n          size: string;\n          tabs: ITab[];\n          tabStyle: string;\n        };\n        tabsEl.activeTabIndex = v.activeTabIndex ?? 0;\n        tabsEl.customClass = v['custom-class'] || '';\n        tabsEl.size = v.size ?? 'md';\n        tabsEl.tabs = v.tabs;\n        tabsEl.tabStyle = v['tab-style'] ?? 'bordered';\n      },\n    });\n    customElements.define('tabs-shadow-host', TabsShadowHost);\n  }\n\n  return html`<tabs-shadow-host .props=${{ ...{ size: 'md', tabs: [{ label: 'Tab 1' }, { label: 'Tab 2' }, { label: 'Tab 3', disabled: true }, { icon: 'home' }], 'tab-style': 'bordered' } }}></tabs-shadow-host>`;\n};"
+        },
+        "components-tabs--migration": {
+          "id": "components-tabs--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

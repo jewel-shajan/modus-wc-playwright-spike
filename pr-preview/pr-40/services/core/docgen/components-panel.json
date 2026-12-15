@@ -1,0 +1,154 @@
+{
+  "components": {
+    "components-panel": {
+      "id": "components-panel",
+      "name": "modus-wc-panel",
+      "path": "./src/components/modus-wc-panel/modus-wc-panel.stories.ts",
+      "description": "A customizable panel component used to organize content in a structured layout.\n\nThis component provides 'header', 'body', and 'footer' `<slot>` elements for inserting custom HTML.",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the outer div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "floating": {
+          "name": "floating",
+          "description": "Enable floating mode with elevated shadow.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the panel in pixels.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'700px'"
+            },
+            "category": "attributes"
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the panel in pixels.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'350px'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcPanelAttributes = {\n  /** Custom CSS class to apply to the outer div. */\n  'custom-class'?: string = '';\n  /** Enable floating mode with elevated shadow. */\n  floating?: boolean = false;\n  /** Height of the panel in pixels. */\n  height?: string = '700px';\n  /** Width of the panel in pixels. */\n  width?: string = '350px';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcPanelProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable panel component used to organize content in a structured layout.\n\nThis component provides 'header', 'body', and 'footer' `<slot>` elements for inserting custom HTML.",
+          "name": "ModusWcPanel",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the outer div.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "floating",
+              "fieldName": "floating",
+              "default": "false",
+              "description": "Enable floating mode with elevated shadow.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "height",
+              "fieldName": "height",
+              "default": "'700px'",
+              "description": "Height of the panel in pixels.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "width",
+              "fieldName": "width",
+              "default": "'350px'",
+              "description": "Width of the panel in pixels.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-panel",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "components": {
+    "components-button-group": {
+      "id": "components-button-group",
+      "name": "modus-wc-button-group",
+      "path": "./src/components/modus-wc-button-group/modus-wc-button-group.stories.ts",
+      "stories": {
+        "components-button-group--default": {
+          "id": "components-button-group--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button-group\nvariant=${ifDefined('outlined')}\ncolor=${ifDefined('primary')}\n?disabled=${(false)}\norientation=${ifDefined('horizontal')}\nselection-type=${ifDefined('default')}\n>\n <modus-wc-button>Button 1</modus-wc-button>\n <modus-wc-button>Button 2</modus-wc-button>\n <modus-wc-button>Button 3</modus-wc-button>\n</modus-wc-button-group>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button-group\nvariant=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'outlined'"
+            },
+            ")}\ncolor=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            ")}\n?disabled=${(",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            ")}\norientation=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'horizontal'"
+            },
+            ")}\nselection-type=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "selection-type",
+              "text": "'default'"
+            },
+            ")}\n>\n <modus-wc-button>Button 1</modus-wc-button>\n <modus-wc-button>Button 2</modus-wc-button>\n <modus-wc-button>Button 3</modus-wc-button>\n</modus-wc-button-group>\n  `;\n};"
+          ]
+        },
+        "components-button-group--vertical": {
+          "id": "components-button-group--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button-group\nvariant=${ifDefined('outlined')}\ncolor=${ifDefined('primary')}\n?disabled=${(false)}\norientation=${ifDefined('vertical')}\nselection-type=${ifDefined('default')}\n>\n <modus-wc-button>Button 1</modus-wc-button>\n <modus-wc-button>Button 2</modus-wc-button>\n <modus-wc-button>Button 3</modus-wc-button>\n</modus-wc-button-group>\n  `;\n};",
+          "template": [
+            "const Vertical = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button-group\nvariant=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'outlined'"
+            },
+            ")}\ncolor=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            ")}\n?disabled=${(",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            ")}\norientation=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'vertical'"
+            },
+            ")}\nselection-type=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "selection-type",
+              "text": "'default'"
+            },
+            ")}\n>\n <modus-wc-button>Button 1</modus-wc-button>\n <modus-wc-button>Button 2</modus-wc-button>\n <modus-wc-button>Button 3</modus-wc-button>\n</modus-wc-button-group>\n  `;\n};"
+          ]
+        },
+        "components-button-group--split-button": {
+          "id": "components-button-group--split-button",
+          "name": "Split Button",
+          "snippet": "const SplitButton = () => {\n  // prettier-ignore\n  return html`\n<script>\nconst handleItemSelect = (event) => {\n  // Update the \"Selected Value\" label\n  const selectedValue = event.detail.value;\n  const displayElement = document.querySelector('#selected-value');\n  if (displayElement) {\n    displayElement.textContent = selectedValue;\n  }\n\n  // Close the dropdown menu when an item is selected\n  const dropdownMenu = event.target;\n  const dropdownMenuElement = dropdownMenu.closest(\n    'modus-wc-dropdown-menu'\n  );\n  if (dropdownMenuElement) {\n    dropdownMenuElement.menuVisible = false;\n  }\n};\n\n window.addEventListener('DOMContentLoaded', () => {\n  const menuItems = document.querySelectorAll('#split-button-menu modus-wc-menu-item');\n  menuItems.forEach(item =>\n    item.addEventListener('itemSelect', handleItemSelect)\n  );\n});\n</script>\n\n<div style=\"display: flex; flex-direction: column; gap: 16px; min-height: 300px;\">\n<modus-wc-button-group variant=\"outlined\">\n  <modus-wc-button>Save Document</modus-wc-button>\n  <modus-wc-dropdown-menu \n    menu-placement=\"bottom-end\"\n    menu-size=\"lg\"\n  >\n    <div slot=\"button\">\n      <modus-wc-icon name=\"expand_more\" size=\"16\"></modus-wc-icon>\n    </div>\n    \n    <div slot=\"menu\" id=\"split-button-menu\">\n      <modus-wc-menu-item label=\"Save as Draft\" value=\"Save as Draft\"></modus-wc-menu-item>\n      <modus-wc-menu-item label=\"Save as Template\" value=\"Save as Template\"></modus-wc-menu-item>\n      <modus-wc-menu-item label=\"Save and Share\" value=\"Save and Share\"></modus-wc-menu-item>\n    </div>\n  </modus-wc-dropdown-menu>\n</modus-wc-button-group>\n\n  <div style=\"display: flex; gap: 8px;\">\n  <modus-wc-typography hierarchy=\"h4\">Selected Option:</modus-wc-typography> \n  <modus-wc-typography id=\"selected-value\"></modus-wc-typography>\n</div>\n</div>\n  `;\n};",
+          "template": [
+            "const SplitButton = () => {\n  // prettier-ignore\n  return html`\n<script>\nconst handleItemSelect = (event) => {\n  // Update the \"Selected Value\" label\n  const selectedValue = event.detail.value;\n  const displayElement = document.querySelector('#selected-value');\n  if (displayElement) {\n    displayElement.textContent = selectedValue;\n  }\n\n  // Close the dropdown menu when an item is selected\n  const dropdownMenu = event.target;\n  const dropdownMenuElement = dropdownMenu.closest(\n    'modus-wc-dropdown-menu'\n  );\n  if (dropdownMenuElement) {\n    dropdownMenuElement.menuVisible = false;\n  }\n};\n\n window.addEventListener('DOMContentLoaded', () => {\n  const menuItems = document.querySelectorAll('#split-button-menu modus-wc-menu-item');\n  menuItems.forEach(item =>\n    item.addEventListener('itemSelect', handleItemSelect)\n  );\n});\n</script>\n\n<div style=\"display: flex; flex-direction: column; gap: 16px; min-height: 300px;\">\n<modus-wc-button-group variant=\"outlined\">\n  <modus-wc-button>Save Document</modus-wc-button>\n  <modus-wc-dropdown-menu \n    menu-placement=\"bottom-end\"\n    menu-size=\"lg\"\n  >\n    <div slot=\"button\">\n      <modus-wc-icon name=\"expand_more\" size=\"16\"></modus-wc-icon>\n    </div>\n    \n    <div slot=\"menu\" id=\"split-button-menu\">\n      <modus-wc-menu-item label=\"Save as Draft\" value=\"Save as Draft\"></modus-wc-menu-item>\n      <modus-wc-menu-item label=\"Save as Template\" value=\"Save as Template\"></modus-wc-menu-item>\n      <modus-wc-menu-item label=\"Save and Share\" value=\"Save and Share\"></modus-wc-menu-item>\n    </div>\n  </modus-wc-dropdown-menu>\n</modus-wc-button-group>\n\n  <div style=\"display: flex; gap: 8px;\">\n  <modus-wc-typography hierarchy=\"h4\">Selected Option:</modus-wc-typography> \n  <modus-wc-typography id=\"selected-value\"></modus-wc-typography>\n</div>\n</div>\n  `;\n};"
+          ]
+        },
+        "components-button-group--single-selection": {
+          "id": "components-button-group--single-selection",
+          "name": "Single Selection",
+          "snippet": "const SingleSelection = () => {\n  // prettier-ignore\n  return html`\n<div style=\"display: flex; flex-direction: column; gap: 16px;\">\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Single Selection (Only one button can be active at a time)</h4>\n  <modus-wc-button-group selection-type=\"single\" variant=\"outlined\">\n    <modus-wc-button>Option 1</modus-wc-button>\n    <modus-wc-button pressed>Option 2</modus-wc-button>\n    <modus-wc-button>Option 3</modus-wc-button>\n    <modus-wc-button>Option 4</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Vertical Single Selection</h4>\n  <modus-wc-button-group selection-type=\"single\" orientation=\"vertical\" variant=\"outlined\">\n    <modus-wc-button pressed>Option 1</modus-wc-button>\n    <modus-wc-button>Option 2</modus-wc-button>\n    <modus-wc-button>Option 3</modus-wc-button>\n    <modus-wc-button>Option 4</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n</div>\n  `;\n};",
+          "template": [
+            "const SingleSelection = () => {\n  // prettier-ignore\n  return html`\n<div style=\"display: flex; flex-direction: column; gap: 16px;\">\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Single Selection (Only one button can be active at a time)</h4>\n  <modus-wc-button-group selection-type=\"single\" variant=\"outlined\">\n    <modus-wc-button>Option 1</modus-wc-button>\n    <modus-wc-button pressed>Option 2</modus-wc-button>\n    <modus-wc-button>Option 3</modus-wc-button>\n    <modus-wc-button>Option 4</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Vertical Single Selection</h4>\n  <modus-wc-button-group selection-type=\"single\" orientation=\"vertical\" variant=\"outlined\">\n    <modus-wc-button pressed>Option 1</modus-wc-button>\n    <modus-wc-button>Option 2</modus-wc-button>\n    <modus-wc-button>Option 3</modus-wc-button>\n    <modus-wc-button>Option 4</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n</div>\n  `;\n};"
+          ]
+        },
+        "components-button-group--multiple-selection": {
+          "id": "components-button-group--multiple-selection",
+          "name": "Multiple Selection",
+          "snippet": "const MultipleSelection = () => {\n  // prettier-ignore\n  return html`\n<div style=\"display: flex; flex-direction: column; gap: 16px;\">\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Multiple Selection (Multiple buttons can be active)</h4>\n  <modus-wc-button-group selection-type=\"multiple\" variant=\"outlined\">\n    <modus-wc-button pressed>Bold</modus-wc-button>\n    <modus-wc-button>Italic</modus-wc-button>\n    <modus-wc-button pressed>Underline</modus-wc-button>\n    <modus-wc-button>Strikethrough</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Multiple Selection with Icons</h4>\n  <modus-wc-button-group selection-type=\"multiple\" variant=\"outlined\" color=\"primary\">\n    <modus-wc-button pressed icon-only aria-label=\"Align left\">\n      <modus-wc-icon name=\"align_left\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n    <modus-wc-button pressed icon-only aria-label=\"Align center\">\n      <modus-wc-icon name=\"align_top\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n    <modus-wc-button icon-only aria-label=\"Align right\">\n      <modus-wc-icon name=\"align_right\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n    <modus-wc-button icon-only aria-label=\"Align justify\">\n      <modus-wc-icon name=\"align_bottom\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n  </modus-wc-button-group>\n</div>\n</div>\n  `;\n};",
+          "template": [
+            "const MultipleSelection = () => {\n  // prettier-ignore\n  return html`\n<div style=\"display: flex; flex-direction: column; gap: 16px;\">\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Multiple Selection (Multiple buttons can be active)</h4>\n  <modus-wc-button-group selection-type=\"multiple\" variant=\"outlined\">\n    <modus-wc-button pressed>Bold</modus-wc-button>\n    <modus-wc-button>Italic</modus-wc-button>\n    <modus-wc-button pressed>Underline</modus-wc-button>\n    <modus-wc-button>Strikethrough</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n\n<div>\n  <h4 style=\"margin-bottom: 8px;\">Multiple Selection with Icons</h4>\n  <modus-wc-button-group selection-type=\"multiple\" variant=\"outlined\" color=\"primary\">\n    <modus-wc-button pressed icon-only aria-label=\"Align left\">\n      <modus-wc-icon name=\"align_left\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n    <modus-wc-button pressed icon-only aria-label=\"Align center\">\n      <modus-wc-icon name=\"align_top\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n    <modus-wc-button icon-only aria-label=\"Align right\">\n      <modus-wc-icon name=\"align_right\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n    <modus-wc-button icon-only aria-label=\"Align justify\">\n      <modus-wc-icon name=\"align_bottom\" size=\"16\"></modus-wc-icon>\n    </modus-wc-button>\n  </modus-wc-button-group>\n</div>\n</div>\n  `;\n};"
+          ]
+        },
+        "components-button-group--selection-event": {
+          "id": "components-button-group--selection-event",
+          "name": "Selection Event",
+          "snippet": "const SelectionEvent = () => {\n  // prettier-ignore\n  return html`\n<script>\nwindow.addEventListener('DOMContentLoaded', () => {\n  const buttonGroup = document.querySelector('#event-demo-group');\n  if (buttonGroup) {\n    buttonGroup.addEventListener('buttonSelectionChange', (event) => {\n      const selectedButtons = event.detail.selectedButtons;\n      const buttonTexts = selectedButtons.map(btn => btn.textContent.trim());\n      \n      // Update the display\n      const displayElement = document.querySelector('#selected-buttons-display');\n      if (displayElement) {\n        displayElement.textContent = buttonTexts.length > 0 \n          ? buttonTexts.join(', ') \n          : 'None';\n      }\n    });\n  }\n});\n</script>\n\n<div style=\"display: flex; flex-direction: column; gap: 16px;\">\n<div>\n  <modus-wc-button-group \n    id=\"event-demo-group\"\n    selection-type=\"single\" \n    variant=\"outlined\"\n    color=\"primary\"\n  >\n    <modus-wc-button>Apple</modus-wc-button>\n    <modus-wc-button>Banana</modus-wc-button>\n    <modus-wc-button>Cherry</modus-wc-button>\n    <modus-wc-button>Date</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n\n<div style=\"display: flex; gap: 8px;\">\n  <modus-wc-typography hierarchy=\"h4\">Selected Button(s):</modus-wc-typography> \n  <modus-wc-typography id=\"selected-buttons-display\"></modus-wc-typography>\n</div>\n\n  `;\n};",
+          "template": [
+            "const SelectionEvent = () => {\n  // prettier-ignore\n  return html`\n<script>\nwindow.addEventListener('DOMContentLoaded', () => {\n  const buttonGroup = document.querySelector('#event-demo-group');\n  if (buttonGroup) {\n    buttonGroup.addEventListener('buttonSelectionChange', (event) => {\n      const selectedButtons = event.detail.selectedButtons;\n      const buttonTexts = selectedButtons.map(btn => btn.textContent.trim());\n      \n      // Update the display\n      const displayElement = document.querySelector('#selected-buttons-display');\n      if (displayElement) {\n        displayElement.textContent = buttonTexts.length > 0 \n          ? buttonTexts.join(', ') \n          : 'None';\n      }\n    });\n  }\n});\n</script>\n\n<div style=\"display: flex; flex-direction: column; gap: 16px;\">\n<div>\n  <modus-wc-button-group \n    id=\"event-demo-group\"\n    selection-type=\"single\" \n    variant=\"outlined\"\n    color=\"primary\"\n  >\n    <modus-wc-button>Apple</modus-wc-button>\n    <modus-wc-button>Banana</modus-wc-button>\n    <modus-wc-button>Cherry</modus-wc-button>\n    <modus-wc-button>Date</modus-wc-button>\n  </modus-wc-button-group>\n</div>\n\n<div style=\"display: flex; gap: 8px;\">\n  <modus-wc-typography hierarchy=\"h4\">Selected Button(s):</modus-wc-typography> \n  <modus-wc-typography id=\"selected-buttons-display\"></modus-wc-typography>\n</div>\n\n  `;\n};"
+          ]
+        },
+        "components-button-group--shadow-dom-parent": {
+          "id": "components-button-group--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('button-group-shadow-host')) {\n    const ButtonGroupShadowHost = createShadowHostClass<ButtonGroupArgs>({\n      componentTag: 'modus-wc-button-group',\n      propsMapper: (v: ButtonGroupArgs, el: HTMLElement) => {\n        const bgEl = el as unknown as {\n          variant: string;\n          color: string;\n          disabled: boolean;\n          orientation: string;\n          selectionType: string;\n        };\n        bgEl.variant = v.variant;\n        bgEl.color = v.color;\n        bgEl.disabled = Boolean(v.disabled);\n        bgEl.orientation = v.orientation;\n        bgEl.selectionType = v['selection-type'];\n        if (!el.hasChildNodes()) {\n          el.innerHTML = `<modus-wc-button>Button 1</modus-wc-button><modus-wc-button>Button 2</modus-wc-button><modus-wc-button>Button 3</modus-wc-button>`;\n        }\n      },\n    });\n    customElements.define('button-group-shadow-host', ButtonGroupShadowHost);\n  }\n\n  return html`<button-group-shadow-host\n    .props=${{ ...{ variant: 'outlined', color: 'primary', disabled: false, orientation: 'horizontal', 'selection-type': 'default' } }}\n  ></button-group-shadow-host>`;\n};"
+        },
+        "components-button-group--migration": {
+          "id": "components-button-group--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
