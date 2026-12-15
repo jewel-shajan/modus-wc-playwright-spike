@@ -1,4 +1,4 @@
-import { createStore } from '@stencil/store';
+import { createStore, ObservableMap } from '@stencil/store';
 import { IThemeConfig, ThemeMode, ThemeName } from './theme.types';
 
 // eslint-disable-next-line @typescript-eslint/unbound-method
@@ -7,7 +7,13 @@ const { state, onChange, reset, dispose } = createStore<IThemeConfig>({
   theme: 'modus-modern' as ThemeName,
 });
 
-export const themeStore = {
+export const themeStore: Pick<
+  ObservableMap<IThemeConfig>,
+  'state' | 'onChange' | 'reset' | 'dispose'
+> & {
+  setTheme: (theme: ThemeName) => ThemeName;
+  setMode: (mode: ThemeMode) => ThemeMode;
+} = {
   state,
   onChange,
   setTheme: (theme: ThemeName) => (state.theme = theme),
