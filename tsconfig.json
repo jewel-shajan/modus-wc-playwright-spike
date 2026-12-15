@@ -15,7 +15,8 @@
     "allowUnreachableCode": false,
 
     // Module Resolution Options
-    "moduleResolution": "node",
+    // Storybook 10's ESM packages expose types through package exports.
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
