@@ -47,6 +47,7 @@ const meta: Meta<NumberInputArgs> = {
       options: ['on', 'off'],
     },
     feedback: {
+      control: 'object',
       description: 'Feedback prop for input components',
       table: {
         type: {

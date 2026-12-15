@@ -57,6 +57,7 @@ const meta: Meta<TextAreaArgs> = {
       options: ['enter', 'done', 'go', 'next', 'previous', 'search', 'send'],
     },
     feedback: {
+      control: 'object',
       description: 'Feedback prop for input components',
       table: {
         type: {

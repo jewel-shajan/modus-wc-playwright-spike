@@ -106,22 +106,18 @@ const meta: Meta<TableStoryArgs> = {
     hover: {
       control: 'boolean',
       description: 'Enable hover effect on table rows.',
-      defaultValue: true,
     },
     sortable: {
       control: 'boolean',
       description: 'Enable sorting functionality for sortable columns.',
-      defaultValue: true,
     },
     paginated: {
       control: 'boolean',
       description: 'Enable pagination for the table.',
-      defaultValue: false,
     },
     'show-page-size-selector': {
       control: 'boolean',
       description: 'Show/hide the page size selector in pagination.',
-      defaultValue: true,
     },
     caption: {
       control: 'text',
@@ -139,35 +135,29 @@ const meta: Meta<TableStoryArgs> = {
       options: ['none', 'single', 'multi'],
       description:
         "Row selection mode: 'none' for no selection, 'single' for single row, 'multi' for multiple rows.",
-      defaultValue: 'none',
     },
     zebra: {
       control: 'boolean',
       description:
         'Zebra striped tables differentiate rows by styling them in an alternating fashion.',
-      defaultValue: false,
     },
     'current-page': {
       control: 'number',
       description: 'The current page number in pagination (1-based index).',
-      defaultValue: 1,
     },
     'page-size-options': {
       control: 'object',
       description: 'Available options for the number of rows per page.',
-      defaultValue: [5, 10, 15],
     },
     'selected-row-ids': {
       control: 'object',
       description:
         'Array of selected row IDs. Used for controlled selection state.',
-      defaultValue: [],
     },
     editable: {
       control: 'boolean',
       description:
         'Enable cell editing. Either a boolean (all rows) or a predicate per row.',
-      defaultValue: false,
     },
     'is-row-selectable': {
       control: false,

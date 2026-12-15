@@ -144,6 +144,7 @@ const meta: Meta<ContentTreeArgs> = {
     searchable: { control: 'boolean' },
     filter: { control: 'text' },
     toolbar: {
+      control: 'object',
       description: 'Configures the optional toolbar rendered above the tree.',
       table: {
         type: {

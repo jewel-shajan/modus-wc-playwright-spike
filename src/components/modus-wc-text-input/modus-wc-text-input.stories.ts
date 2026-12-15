@@ -84,6 +84,7 @@ const meta: Meta<TextInputArgs> = {
       options: ['enter', 'done', 'go', 'next', 'previous', 'search', 'send'],
     },
     feedback: {
+      control: 'object',
       description: 'Feedback prop for input components',
       table: {
         type: {
@@ -121,6 +122,7 @@ const meta: Meta<TextInputArgs> = {
       },
     },
     type: {
+      control: { type: 'select' },
       options: ['email', 'password', 'search', 'tel', 'text', 'url'],
     },
   },
