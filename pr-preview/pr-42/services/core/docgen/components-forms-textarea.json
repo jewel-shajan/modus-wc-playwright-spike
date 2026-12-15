@@ -1,0 +1,561 @@
+{
+  "components": {
+    "components-forms-textarea": {
+      "id": "components-forms-textarea",
+      "name": "modus-wc-textarea",
+      "path": "./src/components/modus-wc-textarea/modus-wc-textarea.stories.ts",
+      "description": "A customizable textarea component.",
+      "jsDocTags": {},
+      "argTypes": {
+        "inputBlur-event": {
+          "name": "inputBlur",
+          "description": "Emitted when the input loses focus.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<FocusEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<FocusEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "inputChange-event": {
+          "name": "inputChange",
+          "description": "Emitted when the input value changes.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<InputEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<InputEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "inputFocus-event": {
+          "name": "inputFocus",
+          "description": "Emitted when the input gains focus.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<FocusEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<FocusEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "auto-correct": {
+          "name": "auto-correct",
+          "description": "Controls automatic correction in inputted text. Support by browser varies.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "on",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'on' | 'off'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Indicates that the input should have a border.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the textarea (supports DaisyUI).",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "The disabled state of the textarea.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "enterkeyhint": {
+          "name": "enterkeyhint",
+          "description": "A hint to the browser for which enter key to display.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "enter",
+              "done",
+              "go",
+              "next",
+              "previous",
+              "search",
+              "send"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "| 'enter'\n    | 'done'\n    | 'go'\n    | 'next'\n    | 'previous'\n    | 'search'\n    | 'send'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "feedback": {
+          "name": "feedback",
+          "description": "Feedback to render below the input.",
+          "type": {
+            "name": "other",
+            "value": "IInputFeedbackProp"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "IInputFeedbackProp"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "input-id": {
+          "name": "input-id",
+          "description": "The ID of the input element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "input-tab-index": {
+          "name": "input-tab-index",
+          "description": "The tabindex of the input.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The text to display within the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max-length": {
+          "name": "max-length",
+          "description": "The maximum number of characters allowed in the textarea.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "min-length": {
+          "name": "min-length",
+          "description": "The minimum number of characters required in the textarea.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the form control. Submitted with the form as part of a name/value pair.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "The placeholder text for the textarea.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "The readonly state of the textarea.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "A value is required for the form to be submittable.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "The number of visible text lines for the textarea.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the input.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the textarea.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcTextareaAttributes = {\n  /** Controls automatic correction in inputted text. Support by browser varies. */\n  'auto-correct'?: 'on' | 'off';\n  /** Indicates that the input should have a border. */\n  bordered?: boolean = true;\n  /** Custom CSS class to apply to the textarea (supports DaisyUI). */\n  'custom-class'?: string = '';\n  /** The disabled state of the textarea. */\n  disabled?: boolean = false;\n  /** A hint to the browser for which enter key to display. */\n  enterkeyhint?: | 'enter'\n    | 'done'\n    | 'go'\n    | 'next'\n    | 'previous'\n    | 'search'\n    | 'send';\n  /** Feedback to render below the input. */\n  feedback?: IInputFeedbackProp;\n  /** The ID of the input element. */\n  'input-id'?: string;\n  /** The tabindex of the input. */\n  'input-tab-index'?: number;\n  /** The text to display within the label. */\n  label?: string;\n  /** The maximum number of characters allowed in the textarea. */\n  'max-length'?: number;\n  /** The minimum number of characters required in the textarea. */\n  'min-length'?: number;\n  /** Name of the form control. Submitted with the form as part of a name/value pair. */\n  name?: string;\n  /** The placeholder text for the textarea. */\n  placeholder?: string = '';\n  /** The readonly state of the textarea. */\n  readonly?: boolean = false;\n  /** A value is required for the form to be submittable. */\n  required?: boolean = false;\n  /** The number of visible text lines for the textarea. */\n  rows?: number;\n  /** The size of the input. */\n  size?: ModusSize = 'md';\n  /** The value of the textarea. */\n  value?: string = '';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcTextareaProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcTextareaEvents = {\n  /** Emitted when the input loses focus. */\n  inputBlur: EventEmitter<FocusEvent>;\n  /** Emitted when the input value changes. */\n  inputChange: EventEmitter<InputEvent>;\n  /** Emitted when the input gains focus. */\n  inputFocus: EventEmitter<FocusEvent>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable textarea component.",
+          "name": "ModusWcTextarea",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "auto-correct",
+              "fieldName": "autoCorrect",
+              "description": "Controls automatic correction in inputted text. Support by browser varies.",
+              "type": {
+                "text": "'on' | 'off'"
+              }
+            },
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "default": "true",
+              "description": "Indicates that the input should have a border.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the textarea (supports DaisyUI).",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "fieldName": "disabled",
+              "default": "false",
+              "description": "The disabled state of the textarea.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "enterkeyhint",
+              "fieldName": "enterkeyhint",
+              "description": "A hint to the browser for which enter key to display.",
+              "type": {
+                "text": "| 'enter'\n    | 'done'\n    | 'go'\n    | 'next'\n    | 'previous'\n    | 'search'\n    | 'send'"
+              }
+            },
+            {
+              "name": "feedback",
+              "fieldName": "feedback",
+              "description": "Feedback to render below the input.",
+              "type": {
+                "text": "IInputFeedbackProp"
+              }
+            },
+            {
+              "name": "input-id",
+              "fieldName": "inputId",
+              "description": "The ID of the input element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "input-tab-index",
+              "fieldName": "inputTabIndex",
+              "description": "The tabindex of the input.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "description": "The text to display within the label.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max-length",
+              "fieldName": "maxLength",
+              "description": "The maximum number of characters allowed in the textarea.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min-length",
+              "fieldName": "minLength",
+              "description": "The minimum number of characters required in the textarea.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "fieldName": "name",
+              "description": "Name of the form control. Submitted with the form as part of a name/value pair.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "fieldName": "placeholder",
+              "default": "''",
+              "description": "The placeholder text for the textarea.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "readonly",
+              "fieldName": "readonly",
+              "default": "false",
+              "description": "The readonly state of the textarea.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "required",
+              "fieldName": "required",
+              "default": "false",
+              "description": "A value is required for the form to be submittable.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "rows",
+              "fieldName": "rows",
+              "description": "The number of visible text lines for the textarea.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the input.",
+              "type": {
+                "text": "ModusSize"
+              }
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "default": "''",
+              "description": "The value of the textarea.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-textarea",
+          "events": [
+            {
+              "kind": "field",
+              "name": "inputBlur",
+              "type": {
+                "text": "EventEmitter<FocusEvent>"
+              },
+              "description": "Emitted when the input loses focus."
+            },
+            {
+              "kind": "field",
+              "name": "inputChange",
+              "type": {
+                "text": "EventEmitter<InputEvent>"
+              },
+              "description": "Emitted when the input value changes."
+            },
+            {
+              "kind": "field",
+              "name": "inputFocus",
+              "type": {
+                "text": "EventEmitter<FocusEvent>"
+              },
+              "description": "Emitted when the input gains focus."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

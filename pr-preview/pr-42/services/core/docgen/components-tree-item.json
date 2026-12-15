@@ -1,0 +1,456 @@
+{
+  "components": {
+    "components-tree-item": {
+      "id": "components-tree-item",
+      "name": "modus-wc-tree-item",
+      "path": "./src/components/modus-wc-tree-item/modus-wc-tree-item.stories.ts",
+      "description": "A customizable tree item component used to display the item portion of a tree menu.\n\nThis component supports `start` and `end` slots for custom content at the beginning and end of the item.",
+      "jsDocTags": {},
+      "argTypes": {
+        "itemSelect-event": {
+          "name": "itemSelect",
+          "description": "Event emitted when a tree item is selected.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    value: string;\n    selected?: boolean;\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    value: string;\n    selected?: boolean;\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "collapseSubmenu-method": {
+          "name": "collapseSubmenu",
+          "description": "Public method to collapse the submenu if it's expanded",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<void>"
+            },
+            "category": "methods"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "isExpanded": {
+          "name": "isExpanded",
+          "description": "Internal state to track if submenu is expanded",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "block-expand": {
+          "name": "block-expand",
+          "description": "When true, prevents the built-in inline submenu toggle on click. The item will only emit `itemSelect` so the consumer can handle the expansion externally (e.g. show a flyout panel). Only has an effect when `hasSubmenu` is also true.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "checkbox": {
+          "name": "checkbox",
+          "description": "If true, renders a checkbox at the start of the tree item.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the li element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "The disabled state of the tree item.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "focused": {
+          "name": "focused",
+          "description": "The focused state of the tree item.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "has-submenu": {
+          "name": "has-submenu",
+          "description": "Whether this tree item has a collapsible submenu. When true, the item will show a caret and handle toggle behavior.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The text rendered in the tree item.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "The selected state of the tree item.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the tree item.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "sub-label": {
+          "name": "sub-label",
+          "description": "The text rendered beneath the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "tooltip-content": {
+          "name": "tooltip-content",
+          "description": "The tooltip text to display when the tree item is hovered or receives keyboard focus.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "tooltip-position": {
+          "name": "tooltip-position",
+          "description": "The position of the tooltip relative to the tree item.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "auto",
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'auto' | 'top' | 'right' | 'bottom' | 'left'"
+            },
+            "defaultValue": {
+              "summary": "'auto'"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The unique identifying value of the tree item.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcTreeItemAttributes = {\n  /** When true, prevents the built-in inline submenu toggle on click. The item will only emit `itemSelect` so the consumer can handle the expansion externally (e.g. show a flyout panel). Only has an effect when `hasSubmenu` is also true. */\n  'block-expand'?: boolean;\n  bordered?: boolean;\n  /** If true, renders a checkbox at the start of the tree item. */\n  checkbox?: boolean;\n  /** Custom CSS class to apply to the li element. */\n  'custom-class'?: string = '';\n  /** The disabled state of the tree item. */\n  disabled?: boolean;\n  /** The focused state of the tree item. */\n  focused?: boolean;\n  /** Whether this tree item has a collapsible submenu. When true, the item will show a caret and handle toggle behavior. */\n  'has-submenu'?: boolean;\n  /** The text rendered in the tree item. */\n  label?: string = '';\n  /** The selected state of the tree item. */\n  selected?: boolean;\n  /** The size of the tree item. */\n  size?: ModusSize = 'md';\n  /** The text rendered beneath the label. */\n  'sub-label'?: string;\n  /** The tooltip text to display when the tree item is hovered or receives keyboard focus. */\n  'tooltip-content'?: string;\n  /** The position of the tooltip relative to the tree item. */\n  'tooltip-position'?: 'auto' | 'top' | 'right' | 'bottom' | 'left' = 'auto';\n  /** The unique identifying value of the tree item. */\n  value?: string = '';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcTreeItemProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n  /** Internal state to track if submenu is expanded */\n  isExpanded?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type ModusWcTreeItemEvents = {\n  /** Event emitted when a tree item is selected. */\n  itemSelect: EventEmitter<{\n    value: string;\n    selected?: boolean;\n  }>;\n}\n```\n\n## Methods\n\n```\nexport type ModusWcTreeItemMethods = {\n  /** Public method to collapse the submenu if it's expanded */\n  collapseSubmenu(): Promise<void>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable tree item component used to display the item portion of a tree menu.\n\nThis component supports `start` and `end` slots for custom content at the beginning and end of the item.",
+          "name": "ModusWcTreeItem",
+          "members": [
+            {
+              "kind": "method",
+              "name": "collapseSubmenu",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Public method to collapse the submenu if it's expanded"
+            },
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            },
+            {
+              "kind": "field",
+              "name": "isExpanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Internal state to track if submenu is expanded"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "block-expand",
+              "fieldName": "blockExpand",
+              "description": "When true, prevents the built-in inline submenu toggle on click. The item will only emit `itemSelect` so the consumer can handle the expansion externally (e.g. show a flyout panel). Only has an effect when `hasSubmenu` is also true.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "checkbox",
+              "fieldName": "checkbox",
+              "description": "If true, renders a checkbox at the start of the tree item.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the li element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "fieldName": "disabled",
+              "description": "The disabled state of the tree item.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "focused",
+              "fieldName": "focused",
+              "description": "The focused state of the tree item.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "has-submenu",
+              "fieldName": "hasSubmenu",
+              "description": "Whether this tree item has a collapsible submenu. When true, the item will show a caret and handle toggle behavior.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "default": "''",
+              "description": "The text rendered in the tree item.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "selected",
+              "fieldName": "selected",
+              "description": "The selected state of the tree item.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the tree item.",
+              "type": {
+                "text": "ModusSize"
+              }
+            },
+            {
+              "name": "sub-label",
+              "fieldName": "subLabel",
+              "description": "The text rendered beneath the label.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "tooltip-content",
+              "fieldName": "tooltipContent",
+              "description": "The tooltip text to display when the tree item is hovered or receives keyboard focus.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "tooltip-position",
+              "fieldName": "tooltipPosition",
+              "default": "'auto'",
+              "description": "The position of the tooltip relative to the tree item.",
+              "type": {
+                "text": "'auto' | 'top' | 'right' | 'bottom' | 'left'"
+              }
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "default": "''",
+              "description": "The unique identifying value of the tree item.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-tree-item",
+          "events": [
+            {
+              "kind": "field",
+              "name": "itemSelect",
+              "type": {
+                "text": "EventEmitter<{\n    value: string;\n    selected?: boolean;\n  }>"
+              },
+              "description": "Event emitted when a tree item is selected."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

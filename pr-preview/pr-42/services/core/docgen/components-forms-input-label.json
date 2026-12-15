@@ -1,0 +1,219 @@
+{
+  "components": {
+    "components-forms-input-label": {
+      "id": "components-forms-input-label",
+      "name": "modus-wc-input-label",
+      "path": "./src/components/modus-wc-input-label/modus-wc-input-label.stories.ts",
+      "description": "A customizable input label component.\n\nThe component supports a `<slot>` for injecting additional custom content inside the label, such as icons or formatted text.",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Additional classes for custom styling.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "for-id": {
+          "name": "for-id",
+          "description": "The `for` attribute of the label, matching the `id` of the associated input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label-id": {
+          "name": "label-id",
+          "description": "The `id` of the label element (for `aria-labelledby` on non-labelable controls).",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label-text": {
+          "name": "label-text",
+          "description": "The text to display within the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the label indicates a required field.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the label.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "sub-label-text": {
+          "name": "sub-label-text",
+          "description": "The text rendered beneath the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcInputLabelAttributes = {\n  /** Additional classes for custom styling. */\n  'custom-class'?: string = '';\n  /** The `for` attribute of the label, matching the `id` of the associated input. */\n  'for-id'?: string;\n  /** The `id` of the label element (for `aria-labelledby` on non-labelable controls). */\n  'label-id'?: string;\n  /** The text to display within the label. */\n  'label-text'?: string;\n  /** Whether the label indicates a required field. */\n  required?: boolean = false;\n  /** The size of the label. */\n  size?: ModusSize = 'md';\n  /** The text rendered beneath the label. */\n  'sub-label-text'?: string;\n}\n```\n\n## Properties\n\n```\nexport type ModusWcInputLabelProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable input label component.\n\nThe component supports a `<slot>` for injecting additional custom content inside the label, such as icons or formatted text.",
+          "name": "ModusWcInputLabel",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Additional classes for custom styling.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "for-id",
+              "fieldName": "forId",
+              "description": "The `for` attribute of the label, matching the `id` of the associated input.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label-id",
+              "fieldName": "labelId",
+              "description": "The `id` of the label element (for `aria-labelledby` on non-labelable controls).",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label-text",
+              "fieldName": "labelText",
+              "description": "The text to display within the label.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "fieldName": "required",
+              "default": "false",
+              "description": "Whether the label indicates a required field.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the label.",
+              "type": {
+                "text": "ModusSize"
+              }
+            },
+            {
+              "name": "sub-label-text",
+              "fieldName": "subLabelText",
+              "description": "The text rendered beneath the label.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-input-label",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

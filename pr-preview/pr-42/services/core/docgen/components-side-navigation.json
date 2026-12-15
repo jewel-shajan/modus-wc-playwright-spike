@@ -1,0 +1,217 @@
+{
+  "components": {
+    "components-side-navigation": {
+      "id": "components-side-navigation",
+      "name": "modus-wc-side-navigation",
+      "path": "./src/components/modus-wc-side-navigation/modus-wc-side-navigation.stories.ts",
+      "description": "A customizable side navigation component for organizing primary navigation and content areas in an application.\n\nThe component supports a `<slot>` for injecting custom content inside the side navigation panel.",
+      "jsDocTags": {},
+      "argTypes": {
+        "expandedChange-event": {
+          "name": "expandedChange",
+          "description": "Event emitted when the expanded state changes (expanded/collapsed).",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<boolean>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<boolean>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "collapse-on-click-outside": {
+          "name": "collapse-on-click-outside",
+          "description": "Whether the side navigation should collapse when clicking outside of it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the inner div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "expanded": {
+          "name": "expanded",
+          "description": "Whether the side navigation is expanded.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "max-width": {
+          "name": "max-width",
+          "description": "Maximum width of the side navigation panel in an expanded state.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "'256px'"
+            },
+            "category": "attributes"
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "Mode to make side navigation either overlay or push the content for the selector specified in targetContent",
+          "type": {
+            "name": "enum",
+            "value": [
+              "overlay",
+              "push"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'overlay' | 'push'"
+            },
+            "defaultValue": {
+              "summary": "'overlay'"
+            },
+            "category": "attributes"
+          }
+        },
+        "target-content": {
+          "name": "target-content",
+          "description": "(optional) Specify the selector for the page's content for which paddings and margins will be set by side navigation based on the mode.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcSideNavigationAttributes = {\n  /** Whether the side navigation should collapse when clicking outside of it. */\n  'collapse-on-click-outside'?: string = true;\n  /** Custom CSS class to apply to the inner div. */\n  'custom-class'?: string = '';\n  /** Whether the side navigation is expanded. */\n  expanded?: string = false;\n  /** Maximum width of the side navigation panel in an expanded state. */\n  'max-width'?: string = '256px';\n  /** Mode to make side navigation either overlay or push the content for the selector specified in targetContent */\n  mode?: 'overlay' | 'push' = 'overlay';\n  /** (optional) Specify the selector for the page's content for which paddings and margins will be set by side navigation based on the mode. */\n  'target-content'?: string = '';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcSideNavigationProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcSideNavigationEvents = {\n  /** Event emitted when the expanded state changes (expanded/collapsed). */\n  expandedChange: EventEmitter<boolean>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable side navigation component for organizing primary navigation and content areas in an application.\n\nThe component supports a `<slot>` for injecting custom content inside the side navigation panel.",
+          "name": "ModusWcSideNavigation",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "collapse-on-click-outside",
+              "fieldName": "collapseOnClickOutside",
+              "default": "true",
+              "description": "Whether the side navigation should collapse when clicking outside of it."
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the inner div.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "expanded",
+              "fieldName": "expanded",
+              "default": "false",
+              "description": "Whether the side navigation is expanded."
+            },
+            {
+              "name": "max-width",
+              "fieldName": "maxWidth",
+              "default": "'256px'",
+              "description": "Maximum width of the side navigation panel in an expanded state."
+            },
+            {
+              "name": "mode",
+              "fieldName": "mode",
+              "default": "'overlay'",
+              "description": "Mode to make side navigation either overlay or push the content for the selector specified in targetContent",
+              "type": {
+                "text": "'overlay' | 'push'"
+              }
+            },
+            {
+              "name": "target-content",
+              "fieldName": "targetContent",
+              "default": "''",
+              "description": "(optional) Specify the selector for the page's content for which paddings and margins will be set by side navigation based on the mode.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-side-navigation",
+          "events": [
+            {
+              "kind": "field",
+              "name": "expandedChange",
+              "type": {
+                "text": "EventEmitter<boolean>"
+              },
+              "description": "Event emitted when the expanded state changes (expanded/collapsed)."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

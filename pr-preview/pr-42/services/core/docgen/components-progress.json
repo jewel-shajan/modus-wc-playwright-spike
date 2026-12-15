@@ -1,0 +1,205 @@
+{
+  "components": {
+    "components-progress": {
+      "id": "components-progress",
+      "name": "modus-wc-progress",
+      "path": "./src/components/modus-wc-progress/modus-wc-progress.stories.ts",
+      "description": "A customizable progress component used to show the progress of a task or show the passing of time.\n\nThe radial variant supports slotting in custom HTML to be displayed within the progress circle.",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the progress element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "The indeterminate state of the progress component.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "A text label to render within the progress bar",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The progress component's maximum value.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the progress component.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the progress component.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "default",
+              "radial"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'default' | 'radial'"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcProgressAttributes = {\n  /** Custom CSS class to apply to the progress element. */\n  'custom-class'?: string = '';\n  /** The indeterminate state of the progress component. */\n  indeterminate?: boolean = false;\n  /** A text label to render within the progress bar */\n  label?: string;\n  /** The progress component's maximum value. */\n  max?: number = 100;\n  /** The value of the progress component. */\n  value?: number = 0;\n  /** The variant of the progress component. */\n  variant?: 'default' | 'radial' = 'default';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcProgressProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable progress component used to show the progress of a task or show the passing of time.\n\nThe radial variant supports slotting in custom HTML to be displayed within the progress circle.",
+          "name": "ModusWcProgress",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the progress element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "indeterminate",
+              "fieldName": "indeterminate",
+              "default": "false",
+              "description": "The indeterminate state of the progress component.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "description": "A text label to render within the progress bar",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "fieldName": "max",
+              "default": "100",
+              "description": "The progress component's maximum value.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "default": "0",
+              "description": "The value of the progress component.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "variant",
+              "fieldName": "variant",
+              "default": "'default'",
+              "description": "The variant of the progress component.",
+              "type": {
+                "text": "'default' | 'radial'"
+              }
+            }
+          ],
+          "tagName": "modus-wc-progress",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

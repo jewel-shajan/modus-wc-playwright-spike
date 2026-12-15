@@ -1,0 +1,157 @@
+{
+  "components": {
+    "components-loader": {
+      "id": "components-loader",
+      "name": "modus-wc-loader",
+      "path": "./src/components/modus-wc-loader/modus-wc-loader.stories.ts",
+      "stories": {
+        "components-loader--default": {
+          "id": "components-loader--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading spinner\"\n      color=\"${'primary'}\"\n      custom-class=\"${ifDefined('')}\"\n      size=\"${'md'}\"\n      variant=\"${'spinner'}\"\n    ></modus-wc-loader>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading spinner\"\n      color=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "''"
+            },
+            ")}\"\n      size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\n      variant=\"${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'spinner'"
+            },
+            "}\"\n    ></modus-wc-loader>\n  `;\n};"
+          ]
+        },
+        "components-loader--ball": {
+          "id": "components-loader--ball",
+          "name": "Ball",
+          "snippet": "const Ball = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading ball\"\n      color=\"${'primary'}\"\n      custom-class=\"${ifDefined('')}\"\n      size=\"md\"\n      variant=\"ball\"\n    ></modus-wc-loader>\n  `;\n};",
+          "template": [
+            "const Ball = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading ball\"\n      color=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "''"
+            },
+            ")}\"\n      size=\"md\"\n      variant=\"ball\"\n    ></modus-wc-loader>\n  `;\n};"
+          ]
+        },
+        "components-loader--bars": {
+          "id": "components-loader--bars",
+          "name": "Bars",
+          "snippet": "const Bars = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading bars\"\n      color=\"${'primary'}\"\n      custom-class=\"${ifDefined('')}\"\n      size=\"md\"\n      variant=\"bars\"\n    ></modus-wc-loader>\n  `;\n};",
+          "template": [
+            "const Bars = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading bars\"\n      color=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "''"
+            },
+            ")}\"\n      size=\"md\"\n      variant=\"bars\"\n    ></modus-wc-loader>\n  `;\n};"
+          ]
+        },
+        "components-loader--dots": {
+          "id": "components-loader--dots",
+          "name": "Dots",
+          "snippet": "const Dots = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading dots\"\n      color=\"${'primary'}\"\n      custom-class=\"${ifDefined('')}\"\n      size=\"md\"\n      variant=\"dots\"\n    ></modus-wc-loader>\n  `;\n};",
+          "template": [
+            "const Dots = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading dots\"\n      color=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "''"
+            },
+            ")}\"\n      size=\"md\"\n      variant=\"dots\"\n    ></modus-wc-loader>\n  `;\n};"
+          ]
+        },
+        "components-loader--infinity": {
+          "id": "components-loader--infinity",
+          "name": "Infinity",
+          "snippet": "const Infinity = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading infinity symbol\"\n      color=\"${'primary'}\"\n      custom-class=\"${ifDefined('')}\"\n      size=\"md\"\n      variant=\"infinity\"\n    ></modus-wc-loader>\n  `;\n};",
+          "template": [
+            "const Infinity = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading infinity symbol\"\n      color=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "''"
+            },
+            ")}\"\n      size=\"md\"\n      variant=\"infinity\"\n    ></modus-wc-loader>\n  `;\n};"
+          ]
+        },
+        "components-loader--ring": {
+          "id": "components-loader--ring",
+          "name": "Ring",
+          "snippet": "const Ring = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading ring\"\n      color=\"${'primary'}\"\n      custom-class=\"${ifDefined('')}\"\n      size=\"md\"\n      variant=\"ring\"\n    ></modus-wc-loader>\n  `;\n};",
+          "template": [
+            "const Ring = () => {\n  return html`\n    <modus-wc-loader\n      aria-label=\"Loading ring\"\n      color=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "''"
+            },
+            ")}\"\n      size=\"md\"\n      variant=\"ring\"\n    ></modus-wc-loader>\n  `;\n};"
+          ]
+        },
+        "components-loader--shadow-dom-parent": {
+          "id": "components-loader--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('loader-shadow-host')) {\n    const LoaderShadowHost = createShadowHostClass<LoaderArgs>({\n      componentTag: 'modus-wc-loader',\n      propsMapper: (v: LoaderArgs, el: HTMLElement) => {\n        const loaderEl = el as unknown as {\n          color: string;\n          customClass: string;\n          size: string;\n          variant: string;\n        };\n        loaderEl.color = v.color;\n        loaderEl.customClass = v['custom-class'] || '';\n        loaderEl.size = v.size;\n        loaderEl.variant = v.variant;\n      },\n    });\n    customElements.define('loader-shadow-host', LoaderShadowHost);\n  }\n\n  return html`<loader-shadow-host\n    .props=${{ ...{ color: 'primary', 'custom-class': '', size: 'md', variant: 'spinner' } }}\n  ></loader-shadow-host>`;\n};"
+        },
+        "components-loader--migration": {
+          "id": "components-loader--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

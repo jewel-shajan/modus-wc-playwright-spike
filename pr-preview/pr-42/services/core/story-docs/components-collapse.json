@@ -1,0 +1,145 @@
+{
+  "components": {
+    "components-collapse": {
+      "id": "components-collapse",
+      "name": "modus-wc-collapse",
+      "path": "./src/components/modus-wc-collapse/modus-wc-collapse.stories.ts",
+      "stories": {
+        "components-collapse--default": {
+          "id": "components-collapse--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-collapse\n?bordered=${false}\nchevron-position=${ifDefined('right')}\ncustom-class=${ifDefined(undefined)}\n?expanded=${false}\nid=${ifDefined(undefined)}\n.options=${{ title: 'Collapse Title', description: 'Collapse description', icon: 'alert', iconAriaLabel: 'Alert' }}\n>\n<div slot=\"content\">Collapse content</div>\n</modus-wc-collapse>\n<script>\n// Adding this block to show how to set options via JS.\n// const options = {\n//   title: 'Collapse Title',\n//   description: 'Collapse description',\n//   icon: 'alert',\n//   iconAriaLabel: 'Alert',\n// };\n//   const collapse = document.querySelector('modus-wc-collapse');\n//   collapse.chevronPosition = 'right';\n//   collapse.options = options;\n</script>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-collapse\n?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "false"
+            },
+            "}\nchevron-position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "chevron-position",
+              "text": "'right'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n?expanded=${",
+            {
+              "kind": "code",
+              "arg": "expanded",
+              "text": "false"
+            },
+            "}\nid=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "id",
+              "text": "undefined"
+            },
+            ")}\n.options=${",
+            {
+              "kind": "code",
+              "arg": "options",
+              "text": "{ title: 'Collapse Title', description: 'Collapse description', icon: 'alert', iconAriaLabel: 'Alert' }"
+            },
+            "}\n>\n<div slot=\"content\">Collapse content</div>\n</modus-wc-collapse>\n<script>\n// Adding this block to show how to set options via JS.\n// const options = {\n//   title: 'Collapse Title',\n//   description: 'Collapse description',\n//   icon: 'alert',\n//   iconAriaLabel: 'Alert',\n// };\n//   const collapse = document.querySelector('modus-wc-collapse');\n//   collapse.chevronPosition = 'right';\n//   collapse.options = options;\n</script>\n  `;\n};"
+          ]
+        },
+        "components-collapse--with-start-and-end-icons": {
+          "id": "components-collapse--with-start-and-end-icons",
+          "name": "With Start And End Icons",
+          "snippet": "const WithStartAndEndIcons = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-collapse\n?bordered=${false}\nchevron-position=${ifDefined('left')}\ncustom-class=${ifDefined(undefined)}\n?expanded=${false}\nid=${ifDefined(undefined)}\n.options=${{ title: 'Collapse Title', description: 'Collapse description', endIcon: 'more_vertical', endIconAriaLabel: 'More actions', icon: 'alert', iconAriaLabel: 'Alert', startIcon: 'alert', startIconAriaLabel: 'alert' }}\n>\n<div slot=\"content\">Collapse content</div>\n</modus-wc-collapse>\n<script>\n// Adding this block to show how to set options via JS.\n// const options = {\n//   title: 'Collapse Title',\n//   description: 'Collapse description',\n//   endIcon: 'more_vertical',\n//   endIconAriaLabel: 'More actions',\n//   icon: 'alert',\n//   iconAriaLabel: 'Alert',\n//   startIcon: 'alert',\n//   startIconAriaLabel: 'alert',\n// };\n//   const collapse = document.querySelector('modus-wc-collapse');\n//   collapse.chevronPosition = 'left';\n//   collapse.options = options;\n</script>\n  `;\n};",
+          "template": [
+            "const WithStartAndEndIcons = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-collapse\n?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "false"
+            },
+            "}\nchevron-position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "chevron-position",
+              "text": "'left'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n?expanded=${",
+            {
+              "kind": "code",
+              "arg": "expanded",
+              "text": "false"
+            },
+            "}\nid=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "id",
+              "text": "undefined"
+            },
+            ")}\n.options=${",
+            {
+              "kind": "code",
+              "arg": "options",
+              "text": "{ title: 'Collapse Title', description: 'Collapse description', endIcon: 'more_vertical', endIconAriaLabel: 'More actions', icon: 'alert', iconAriaLabel: 'Alert', startIcon: 'alert', startIconAriaLabel: 'alert' }"
+            },
+            "}\n>\n<div slot=\"content\">Collapse content</div>\n</modus-wc-collapse>\n<script>\n// Adding this block to show how to set options via JS.\n// const options = {\n//   title: 'Collapse Title',\n//   description: 'Collapse description',\n//   endIcon: 'more_vertical',\n//   endIconAriaLabel: 'More actions',\n//   icon: 'alert',\n//   iconAriaLabel: 'Alert',\n//   startIcon: 'alert',\n//   startIconAriaLabel: 'alert',\n// };\n//   const collapse = document.querySelector('modus-wc-collapse');\n//   collapse.chevronPosition = 'left';\n//   collapse.options = options;\n</script>\n  `;\n};"
+          ]
+        },
+        "components-collapse--with-custom-clickable-header": {
+          "id": "components-collapse--with-custom-clickable-header",
+          "name": "With Custom Clickable Header",
+          "snippet": "const WithCustomClickableHeader = () => {\n  const handleButtonClick = () => {\n    window.alert('Button was clicked!');\n  };\n\n  // prettier-ignore\n  return html`\n<style>\n.clickable-div {\n  position: relative;\n  width: fit-content;\n  z-index: 99;\n}\n</style>\n<modus-wc-collapse\n?bordered=${false}\nchevron-position=${ifDefined('right')}\ncustom-class=${ifDefined(undefined)}\n?expanded=${false}\nid=\"123\"\n>\n<div slot=\"header\" id=\"123\">\n  <div class=\"clickable-div\">\n    <modus-wc-button id=\"button1\" @buttonClick=${handleButtonClick}>Alert 1</modus-wc-button>\n    <modus-wc-button id=\"button2\" @buttonClick=${handleButtonClick}>Alert 2</modus-wc-button>\n  </div>\n</div>\n<div slot=\"content\">Collapse content</div>\n</modus-wc-collapse>\n<script>\n// Adding this block to show how to add clickable buttons in the collapse header via JS.\n// function handleButtonClick() {\n//   window.alert('Button was clicked!');\n// }\n// const button1 = document.getElementById('button1');\n// const button2 = document.getElementById('button2');\n// button1.addEventListener('click', handleButtonClick);\n// button2.addEventListener('click', handleButtonClick);\n</script>\n  `;\n};",
+          "template": [
+            "const WithCustomClickableHeader = () => {\n  const handleButtonClick = () => {\n    window.alert('Button was clicked!');\n  };\n\n  // prettier-ignore\n  return html`\n<style>\n.clickable-div {\n  position: relative;\n  width: fit-content;\n  z-index: 99;\n}\n</style>\n<modus-wc-collapse\n?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "false"
+            },
+            "}\nchevron-position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "chevron-position",
+              "text": "'right'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n?expanded=${",
+            {
+              "kind": "code",
+              "arg": "expanded",
+              "text": "false"
+            },
+            "}\nid=\"123\"\n>\n<div slot=\"header\" id=\"123\">\n  <div class=\"clickable-div\">\n    <modus-wc-button id=\"button1\" @buttonClick=${handleButtonClick}>Alert 1</modus-wc-button>\n    <modus-wc-button id=\"button2\" @buttonClick=${handleButtonClick}>Alert 2</modus-wc-button>\n  </div>\n</div>\n<div slot=\"content\">Collapse content</div>\n</modus-wc-collapse>\n<script>\n// Adding this block to show how to add clickable buttons in the collapse header via JS.\n// function handleButtonClick() {\n//   window.alert('Button was clicked!');\n// }\n// const button1 = document.getElementById('button1');\n// const button2 = document.getElementById('button2');\n// button1.addEventListener('click', handleButtonClick);\n// button2.addEventListener('click', handleButtonClick);\n</script>\n  `;\n};"
+          ]
+        },
+        "components-collapse--shadow-dom-parent": {
+          "id": "components-collapse--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  // Create a unique shadow host for collapse component\n  if (!customElements.get('collapse-shadow-host')) {\n    const CollapseShadowHost = createShadowHostClass<CollapseArgs>({\n      componentTag: 'modus-wc-collapse',\n      propsMapper: (v: CollapseArgs, el: HTMLElement) => {\n        const collapseEl = el as unknown as {\n          bordered: boolean;\n          chevronPosition: 'left' | 'right';\n          customClass: string;\n          expanded: boolean;\n          id: string;\n          options: ICollapseOptions;\n        };\n        // Only set innerHTML once on initial creation\n        if (!el.querySelector('[slot=\"content\"]')) {\n          el.innerHTML = '<div slot=\"content\">Collapse content</div>';\n        }\n        collapseEl.bordered = Boolean(v.bordered);\n        collapseEl.chevronPosition = v['chevron-position'] ?? 'right';\n        collapseEl.customClass = v['custom-class'] || '';\n        collapseEl.expanded = Boolean(v.expanded);\n        collapseEl.id = v.id ?? '';\n        if (v.options) {\n          collapseEl.options = v.options; // Conditional assignment only if provided\n        }\n      },\n    });\n    customElements.define('collapse-shadow-host', CollapseShadowHost);\n  }\n\n  return html`<collapse-shadow-host\n    .props=${{ ...{ bordered: false, 'chevron-position': 'right', expanded: false, options: { title: 'Collapse Title', description: 'Collapse description', icon: 'alert', iconAriaLabel: 'Alert' } } }}\n  ></collapse-shadow-host>`;\n};"
+        },
+        "components-collapse--migration": {
+          "id": "components-collapse--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

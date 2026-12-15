@@ -1,0 +1,220 @@
+{
+  "components": {
+    "components-dock": {
+      "id": "components-dock",
+      "name": "modus-wc-dock",
+      "path": "./src/components/modus-wc-dock/modus-wc-dock.stories.ts",
+      "description": "Dock navigation bar for navigating between primary screens.",
+      "jsDocTags": {},
+      "argTypes": {
+        "itemSelect-event": {
+          "name": "itemSelect",
+          "description": "Emitted when a dock item is selected.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ index: number; item: IDockItem }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ index: number; item: IDockItem }>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "active-item-index": {
+          "name": "active-item-index",
+          "description": "The currently active dock item index.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the inner nav element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "The dock items to display.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "IDockItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "IDockItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "The edge the dock is anchored to. Controls layout and active indicator orientation.",
+          "type": {
+            "name": "other",
+            "value": "DockPosition"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "DockPosition"
+            },
+            "defaultValue": {
+              "summary": "'bottom'"
+            },
+            "category": "attributes"
+          }
+        },
+        "show-labels": {
+          "name": "show-labels",
+          "description": "If true, text labels are shown below icons.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the dock items.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcDockAttributes = {\n  /** The currently active dock item index. */\n  'active-item-index'?: string = 0;\n  /** Custom CSS class to apply to the inner nav element. */\n  'custom-class'?: string = '';\n  /** The dock items to display. */\n  items?: IDockItem[] = [];\n  /** The edge the dock is anchored to. Controls layout and active indicator orientation. */\n  position?: DockPosition = 'bottom';\n  /** If true, text labels are shown below icons. */\n  'show-labels'?: string = true;\n  /** The size of the dock items. */\n  size?: ModusSize = 'md';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcDockProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcDockEvents = {\n  /** Emitted when a dock item is selected. */\n  itemSelect: EventEmitter<{ index: number; item: IDockItem }>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Dock navigation bar for navigating between primary screens.",
+          "name": "ModusWcDock",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "active-item-index",
+              "fieldName": "activeItemIndex",
+              "default": "0",
+              "description": "The currently active dock item index."
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the inner nav element."
+            },
+            {
+              "name": "items",
+              "fieldName": "items",
+              "default": "[]",
+              "description": "The dock items to display.",
+              "type": {
+                "text": "IDockItem[]"
+              }
+            },
+            {
+              "name": "position",
+              "fieldName": "position",
+              "default": "'bottom'",
+              "description": "The edge the dock is anchored to. Controls layout and active indicator orientation.",
+              "type": {
+                "text": "DockPosition"
+              }
+            },
+            {
+              "name": "show-labels",
+              "fieldName": "showLabels",
+              "default": "true",
+              "description": "If true, text labels are shown below icons."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the dock items.",
+              "type": {
+                "text": "ModusSize"
+              }
+            }
+          ],
+          "tagName": "modus-wc-dock",
+          "events": [
+            {
+              "name": "itemSelect",
+              "type": {
+                "text": "EventEmitter<{ index: number; item: IDockItem }>"
+              },
+              "description": "Emitted when a dock item is selected."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

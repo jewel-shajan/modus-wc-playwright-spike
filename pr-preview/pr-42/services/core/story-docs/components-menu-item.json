@@ -1,0 +1,319 @@
+{
+  "components": {
+    "components-menu-item": {
+      "id": "components-menu-item",
+      "name": "modus-wc-menu-item",
+      "path": "./src/components/modus-wc-menu-item/modus-wc-menu-item.stories.ts",
+      "stories": {
+        "components-menu-item--default": {
+          "id": "components-menu-item--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${undefined}\n  ?checkbox=${undefined}\n  custom-class=${ifDefined(undefined)}\n  ?disabled=${undefined}\n  ?focused=${undefined}\n  label=${'Menu Item'}\n  ?selected=${undefined}\n  size=${'md'}\n  sub-label=${ifDefined(undefined)}\n  tooltip-content=${ifDefined(undefined)}\n  tooltip-position=${ifDefined(undefined)}\n  value=${'menuItem'}\n></modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "undefined"
+            },
+            "}\n  ?checkbox=${",
+            {
+              "kind": "code",
+              "arg": "checkbox",
+              "text": "undefined"
+            },
+            "}\n  custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  ?focused=${",
+            {
+              "kind": "code",
+              "arg": "focused",
+              "text": "undefined"
+            },
+            "}\n  label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Menu Item'"
+            },
+            "}\n  ?selected=${",
+            {
+              "kind": "code",
+              "arg": "selected",
+              "text": "undefined"
+            },
+            "}\n  size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\n  sub-label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "sub-label",
+              "text": "undefined"
+            },
+            ")}\n  tooltip-content=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tooltip-content",
+              "text": "undefined"
+            },
+            ")}\n  tooltip-position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tooltip-position",
+              "text": "undefined"
+            },
+            ")}\n  value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'menuItem'"
+            },
+            "}\n></modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};"
+          ]
+        },
+        "components-menu-item--with-icon": {
+          "id": "components-menu-item--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${undefined}\n  ?checkbox=${undefined}\n  custom-class=${ifDefined(undefined)}\n  ?disabled=${undefined}\n  ?focused=${undefined}\n  label=${'Menu Item'}\n  ?selected=${undefined}\n  size=${'md'}\n  sub-label=${ifDefined(undefined)}\n  tooltip-content=${ifDefined(undefined)}\n  tooltip-position=${ifDefined(undefined)}\n  value=${'menuItem'}\n>\n  <modus-wc-icon\n    slot=\"start-icon\"\n    name=\"alert\"\n    size=\"sm\"\n  ></modus-wc-icon>\n</modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};",
+          "template": [
+            "const WithIcon = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "undefined"
+            },
+            "}\n  ?checkbox=${",
+            {
+              "kind": "code",
+              "arg": "checkbox",
+              "text": "undefined"
+            },
+            "}\n  custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  ?focused=${",
+            {
+              "kind": "code",
+              "arg": "focused",
+              "text": "undefined"
+            },
+            "}\n  label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Menu Item'"
+            },
+            "}\n  ?selected=${",
+            {
+              "kind": "code",
+              "arg": "selected",
+              "text": "undefined"
+            },
+            "}\n  size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\n  sub-label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "sub-label",
+              "text": "undefined"
+            },
+            ")}\n  tooltip-content=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tooltip-content",
+              "text": "undefined"
+            },
+            ")}\n  tooltip-position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tooltip-position",
+              "text": "undefined"
+            },
+            ")}\n  value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'menuItem'"
+            },
+            "}\n>\n  <modus-wc-icon\n    slot=\"start-icon\"\n    name=\"alert\"\n    size=\"sm\"\n  ></modus-wc-icon>\n</modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};"
+          ]
+        },
+        "components-menu-item--with-checkbox": {
+          "id": "components-menu-item--with-checkbox",
+          "name": "With Checkbox",
+          "snippet": "const WithCheckbox = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${undefined}\n  ?checkbox=${true}\n  custom-class=${ifDefined(undefined)}\n  ?disabled=${undefined}\n  ?focused=${undefined}\n  label=${'Menu Item'}\n  ?selected=${undefined}\n  size=${'md'}\n  sub-label=${ifDefined(undefined)}\n  value=${'menuItem'}\n ></modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};",
+          "template": [
+            "const WithCheckbox = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "undefined"
+            },
+            "}\n  ?checkbox=${",
+            {
+              "kind": "code",
+              "arg": "checkbox",
+              "text": "true"
+            },
+            "}\n  custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  ?focused=${",
+            {
+              "kind": "code",
+              "arg": "focused",
+              "text": "undefined"
+            },
+            "}\n  label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Menu Item'"
+            },
+            "}\n  ?selected=${",
+            {
+              "kind": "code",
+              "arg": "selected",
+              "text": "undefined"
+            },
+            "}\n  size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\n  sub-label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "sub-label",
+              "text": "undefined"
+            },
+            ")}\n  value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'menuItem'"
+            },
+            "}\n ></modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};"
+          ]
+        },
+        "components-menu-item--with-tooltip": {
+          "id": "components-menu-item--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "const WithTooltip = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${undefined}\n  custom-class=${ifDefined(undefined)}\n  ?disabled=${undefined}\n  ?focused=${undefined}\n  label=${'Menu Item'}\n  ?selected=${undefined}\n  size=${'md'}\n  sub-label=${ifDefined(undefined)}\n  tooltip-content=${ifDefined(('This is a tooltip for the menu item'))}\n  tooltip-position=${ifDefined('top')}\n  value=${'menuItem'}\n></modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};",
+          "template": [
+            "const WithTooltip = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-menu>\n<modus-wc-menu-item\n  ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "undefined"
+            },
+            "}\n  custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  ?focused=${",
+            {
+              "kind": "code",
+              "arg": "focused",
+              "text": "undefined"
+            },
+            "}\n  label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Menu Item'"
+            },
+            "}\n  ?selected=${",
+            {
+              "kind": "code",
+              "arg": "selected",
+              "text": "undefined"
+            },
+            "}\n  size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\n  sub-label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "sub-label",
+              "text": "undefined"
+            },
+            ")}\n  tooltip-content=${ifDefined((",
+            {
+              "kind": "code",
+              "arg": "tooltip-content",
+              "text": "'This is a tooltip for the menu item'"
+            },
+            "))}\n  tooltip-position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tooltip-position",
+              "text": "'top'"
+            },
+            ")}\n  value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'menuItem'"
+            },
+            "}\n></modus-wc-menu-item>\n</modus-wc-menu>\n  `;\n};"
+          ]
+        },
+        "components-menu-item--shadow-dom-parent": {
+          "id": "components-menu-item--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  // Create a unique shadow host for menu-item component\n  if (!customElements.get('menu-item-shadow-host')) {\n    const MenuItemShadowHost = createShadowHostClass<MenuItemArgs>({\n      componentTag: 'modus-wc-menu',\n      propsMapper: (v: MenuItemArgs, el: HTMLElement) => {\n        const menuEl = el as unknown as {\n          ariaLabel: string;\n        };\n        menuEl.ariaLabel = 'Shadow DOM Menu';\n\n        // Get or create menu item\n        let menuItem = el.querySelector('modus-wc-menu-item');\n        if (!menuItem) {\n          menuItem = document.createElement('modus-wc-menu-item');\n          el.innerHTML = '';\n          el.appendChild(menuItem);\n        }\n\n        // Update properties on the existing element\n        const menuItemEl = menuItem as unknown as {\n          ariaLabel: string;\n          bordered: boolean;\n          checkbox: boolean;\n          customClass: string;\n          disabled: boolean;\n          focused: boolean;\n          label: string;\n          selected: boolean;\n          size: string;\n          subLabel: string;\n          tooltipContent: string;\n          tooltipPosition: string;\n          value: string;\n        };\n\n        menuItemEl.ariaLabel = 'Menu item in shadow DOM';\n        menuItemEl.bordered = Boolean(v.bordered);\n        menuItemEl.checkbox = Boolean(v.checkbox);\n        menuItemEl.customClass = v['custom-class'] || '';\n        menuItemEl.disabled = Boolean(v.disabled);\n        menuItemEl.focused = Boolean(v.focused);\n        menuItemEl.label = v.label;\n        menuItemEl.selected = Boolean(v.selected);\n        menuItemEl.size = v.size || 'md';\n        menuItemEl.subLabel = v['sub-label'] || '';\n        menuItemEl.tooltipContent = v['tooltip-content'] || '';\n        menuItemEl.tooltipPosition = v['tooltip-position'] || 'auto';\n        menuItemEl.value = v.value;\n      },\n    });\n    customElements.define('menu-item-shadow-host', MenuItemShadowHost);\n  }\n\n  return html`<menu-item-shadow-host\n    .props=${{ ...{ label: 'Menu Item', size: 'md', value: 'menuItem' } }}\n  ></menu-item-shadow-host>`;\n};"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
