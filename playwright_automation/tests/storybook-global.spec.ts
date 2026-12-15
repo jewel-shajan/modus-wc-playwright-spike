@@ -45,3 +45,17 @@ test('hydrates Storybook stories without page errors', async ({ page, request, b
 
   expect(errors).toEqual([]);
 });
+
+for (const component of ['accordion', 'breadcrumbs', 'forms-select']) {
+  test(`renders ${component} documentation without script errors`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    await page.goto(`/iframe.html?id=components-${component}--docs&viewMode=docs`);
+    await expect(page.locator('.sbdocs h1').first()).toBeVisible();
+    await expect(page.locator('.docs-story').first()).toBeVisible();
+    await page.waitForLoadState('networkidle');
+
+    expect(errors).toEqual([]);
+  });
+}
