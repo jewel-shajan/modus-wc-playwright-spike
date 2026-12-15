@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { action } from '@storybook/addon-actions';
-import { Meta, StoryObj } from '@storybook/web-components';
+import { Meta, StoryObj } from '@storybook/web-components-vite';
 import { ColumnDef, getExpandedRowModel } from '@tanstack/table-core';
 import { html } from 'lit';
+import { action } from 'storybook/actions';
 import { ITableColumn } from './modus-wc-table';
 import { createShadowHostClass } from '../../providers/shadow-dom/shadow-host-helper';
 import { IAutocompleteItem } from '../types';

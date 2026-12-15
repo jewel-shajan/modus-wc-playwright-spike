@@ -1,7 +1,7 @@
-import { withActions } from '@storybook/addon-actions/decorator';
-import { Meta, StoryObj } from '@storybook/web-components';
+import { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { withActions } from 'storybook/actions/decorator';
 import { ISelectOption } from './modus-wc-select';
 import { createShadowHostClass } from '../../providers/shadow-dom/shadow-host-helper';
 import { IInputFeedbackProp, ModusSize } from '../types';
@@ -108,15 +108,17 @@ export const Default: Story = {
       .value=${args.value}
     ></modus-wc-select>
     <script>
-      const options = [
-        { label: 'Select an option', value: '', hidden: true },
-        { label: 'Option 1', value: '1' },
-        { label: 'Option 2', value: '2' },
-        { label: 'Option 3', value: '3' },
-      ];
-      // Adding this block to show how to set options via JS
-      // const select = document.querySelector('modus-wc-select');
-      // select.options = options;
+      {
+        const options = [
+          { label: 'Select an option', value: '', hidden: true },
+          { label: 'Option 1', value: '1' },
+          { label: 'Option 2', value: '2' },
+          { label: 'Option 3', value: '3' },
+        ];
+        // Adding this block to show how to set options via JS
+        // const select = document.querySelector('modus-wc-select');
+        // select.options = options;
+      }
     </script>
   `,
 };

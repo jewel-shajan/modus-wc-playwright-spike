@@ -1,7 +1,7 @@
-import { withActions } from '@storybook/addon-actions/decorator';
-import { Meta, StoryObj } from '@storybook/web-components';
+import { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { withActions } from 'storybook/actions/decorator';
 import { IBreadcrumb } from './modus-wc-breadcrumbs';
 import { createShadowHostClass } from '../../providers/shadow-dom/shadow-host-helper';
 import { DaisySize } from '../types';
@@ -93,6 +93,7 @@ const Template: Story = {
   size=${ifDefined(args.size)}
 ></modus-wc-breadcrumbs>
 <script>
+{
   const items = [
     {
       label: 'Root',
@@ -110,6 +111,7 @@ const Template: Story = {
   // Adding this block to show how to set options via JS 
   // const breadcrumbs = document.querySelector('modus-wc-breadcrumbs');
   // breadcrumbs.items = items;
+}
 </script>
     `;
   },
@@ -132,6 +134,7 @@ export const UnderlineLinks: Story = {
   size=${ifDefined(args.size)}
 ></modus-wc-breadcrumbs>
 <script>
+{
   const items = [
     {
       label: 'Root',
@@ -149,6 +152,7 @@ export const UnderlineLinks: Story = {
   // Adding this block to show how to set options via JS 
   // const breadcrumbs = document.querySelector('modus-wc-breadcrumbs');
   // breadcrumbs.items = items;
+}
 </script>
     `;
   },

@@ -1,7 +1,7 @@
-import { withActions } from '@storybook/addon-actions/decorator';
-import { Meta, StoryObj } from '@storybook/web-components';
+import { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { withActions } from 'storybook/actions/decorator';
 import { createShadowHostClass } from '../../providers/shadow-dom/shadow-host-helper';
 import { ICollapseOptions } from '../modus-wc-collapse/modus-wc-collapse';
 
@@ -66,6 +66,7 @@ const Template: Story = {
   </modus-wc-accordion>
 </div>
 <script>
+{
   const collapseOptions = [
     {
       description: 'Item one description',
@@ -91,6 +92,7 @@ const Template: Story = {
   // items.forEach((item, index) => {
   //  item.options = collapseOptions[index];
   // });
+}
 </script>
     `;
   },

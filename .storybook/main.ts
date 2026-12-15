@@ -8,9 +8,9 @@ const config: StorybookConfig = {
   ],
   addons: [
     '@storybook/addon-a11y',
-    '@storybook/addon-essentials',
     '@storybook/addon-links',
     '@storybook/addon-themes',
+    '@storybook/addon-docs',
   ],
   framework: {
     name: '@storybook/web-components-vite',
