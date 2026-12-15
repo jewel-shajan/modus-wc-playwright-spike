@@ -59,3 +59,50 @@ for (const component of ['accordion', 'breadcrumbs', 'forms-select']) {
     expect(errors).toEqual([]);
   });
 }
+
+test('documents public component methods without internal Stencil methods', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-table--docs&viewMode=docs');
+  const rows = page.locator('.docblock-argstable tbody tr');
+  await expect(rows.filter({ has: page.getByRole('cell', { name: 'getTableInstance', exact: true }) })).toBeVisible();
+  await expect(rows.filter({ has: page.getByRole('cell', { name: 'handleDataChange', exact: true }) })).toHaveCount(0);
+  await expect(rows.filter({ has: page.getByRole('cell', { name: 'render', exact: true }) })).toHaveCount(0);
+
+  await page.goto('/iframe.html?id=components-forms-switch--docs&viewMode=docs');
+  const switchRows = page.locator('.docblock-argstable tbody tr');
+  await expect(switchRows.filter({ has: page.getByRole('cell', { name: 'inputChange', exact: true }) })).toBeVisible();
+  await expect(switchRows.filter({ has: page.getByRole('cell', { name: 'render', exact: true }) })).toHaveCount(0);
+  const labelRow = switchRows.filter({ has: page.getByRole('cell', { name: 'label', exact: true }) });
+  await labelRow.getByRole('textbox').fill('Updated label');
+  await expect(page.locator('.docs-story').first().locator('modus-wc-switch')).toHaveAttribute('label', 'Updated label');
+});
+
+test('shows Switch events in Storybook Actions', async ({ page }) => {
+  await page.goto('/?path=/story/components-forms-switch--default');
+  await page.getByRole('tab', { name: 'Actions', exact: true }).click();
+  await page.frameLocator('#storybook-preview-iframe').locator('modus-wc-switch input').first().click();
+  await expect(page.locator('[role="tabpanel"]:visible')).toContainText('inputChange');
+});
+
+test('preserves object controls in component documentation', async ({ page }) => {
+  for (const [component, names] of [
+    ['collapse', ['options']],
+    ['forms-autocomplete', ['no-results']],
+    ['pagination', ['aria-label-values']],
+    ['profile-menu', ['profile-props']],
+    ['navbar', ['user-card', 'visibility']],
+  ] as const) {
+    await page.goto(`/iframe.html?id=components-${component}--docs&viewMode=docs`);
+    for (const name of names) {
+      await expect(page.getByRole('button', { name: `Edit ${name} as JSON` })).toBeVisible();
+    }
+  }
+
+  await page.getByRole('button', { name: 'Edit visibility as JSON' }).click();
+  const visibilityRow = page
+    .locator('.docblock-argstable tbody tr')
+    .filter({ has: page.getByRole('cell', { name: 'visibility', exact: true }) });
+  await visibilityRow.getByRole('textbox').fill('{"ai":false}');
+  await visibilityRow.getByRole('textbox').blur();
+  const navbar = page.locator('.docs-story').first().locator('modus-wc-navbar');
+  await expect.poll(() => navbar.evaluate((el) => Reflect.get(Reflect.get(el, 'visibility'), 'ai'))).toBe(false);
+});

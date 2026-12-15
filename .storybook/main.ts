@@ -14,7 +14,7 @@ const config: StorybookConfig = {
   ],
   framework: {
     name: '@storybook/web-components-vite',
-    options: {},
+    options: { customElementsManifest: '../src/custom-elements.json' },
   },
   staticDirs: [
     { from: 'public', to: 'public' },
@@ -66,5 +66,38 @@ const config: StorybookConfig = {
       },
     });
   },
+  storySorts: [
+    (a, b) => {
+      // Get the full title paths
+      const aTitle = a.title.toLowerCase();
+      const bTitle = b.title.toLowerCase();
+
+      // Make "Documentation/Getting Started" appear first (what page we go to on load)
+      if (aTitle === 'documentation/getting started') return -1;
+      if (bTitle === 'documentation/getting started') return 1;
+
+      // Then make Documentation section appear next
+      if (
+        aTitle.startsWith('documentation') &&
+        !bTitle.startsWith('documentation')
+      ) {
+        return -1;
+      }
+      if (
+        !aTitle.startsWith('documentation') &&
+        bTitle.startsWith('documentation')
+      ) {
+        return 1;
+      }
+
+      // Special case for Forms section to ensure proper alphabetical ordering
+      if (aTitle.includes('forms/') && bTitle.includes('forms/')) {
+        return aTitle.localeCompare(bTitle);
+      }
+
+      // Default alphabetical sorting for everything else
+      return aTitle.localeCompare(bTitle);
+    },
+  ],
 };
 export default config;

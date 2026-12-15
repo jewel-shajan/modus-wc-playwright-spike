@@ -35,6 +35,7 @@ const meta: Meta<PaginationArgs> = {
   },
   argTypes: {
     'aria-label-values': {
+      control: 'object',
       description: 'Custom aria label values for pagination buttons',
       table: {
         type: {

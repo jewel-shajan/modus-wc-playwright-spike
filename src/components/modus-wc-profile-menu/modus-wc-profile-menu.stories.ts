@@ -37,6 +37,7 @@ const meta: Meta<ProfileMenuArgs> = {
   },
   argTypes: {
     'profile-props': {
+      control: 'object',
       description: 'Profile menu properties containing user information',
       table: {
         type: {
@@ -56,6 +57,7 @@ const meta: Meta<ProfileMenuArgs> = {
       },
     },
     'main-menu': {
+      control: 'object',
       description: 'Configuration for the default main menu section',
       table: {
         type: {
@@ -78,6 +80,7 @@ const meta: Meta<ProfileMenuArgs> = {
       },
     },
     'menu-one': {
+      control: 'object',
       description: 'Configuration for the first submenu section',
       table: {
         type: {
@@ -96,6 +99,7 @@ const meta: Meta<ProfileMenuArgs> = {
       },
     },
     'menu-two': {
+      control: 'object',
       description: 'Configuration for the second submenu section',
       table: {
         type: {

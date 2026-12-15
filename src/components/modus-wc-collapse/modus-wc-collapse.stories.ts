@@ -47,6 +47,7 @@ const meta: Meta<CollapseArgs> = {
       options: ['left', 'right'],
     },
     options: {
+      control: 'object',
       description: 'Configuration options for the collapse component',
       table: {
         type: {

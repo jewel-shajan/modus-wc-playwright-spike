@@ -53,6 +53,7 @@ const meta: Meta<DateArgs> = {
   },
   argTypes: {
     feedback: {
+      control: 'object',
       table: {
         type: {
           detail: `

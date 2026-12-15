@@ -93,6 +93,7 @@ const meta: Meta<NavbarArgs> = {
       options: getAvailableLogos(),
     },
     'user-card': {
+      control: 'object',
       table: {
         type: {
           detail: `
@@ -109,6 +110,7 @@ const meta: Meta<NavbarArgs> = {
       },
     },
     visibility: {
+      control: 'object',
       description: 'Controls visibility of individual navbar buttons',
       table: {
         type: {

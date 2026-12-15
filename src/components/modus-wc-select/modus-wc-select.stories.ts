@@ -42,6 +42,7 @@ const meta: Meta<SelectArgs> = {
   },
   argTypes: {
     feedback: {
+      control: 'object',
       description: 'Feedback prop for input components',
       table: {
         type: {

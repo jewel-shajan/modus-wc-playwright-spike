@@ -18,10 +18,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -78,63 +74,12 @@
           "name": "ModusWcAlert",
           "members": [
             {
-              "kind": "method",
-              "name": "delayChanged",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "newDelay",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "dismissElement"
-            },
-            {
               "kind": "field",
               "name": "el",
               "type": {
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "elementKeyupHandler",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "expandableConfigChanged",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -302,26 +247,6 @@
                 "text": "boolean"
               },
               "default": "false"
-            },
-            {
-              "kind": "method",
-              "name": "onAppsChange"
-            },
-            {
-              "kind": "method",
-              "name": "onLayoutChange",
-              "parameters": [
-                {
-                  "name": "newLayout",
-                  "type": {
-                    "text": "'list' | 'grid'"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             },
             {
               "kind": "field",
@@ -1051,46 +976,8 @@
             },
             {
               "kind": "method",
-              "name": "handleItemsChange",
-              "parameters": [
-                {
-                  "name": "newItems",
-                  "type": {
-                    "text": "IAutocompleteItem[]"
-                  }
-                },
-                {
-                  "name": "oldItems",
-                  "type": {
-                    "text": "IAutocompleteItem[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleMenuVisibilityChange"
-            },
-            {
-              "kind": "method",
               "name": "openMenu",
               "description": "Programmatically open the menu"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             },
             {
               "kind": "method",
@@ -1470,10 +1357,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -1580,10 +1463,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -1664,34 +1543,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleDisplayModeChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "type": {
-                    "text": "TBottomSheetDisplayMode"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleVisibleChange",
-              "parameters": [
-                {
-                  "name": "isVisible",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -1813,10 +1664,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -1896,44 +1743,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleButtonClick",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "CustomEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handlePropChange",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "handleSelectionTypeChange",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "handleSlotChange"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -2037,10 +1846,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -2190,10 +1995,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -2283,10 +2084,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -2443,10 +2240,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element."
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -2596,22 +2389,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "expandedChanged",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -2717,67 +2494,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleItemSelect",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "CustomEvent<{ value: string; selected?: boolean }>"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "onEditingNodeIdChange",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "newId",
-                  "optional": true,
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "onExpandedNodeIdsChange",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "onFilterChange",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "onNodesChange",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -3043,119 +2759,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleArrowKeys",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleCalendarFocusIn",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "FocusEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleClickOutside",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "MouseEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleEndValueChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "optional": true,
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleEscapeKey",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleFormatChange",
-              "description": "Re-displays the stored ISO value in the new format when the `format` prop changes."
-            },
-            {
-              "kind": "method",
-              "name": "handleMaxChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "optional": true,
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleMinChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "optional": true,
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleValueChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "optional": true,
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleWeekStartDayChange"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -3436,10 +3039,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -3538,26 +3137,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleItemsChange"
-            },
-            {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -3647,12 +3226,7 @@
           "kind": "class",
           "description": "",
           "name": "TestHostComponent",
-          "members": [
-            {
-              "kind": "method",
-              "name": "render"
-            }
-          ],
+          "members": [],
           "tagName": "test-host-component",
           "events": [],
           "customElement": true
@@ -3685,46 +3259,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleDocumentClick",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "onMenuVisibilityChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -3894,10 +3428,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -4000,22 +3530,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleFileChange",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             },
             {
               "kind": "method",
@@ -4180,10 +3694,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -4328,46 +3838,6 @@
             },
             {
               "kind": "method",
-              "name": "handleClick",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "MouseEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleItemSelect",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
-            },
-            {
-              "kind": "method",
               "name": "reset",
               "return": {
                 "type": {
@@ -4426,10 +3896,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -4526,10 +3992,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -4610,14 +4072,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "onSrcChange"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -4740,10 +4194,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -4832,10 +4282,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -4939,10 +4385,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -5038,10 +4480,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -5122,10 +4560,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -5216,18 +4650,6 @@
               "description": "Reference to the host element"
             },
             {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
               "kind": "field",
               "name": "isExpanded",
               "type": {
@@ -5235,10 +4657,6 @@
               },
               "default": "false",
               "description": "Internal state to track if submenu is expanded"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -5400,50 +4818,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleFocusout",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "FocusEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleItemSelect",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "CustomEvent<{ value: string; selected?: boolean }>"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "onSelectionModeChange"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -5557,10 +4931,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -5667,22 +5037,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleClickOutside",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "MouseEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -5963,10 +5317,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -6192,20 +5542,12 @@
           "name": "ModusWcPagination",
           "members": [
             {
-              "kind": "method",
-              "name": "calculateVisiblePages"
-            },
-            {
               "kind": "field",
               "name": "el",
               "type": {
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -6318,10 +5660,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -6401,26 +5739,6 @@
               "type": {
                 "text": "HTMLElement"
               }
-            },
-            {
-              "kind": "method",
-              "name": "handleItemSelect",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "CustomEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleMainMenuChange"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -6574,10 +5892,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -6675,10 +5989,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -6826,10 +6136,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -6953,10 +6259,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -7129,32 +6431,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleExpandedChange"
-            },
-            {
-              "kind": "method",
-              "name": "handleModeChange",
-              "parameters": [
-                {
-                  "name": "mode"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleTargetContentChange",
-              "parameters": [
-                {
-                  "name": "target"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -7253,10 +6529,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -7337,10 +6609,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -7512,10 +6780,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -7596,10 +6860,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -7687,10 +6947,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -7874,104 +7130,6 @@
               "description": "Returns the underlying TanStack table instance (advanced mode)."
             },
             {
-              "kind": "method",
-              "name": "handleColumnDefsChange",
-              "parameters": [
-                {
-                  "name": "newColumnDefs",
-                  "optional": true,
-                  "type": {
-                    "text": "ColumnDef<Record<string, unknown>, unknown>[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleColumnsChange",
-              "parameters": [
-                {
-                  "name": "newColumns",
-                  "optional": true,
-                  "type": {
-                    "text": "ITableColumn[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleCurrentPageChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleDataChange",
-              "parameters": [
-                {
-                  "name": "newData",
-                  "type": {
-                    "text": "Record<string, unknown>[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleIsRowSelectableChange"
-            },
-            {
-              "kind": "method",
-              "name": "handleModeChange"
-            },
-            {
-              "kind": "method",
-              "name": "handlePaginatedChange",
-              "parameters": [
-                {
-                  "name": "newPaginated",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleSelectedRowIdsChange",
-              "parameters": [
-                {
-                  "name": "newIds",
-                  "type": {
-                    "text": "string[] | undefined"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleSortableChange",
-              "parameters": [
-                {
-                  "name": "newSortable",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleTableOptionsChange"
-            },
-            {
               "kind": "field",
               "name": "internalPagination",
               "type": {
@@ -7988,10 +7146,6 @@
               },
               "default": "{}",
               "description": "Internal state for row selection."
-            },
-            {
-              "kind": "method",
-              "name": "render"
             },
             {
               "kind": "field",
@@ -8258,10 +7412,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -8357,15 +7507,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "onPasswordToggleGuardsChange",
-              "privacy": "protected"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -8647,10 +7788,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -8876,10 +8013,6 @@
             {
               "kind": "field",
               "name": "isDarkMode"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -8941,10 +8074,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -9169,37 +8298,12 @@
           "name": "ModusWcToast",
           "members": [
             {
-              "kind": "method",
-              "name": "delayChanged",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "newDelay",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "dismissElement"
-            },
-            {
               "kind": "field",
               "name": "el",
               "type": {
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -9270,10 +8374,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -9327,124 +8427,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "elementKeyupHandler",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleContentChange"
-            },
-            {
-              "kind": "method",
-              "name": "handleContentElementChange"
-            },
-            {
-              "kind": "method",
-              "name": "handleDisabledChange",
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleFocusIn"
-            },
-            {
-              "kind": "method",
-              "name": "handleFocusOut",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "FocusEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleForceOpenChange",
-              "parameters": [
-                {
-                  "name": "forceOpen",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleMouseEnter"
-            },
-            {
-              "kind": "method",
-              "name": "handleMouseLeave"
-            },
-            {
-              "kind": "method",
-              "name": "handlePointerCancel"
-            },
-            {
-              "kind": "method",
-              "name": "handlePointerDown",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "description": "Fires before the emulated mouseenter on touch, so mouseenter knows its source."
-            },
-            {
-              "kind": "method",
-              "name": "handlePointerEnter",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handlePointerUp"
-            },
-            {
-              "kind": "method",
-              "name": "handlePositionChange"
-            },
-            {
-              "kind": "method",
-              "name": "handleTooltipIdChange"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -9578,18 +8560,6 @@
               "description": "Reference to the host element"
             },
             {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
               "kind": "field",
               "name": "isExpanded",
               "type": {
@@ -9597,10 +8567,6 @@
               },
               "default": "false",
               "description": "Internal state to track if submenu is expanded"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -9770,50 +8736,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "handleFocusout",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "FocusEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleItemSelect",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "CustomEvent<{ value: string; selected?: boolean }>"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleKeyDown",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "onSelectionModeChange"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -9927,10 +8849,6 @@
                 "text": "HTMLElement"
               },
               "description": "Reference to the host element"
-            },
-            {
-              "kind": "method",
-              "name": "render"
             }
           ],
           "attributes": [
@@ -10013,19 +8931,6 @@
           "name": "ModusWcUtilityPanel",
           "members": [
             {
-              "kind": "method",
-              "name": "adjustContent"
-            },
-            {
-              "kind": "method",
-              "name": "closePanel",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
               "kind": "field",
               "name": "el",
               "type": {
@@ -10033,75 +8938,8 @@
               }
             },
             {
-              "kind": "method",
-              "name": "handleBackgroundOverlayChange"
-            },
-            {
-              "kind": "method",
-              "name": "handleCollapseOnClickOutsideChange",
-              "parameters": [
-                {
-                  "name": "enabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleExpandedChange",
-              "parameters": [
-                {
-                  "name": "newValue",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
               "kind": "field",
               "name": "handlePanelClose"
-            },
-            {
-              "kind": "method",
-              "name": "handleTargetChange"
-            },
-            {
-              "kind": "method",
-              "name": "hasSlotContent",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "slotName",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "openPanel",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "render"
-            },
-            {
-              "kind": "method",
-              "name": "syncBackgroundOverlay",
-              "description": "When a targetElement is set, mount the backdrop inside that element so the\ndim only covers the target (e.g. main content, not a sibling navbar).\nWithout a target, the host renders a fixed full-viewport backdrop."
             }
           ],
           "attributes": [

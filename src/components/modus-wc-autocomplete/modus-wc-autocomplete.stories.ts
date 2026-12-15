@@ -211,6 +211,8 @@ const meta: Meta<AutocompleteArgs> = {
     'auto-complete': {
       control: { type: 'text' },
     },
+    feedback: { control: 'object' },
+    'no-results': { control: 'object' },
     items: {
       description: 'Array of items for the autocomplete component',
       table: {
