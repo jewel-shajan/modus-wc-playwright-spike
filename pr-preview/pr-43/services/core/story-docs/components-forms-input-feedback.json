@@ -1,0 +1,75 @@
+{
+  "components": {
+    "components-forms-input-feedback": {
+      "id": "components-forms-input-feedback",
+      "name": "modus-wc-input-feedback",
+      "path": "./src/components/modus-wc-input-feedback/modus-wc-input-feedback.stories.ts",
+      "stories": {
+        "components-forms-input-feedback--default": {
+          "id": "components-forms-input-feedback--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-input-feedback\ncustom-class=${ifDefined(undefined)}\nicon=${ifDefined(undefined)}\nlevel=${'error'}\nmessage=${ifDefined('Uh oh. You done messed up.')}\nsize=${ifDefined('md')}\n>\n</modus-wc-input-feedback>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-input-feedback\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\nicon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "undefined"
+            },
+            ")}\nlevel=${",
+            {
+              "kind": "code",
+              "arg": "level",
+              "text": "'error'"
+            },
+            "}\nmessage=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "message",
+              "text": "'Uh oh. You done messed up.'"
+            },
+            ")}\nsize=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\n>\n</modus-wc-input-feedback>\n  `;\n};"
+          ]
+        },
+        "components-forms-input-feedback--with-custom-modus-icon": {
+          "id": "components-forms-input-feedback--with-custom-modus-icon",
+          "name": "With Custom Modus Icon",
+          "snippet": "const WithCustomModusIcon = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-input-feedback\ncustom-class=${ifDefined(undefined)}\nicon='calendar_check'\nlevel='success'\nmessage='Event added to calendar!'\nsize=${ifDefined('md')}\n>\n</modus-wc-input-feedback>\n  `;\n};",
+          "template": [
+            "const WithCustomModusIcon = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-input-feedback\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\nicon='calendar_check'\nlevel='success'\nmessage='Event added to calendar!'\nsize=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\n>\n</modus-wc-input-feedback>\n  `;\n};"
+          ]
+        },
+        "components-forms-input-feedback--shadow-dom-parent": {
+          "id": "components-forms-input-feedback--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  // Create a unique shadow host for input-feedback component\n  if (!customElements.get('input-feedback-shadow-host')) {\n    const InputFeedbackShadowHost = createShadowHostClass<InputFeedbackArgs>({\n      componentTag: 'modus-wc-input-feedback',\n      propsMapper: (v: InputFeedbackArgs, el: HTMLElement) => {\n        const inputFeedbackEl = el as unknown as {\n          customClass: string;\n          icon: string;\n          level: string;\n          message: string;\n          size: string;\n        };\n        inputFeedbackEl.customClass = v['custom-class'] || '';\n        inputFeedbackEl.icon = v.icon ?? '';\n        inputFeedbackEl.level = v.level;\n        inputFeedbackEl.message = v.message ?? '';\n        inputFeedbackEl.size = v.size ?? 'md';\n      },\n    });\n    customElements.define(\n      'input-feedback-shadow-host',\n      InputFeedbackShadowHost\n    );\n  }\n\n  return html`<input-feedback-shadow-host\n    .props=${{ ...{ level: 'error', message: 'Uh oh. You done messed up.', size: 'md' } }}\n  ></input-feedback-shadow-host>`;\n};"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

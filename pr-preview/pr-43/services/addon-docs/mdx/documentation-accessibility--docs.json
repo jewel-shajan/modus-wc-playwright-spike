@@ -1,0 +1,18 @@
+{
+  "components": {
+    "documentation-accessibility--docs": {
+      "id": "documentation-accessibility--docs",
+      "name": "documentation-accessibility--docs",
+      "docs": {
+        "documentation-accessibility--docs": {
+          "id": "documentation-accessibility--docs",
+          "name": "Docs",
+          "path": "./src/stories/accessibility.mdx",
+          "title": "Documentation/Accessibility",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Documentation/Accessibility\" />\n\n# Accessibility\n\nThe Modus Web Components package is designed to be accessible by default. This means that the components are built with accessibility in mind and are tested to ensure they meet the [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/).\n\nFeatures:\n\n- Meet [minimum contrast requirements (Level AA)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html).\n- Keyboard navigable where applicable.\n- Screen reader accessible.\n- Supports the [prefers-reduced-motion media query](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) to minimize the amount of non-essential motion.\n\nFound an accessibility issue? Please [report it at GitHub](https://github.com/trimble-oss/modus-wc-2.0/issues/new?assignees=&labels=accessibility&template=accessibility-issue-report.md&title=).\n\n## For contributors\n\nThe Storybook site has an Accessibility tab that can be used to test the components for accessibility issues. If you are contributing to the Modus Web Components package please ensure that your changes do not introduce accessibility issues. If there are any violations please address them before submitting your changes. If you are unsure, please reach out to the team for guidance.\n\n## Useful tools for testing your sites\n\n### Browser extensions\n\n- [axe DevTools](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd)\n- [Lighthouse](https://chromewebstore.google.com/detail/lighthouse/blipmdconlkpinefehnmjammfjpmpbjk)\n- [Microsoft Accessibility Insights](https://accessibilityinsights.io/downloads/)\n\n## Further Reading\n\nYou can find more information on accessibility on the [Modus website](https://modus.trimble.com/foundations/accessibility/).\n",
+          "summary": "# Accessibility The Modus Web Components package is designed to be accessible by default. ..."
+        }
+      }
+    }
+  }
+}

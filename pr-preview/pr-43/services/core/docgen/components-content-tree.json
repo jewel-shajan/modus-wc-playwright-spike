@@ -1,0 +1,691 @@
+{
+  "components": {
+    "components-content-tree": {
+      "id": "components-content-tree",
+      "name": "modus-wc-content-tree",
+      "path": "./src/components/modus-wc-content-tree/modus-wc-content-tree.stories.ts",
+      "description": "A data-driven, stateless/controlled tree component. The consuming application\nowns the `nodes` data (the single source of truth) and the controlled\n`selectedNodeId` / `expandedNodeIds` state. The component renders the tree and\nemits `nodeSelect` / `nodeExpandChange`; the application decides whether to\napply the change and passes the updated state back in.",
+      "jsDocTags": {},
+      "argTypes": {
+        "expandAllChange-event": {
+          "name": "expandAllChange",
+          "description": "Event emitted when the toolbar's expand-all / collapse-all toggle is clicked. The app should set `expandedNodeIds` to every expandable id (e.g. via `getExpandableNodeIds`) when `expanded` is `true`, or to `[]` when `false`.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ expanded: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ expanded: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeAdd-event": {
+          "name": "nodeAdd",
+          "description": "Event emitted when \"Add New Above/Below\" or \"Add Child Node\" is chosen. The app should insert a node at the requested position and set `editingNodeId` to the new id.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    referenceId: string;\n    position: 'above' | 'below' | 'child';\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    referenceId: string;\n    position: 'above' | 'below' | 'child';\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeCheckChange-event": {
+          "name": "nodeCheckChange",
+          "description": "Event emitted when a checkbox is toggled (multi-select). The consuming application should update `checkedNodeIds`.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    id: string;\n    checked: boolean;\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    id: string;\n    checked: boolean;\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeDelete-event": {
+          "name": "nodeDelete",
+          "description": "Event emitted after the user confirms deletion. The app should remove the node from `nodes`.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ id: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ id: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeDuplicate-event": {
+          "name": "nodeDuplicate",
+          "description": "Event emitted when \"Duplicate\" is chosen. The app should clone the node below it and set `editingNodeId` to the new id.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ id: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ id: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeEdit-event": {
+          "name": "nodeEdit",
+          "description": "Event emitted when \"Edit name\" is chosen. The app should set `editingNodeId` to this id.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ id: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ id: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeEditCancel-event": {
+          "name": "nodeEditCancel",
+          "description": "Event emitted when an inline edit ends without an effective change — via Escape, or Enter/blur while the draft matches the original label. The app should clear `editingNodeId` (and discard a freshly added node if its name is still empty).",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ id: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ id: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeExpandChange-event": {
+          "name": "nodeExpandChange",
+          "description": "Event emitted when a node's expansion is toggled. The consuming application should update `expandedNodeIds`.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    id: string;\n    expanded: boolean;\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    id: string;\n    expanded: boolean;\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeLoadChildren-event": {
+          "name": "nodeLoadChildren",
+          "description": "Event emitted the first time a lazy node (`hasChildren: true` with no `children` yet) is expanded. The app should fetch the node's children and assign them to `nodes` (use `[]` when there are none); the component shows a spinner until `children` is defined.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ id: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ id: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeMove-event": {
+          "name": "nodeMove",
+          "description": "Event emitted after a successful move. Pointer drags emit on `dragend` (not `drop`) so applying the move cannot tear down the drag source mid-gesture. Keyboard drops emit when Space or Enter confirms the indicator on the reorder handle. `position` is relative to `targetId`: `before`/`after` reorder among the target's siblings; `inside` nests the node as the target's first child.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    id: string;\n    targetId: string;\n    position: 'before' | 'after' | 'inside';\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    id: string;\n    targetId: string;\n    position: 'before' | 'after' | 'inside';\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeRename-event": {
+          "name": "nodeRename",
+          "description": "Event emitted when an inline edit is committed with an effective label change (via Enter or losing focus). The app should apply the new label and clear `editingNodeId`.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ id: string; label: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ id: string; label: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodesDelete-event": {
+          "name": "nodesDelete",
+          "description": "Event emitted when the toolbar's delete button is confirmed. `ids` are the top-most checked nodes; the app should remove them (e.g. via `deleteNodes`).",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ ids: string[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ ids: string[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeSelect-event": {
+          "name": "nodeSelect",
+          "description": "Event emitted when a node is selected. The consuming application should update `selectedNodeId`.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ id: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ id: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "nodeVisibilityChange-event": {
+          "name": "nodeVisibilityChange",
+          "description": "Event emitted when a node's visibility (eye) toggle is clicked. `disabled` is the new state. The app should update the node's own `disabled` state (e.g. via `setNodeDisabled`); descendants become effectively disabled via ancestor inheritance.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    id: string;\n    disabled: boolean;\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    id: string;\n    disabled: boolean;\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "allow-drag-drop": {
+          "name": "allow-drag-drop",
+          "description": "Enables reordering and reparenting. Pointer drag uses a per-row handle (shown on hover) and emits `nodeMove` on `dragend`. Keyboard users focus that handle and press Space or Enter to grab, move the drop indicator with the arrow keys, drop with Space or Enter, and cancel with Escape or Tab. The application applies the move (e.g. via `moveNodeRelative`) and passes updated `nodes` back in.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Indicates that the content tree should have a border.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "checked-node-ids": {
+          "name": "checked-node-ids",
+          "description": "The ids of the checked leaf nodes (multi-select). Controlled by the consuming application.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the host element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "editing-node-id": {
+          "name": "editing-node-id",
+          "description": "The id of the node currently rendered as an inline editable input. Controlled by the consuming application (typically set in response to `nodeEdit`, `nodeAdd`, or `nodeDuplicate`).",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "expanded-node-ids": {
+          "name": "expanded-node-ids",
+          "description": "The ids of the currently expanded nodes. Controlled by the consuming application.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "filter": {
+          "name": "filter",
+          "description": "When set, only nodes whose label matches (and their ancestors) are shown. Matching is a case-insensitive substring; matched parents reveal their full subtree. When `searchable` is enabled, this only seeds the built-in search box's initial value.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "nodes": {
+          "name": "nodes",
+          "description": "The tree data. The single source of truth, owned by the consuming application.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ITreeNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ITreeNode[]"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "searchable": {
+          "name": "searchable",
+          "description": "Shows a built-in search box above the tree that filters nodes internally (self-managed). When enabled, the search box owns the active filter and the `filter` prop is used only to seed its initial value.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "selected-node-id": {
+          "name": "selected-node-id",
+          "description": "The id of the currently selected (active) node. Controlled by the consuming application.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "selection-mode": {
+          "name": "selection-mode",
+          "description": "The selection mode of the content tree.",
+          "type": {
+            "name": "other",
+            "value": "SelectionMode"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "SelectionMode"
+            },
+            "defaultValue": {
+              "summary": "'single'"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the content tree items.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "toolbar": {
+          "name": "toolbar",
+          "description": "Configures the optional toolbar rendered above the tree. When set, a toolbar is shown with the enabled controls: an expand-all / collapse-all toggle and a delete button (enabled only when nodes are checked in multi-select).",
+          "type": {
+            "name": "other",
+            "value": "IContentTreeToolbar"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "IContentTreeToolbar"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcContentTreeAttributes = {\n  /** Enables reordering and reparenting. Pointer drag uses a per-row handle (shown on hover) and emits `nodeMove` on `dragend`. Keyboard users focus that handle and press Space or Enter to grab, move the drop indicator with the arrow keys, drop with Space or Enter, and cancel with Escape or Tab. The application applies the move (e.g. via `moveNodeRelative`) and passes updated `nodes` back in. */\n  'allow-drag-drop'?: boolean;\n  /** Indicates that the content tree should have a border. */\n  bordered?: boolean;\n  /** The ids of the checked leaf nodes (multi-select). Controlled by the consuming application. */\n  'checked-node-ids'?: string[];\n  /** Custom CSS class to apply to the host element. */\n  'custom-class'?: string = '';\n  /** The id of the node currently rendered as an inline editable input. Controlled by the consuming application (typically set in response to `nodeEdit`, `nodeAdd`, or `nodeDuplicate`). */\n  'editing-node-id'?: string;\n  /** The ids of the currently expanded nodes. Controlled by the consuming application. */\n  'expanded-node-ids'?: string[];\n  /** When set, only nodes whose label matches (and their ancestors) are shown. Matching is a case-insensitive substring; matched parents reveal their full subtree. When `searchable` is enabled, this only seeds the built-in search box's initial value. */\n  filter?: string = '';\n  /** The tree data. The single source of truth, owned by the consuming application. */\n  nodes?: ITreeNode[];\n  /** Shows a built-in search box above the tree that filters nodes internally (self-managed). When enabled, the search box owns the active filter and the `filter` prop is used only to seed its initial value. */\n  searchable?: boolean;\n  /** The id of the currently selected (active) node. Controlled by the consuming application. */\n  'selected-node-id'?: string;\n  /** The selection mode of the content tree. */\n  'selection-mode'?: SelectionMode = 'single';\n  /** The size of the content tree items. */\n  size?: ModusSize = 'md';\n  /** Configures the optional toolbar rendered above the tree. When set, a toolbar is shown with the enabled controls: an expand-all / collapse-all toggle and a delete button (enabled only when nodes are checked in multi-select). */\n  toolbar?: IContentTreeToolbar;\n}\n```\n\n## Properties\n\n```\nexport type ModusWcContentTreeProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcContentTreeEvents = {\n  /** Event emitted when the toolbar's expand-all / collapse-all toggle is clicked. The app should set `expandedNodeIds` to every expandable id (e.g. via `getExpandableNodeIds`) when `expanded` is `true`, or to `[]` when `false`. */\n  expandAllChange: EventEmitter<{ expanded: boolean }>;\n  /** Event emitted when \"Add New Above/Below\" or \"Add Child Node\" is chosen. The app should insert a node at the requested position and set `editingNodeId` to the new id. */\n  nodeAdd: EventEmitter<{\n    referenceId: string;\n    position: 'above' | 'below' | 'child';\n  }>;\n  /** Event emitted when a checkbox is toggled (multi-select). The consuming application should update `checkedNodeIds`. */\n  nodeCheckChange: EventEmitter<{\n    id: string;\n    checked: boolean;\n  }>;\n  /** Event emitted after the user confirms deletion. The app should remove the node from `nodes`. */\n  nodeDelete: EventEmitter<{ id: string }>;\n  /** Event emitted when \"Duplicate\" is chosen. The app should clone the node below it and set `editingNodeId` to the new id. */\n  nodeDuplicate: EventEmitter<{ id: string }>;\n  /** Event emitted when \"Edit name\" is chosen. The app should set `editingNodeId` to this id. */\n  nodeEdit: EventEmitter<{ id: string }>;\n  /** Event emitted when an inline edit ends without an effective change — via Escape, or Enter/blur while the draft matches the original label. The app should clear `editingNodeId` (and discard a freshly added node if its name is still empty). */\n  nodeEditCancel: EventEmitter<{ id: string }>;\n  /** Event emitted when a node's expansion is toggled. The consuming application should update `expandedNodeIds`. */\n  nodeExpandChange: EventEmitter<{\n    id: string;\n    expanded: boolean;\n  }>;\n  /** Event emitted the first time a lazy node (`hasChildren: true` with no `children` yet) is expanded. The app should fetch the node's children and assign them to `nodes` (use `[]` when there are none); the component shows a spinner until `children` is defined. */\n  nodeLoadChildren: EventEmitter<{ id: string }>;\n  /** Event emitted after a successful move. Pointer drags emit on `dragend` (not `drop`) so applying the move cannot tear down the drag source mid-gesture. Keyboard drops emit when Space or Enter confirms the indicator on the reorder handle. `position` is relative to `targetId`: `before`/`after` reorder among the target's siblings; `inside` nests the node as the target's first child. */\n  nodeMove: EventEmitter<{\n    id: string;\n    targetId: string;\n    position: 'before' | 'after' | 'inside';\n  }>;\n  /** Event emitted when an inline edit is committed with an effective label change (via Enter or losing focus). The app should apply the new label and clear `editingNodeId`. */\n  nodeRename: EventEmitter<{ id: string; label: string }>;\n  /** Event emitted when the toolbar's delete button is confirmed. `ids` are the top-most checked nodes; the app should remove them (e.g. via `deleteNodes`). */\n  nodesDelete: EventEmitter<{ ids: string[] }>;\n  /** Event emitted when a node is selected. The consuming application should update `selectedNodeId`. */\n  nodeSelect: EventEmitter<{ id: string }>;\n  /** Event emitted when a node's visibility (eye) toggle is clicked. `disabled` is the new state. The app should update the node's own `disabled` state (e.g. via `setNodeDisabled`); descendants become effectively disabled via ancestor inheritance. */\n  nodeVisibilityChange: EventEmitter<{\n    id: string;\n    disabled: boolean;\n  }>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A data-driven, stateless/controlled tree component. The consuming application\nowns the `nodes` data (the single source of truth) and the controlled\n`selectedNodeId` / `expandedNodeIds` state. The component renders the tree and\nemits `nodeSelect` / `nodeExpandChange`; the application decides whether to\napply the change and passes the updated state back in.",
+          "name": "ModusWcContentTree",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "allow-drag-drop",
+              "fieldName": "allowDragDrop",
+              "description": "Enables reordering and reparenting. Pointer drag uses a per-row handle (shown on hover) and emits `nodeMove` on `dragend`. Keyboard users focus that handle and press Space or Enter to grab, move the drop indicator with the arrow keys, drop with Space or Enter, and cancel with Escape or Tab. The application applies the move (e.g. via `moveNodeRelative`) and passes updated `nodes` back in.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "description": "Indicates that the content tree should have a border.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "checked-node-ids",
+              "fieldName": "checkedNodeIds",
+              "description": "The ids of the checked leaf nodes (multi-select). Controlled by the consuming application.",
+              "type": {
+                "text": "string[]"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the host element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "editing-node-id",
+              "fieldName": "editingNodeId",
+              "description": "The id of the node currently rendered as an inline editable input. Controlled by the consuming application (typically set in response to `nodeEdit`, `nodeAdd`, or `nodeDuplicate`).",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "expanded-node-ids",
+              "fieldName": "expandedNodeIds",
+              "description": "The ids of the currently expanded nodes. Controlled by the consuming application.",
+              "type": {
+                "text": "string[]"
+              }
+            },
+            {
+              "name": "filter",
+              "fieldName": "filter",
+              "default": "''",
+              "description": "When set, only nodes whose label matches (and their ancestors) are shown. Matching is a case-insensitive substring; matched parents reveal their full subtree. When `searchable` is enabled, this only seeds the built-in search box's initial value.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "nodes",
+              "fieldName": "nodes",
+              "description": "The tree data. The single source of truth, owned by the consuming application.",
+              "type": {
+                "text": "ITreeNode[]"
+              }
+            },
+            {
+              "name": "searchable",
+              "fieldName": "searchable",
+              "description": "Shows a built-in search box above the tree that filters nodes internally (self-managed). When enabled, the search box owns the active filter and the `filter` prop is used only to seed its initial value.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "selected-node-id",
+              "fieldName": "selectedNodeId",
+              "description": "The id of the currently selected (active) node. Controlled by the consuming application.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "selection-mode",
+              "fieldName": "selectionMode",
+              "default": "'single'",
+              "description": "The selection mode of the content tree.",
+              "type": {
+                "text": "SelectionMode"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the content tree items.",
+              "type": {
+                "text": "ModusSize"
+              }
+            },
+            {
+              "name": "toolbar",
+              "fieldName": "toolbar",
+              "description": "Configures the optional toolbar rendered above the tree. When set, a toolbar is shown with the enabled controls: an expand-all / collapse-all toggle and a delete button (enabled only when nodes are checked in multi-select).",
+              "type": {
+                "text": "IContentTreeToolbar"
+              }
+            }
+          ],
+          "tagName": "modus-wc-content-tree",
+          "events": [
+            {
+              "kind": "field",
+              "name": "expandAllChange",
+              "type": {
+                "text": "EventEmitter<{ expanded: boolean }>"
+              },
+              "description": "Event emitted when the toolbar's expand-all / collapse-all toggle is clicked. The app should set `expandedNodeIds` to every expandable id (e.g. via `getExpandableNodeIds`) when `expanded` is `true`, or to `[]` when `false`."
+            },
+            {
+              "kind": "field",
+              "name": "nodeAdd",
+              "type": {
+                "text": "EventEmitter<{\n    referenceId: string;\n    position: 'above' | 'below' | 'child';\n  }>"
+              },
+              "description": "Event emitted when \"Add New Above/Below\" or \"Add Child Node\" is chosen. The app should insert a node at the requested position and set `editingNodeId` to the new id."
+            },
+            {
+              "kind": "field",
+              "name": "nodeCheckChange",
+              "type": {
+                "text": "EventEmitter<{\n    id: string;\n    checked: boolean;\n  }>"
+              },
+              "description": "Event emitted when a checkbox is toggled (multi-select). The consuming application should update `checkedNodeIds`."
+            },
+            {
+              "kind": "field",
+              "name": "nodeDelete",
+              "type": {
+                "text": "EventEmitter<{ id: string }>"
+              },
+              "description": "Event emitted after the user confirms deletion. The app should remove the node from `nodes`."
+            },
+            {
+              "kind": "field",
+              "name": "nodeDuplicate",
+              "type": {
+                "text": "EventEmitter<{ id: string }>"
+              },
+              "description": "Event emitted when \"Duplicate\" is chosen. The app should clone the node below it and set `editingNodeId` to the new id."
+            },
+            {
+              "kind": "field",
+              "name": "nodeEdit",
+              "type": {
+                "text": "EventEmitter<{ id: string }>"
+              },
+              "description": "Event emitted when \"Edit name\" is chosen. The app should set `editingNodeId` to this id."
+            },
+            {
+              "kind": "field",
+              "name": "nodeEditCancel",
+              "type": {
+                "text": "EventEmitter<{ id: string }>"
+              },
+              "description": "Event emitted when an inline edit ends without an effective change — via Escape, or Enter/blur while the draft matches the original label. The app should clear `editingNodeId` (and discard a freshly added node if its name is still empty)."
+            },
+            {
+              "kind": "field",
+              "name": "nodeExpandChange",
+              "type": {
+                "text": "EventEmitter<{\n    id: string;\n    expanded: boolean;\n  }>"
+              },
+              "description": "Event emitted when a node's expansion is toggled. The consuming application should update `expandedNodeIds`."
+            },
+            {
+              "kind": "field",
+              "name": "nodeLoadChildren",
+              "type": {
+                "text": "EventEmitter<{ id: string }>"
+              },
+              "description": "Event emitted the first time a lazy node (`hasChildren: true` with no `children` yet) is expanded. The app should fetch the node's children and assign them to `nodes` (use `[]` when there are none); the component shows a spinner until `children` is defined."
+            },
+            {
+              "kind": "field",
+              "name": "nodeMove",
+              "type": {
+                "text": "EventEmitter<{\n    id: string;\n    targetId: string;\n    position: 'before' | 'after' | 'inside';\n  }>"
+              },
+              "description": "Event emitted after a successful move. Pointer drags emit on `dragend` (not `drop`) so applying the move cannot tear down the drag source mid-gesture. Keyboard drops emit when Space or Enter confirms the indicator on the reorder handle. `position` is relative to `targetId`: `before`/`after` reorder among the target's siblings; `inside` nests the node as the target's first child."
+            },
+            {
+              "kind": "field",
+              "name": "nodeRename",
+              "type": {
+                "text": "EventEmitter<{ id: string; label: string }>"
+              },
+              "description": "Event emitted when an inline edit is committed with an effective label change (via Enter or losing focus). The app should apply the new label and clear `editingNodeId`."
+            },
+            {
+              "kind": "field",
+              "name": "nodesDelete",
+              "type": {
+                "text": "EventEmitter<{ ids: string[] }>"
+              },
+              "description": "Event emitted when the toolbar's delete button is confirmed. `ids` are the top-most checked nodes; the app should remove them (e.g. via `deleteNodes`)."
+            },
+            {
+              "kind": "field",
+              "name": "nodeSelect",
+              "type": {
+                "text": "EventEmitter<{ id: string }>"
+              },
+              "description": "Event emitted when a node is selected. The consuming application should update `selectedNodeId`."
+            },
+            {
+              "kind": "field",
+              "name": "nodeVisibilityChange",
+              "type": {
+                "text": "EventEmitter<{\n    id: string;\n    disabled: boolean;\n  }>"
+              },
+              "description": "Event emitted when a node's visibility (eye) toggle is clicked. `disabled` is the new state. The app should update the node's own `disabled` state (e.g. via `setNodeDisabled`); descendants become effectively disabled via ancestor inheritance."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

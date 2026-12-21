@@ -1,0 +1,173 @@
+{
+  "components": {
+    "components-forms-textarea": {
+      "id": "components-forms-textarea",
+      "name": "modus-wc-textarea",
+      "path": "./src/components/modus-wc-textarea/modus-wc-textarea.stories.ts",
+      "stories": {
+        "components-forms-textarea--default": {
+          "id": "components-forms-textarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return html`\n    <modus-wc-textarea\n      auto-correct=${ifDefined(undefined)}\n      ?bordered=${true}\n      custom-class=${ifDefined('')}\n      enterkeyhint=${ifDefined(undefined)}\n      ?disabled=${false}\n      .feedback=${undefined}\n      input-aria-invalid=${ifDefined(undefined)}\n      input-id=${ifDefined(undefined)}\n      input-tab-index=${ifDefined(undefined)}\n      label=${ifDefined('Label')}\n      max-length=${ifDefined(undefined)}\n      min-length=${ifDefined(undefined)}\n      name=${ifDefined(undefined)}\n      placeholder=${ifDefined(undefined)}\n      ?readonly=${false}\n      ?required=${false}\n      rows=${ifDefined(undefined)}\n      size=${ifDefined('md')}\n      spellcheck=${ifDefined(false)}\n      .value=${''}\n    ></modus-wc-textarea>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  return html`\n    <modus-wc-textarea\n      auto-correct=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "auto-correct",
+              "text": "undefined"
+            },
+            ")}\n      ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "true"
+            },
+            "}\n      custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "''"
+            },
+            ")}\n      enterkeyhint=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "enterkeyhint",
+              "text": "undefined"
+            },
+            ")}\n      ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n      .feedback=${",
+            {
+              "kind": "code",
+              "arg": "feedback",
+              "text": "undefined"
+            },
+            "}\n      input-aria-invalid=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-aria-invalid",
+              "text": "undefined"
+            },
+            ")}\n      input-id=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-id",
+              "text": "undefined"
+            },
+            ")}\n      input-tab-index=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-tab-index",
+              "text": "undefined"
+            },
+            ")}\n      label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Label'"
+            },
+            ")}\n      max-length=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "max-length",
+              "text": "undefined"
+            },
+            ")}\n      min-length=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "min-length",
+              "text": "undefined"
+            },
+            ")}\n      name=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "undefined"
+            },
+            ")}\n      placeholder=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            ")}\n      ?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n      ?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "false"
+            },
+            "}\n      rows=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "rows",
+              "text": "undefined"
+            },
+            ")}\n      size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\n      spellcheck=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "spellcheck",
+              "text": "false"
+            },
+            ")}\n      .value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n    ></modus-wc-textarea>\n  `;\n};"
+          ]
+        },
+        "components-forms-textarea--with-error-feedback": {
+          "id": "components-forms-textarea--with-error-feedback",
+          "name": "With Error Feedback",
+          "snippet": "html`\n  <modus-wc-textarea\n    .feedback=${errorFeedback}\n    id=\"error-input\"\n    label=${ifDefined('Label')}\n    ?required=${true}\n    .value=${''}\n  ></modus-wc-textarea>\n  <script>\n    // Adding this block to show how to set feedback via JS\n    //const input = document.getElementById('error-input');\n    //input.feedback = { level: 'error', message: 'Value is required.' };\n  </script>\n`",
+          "template": [
+            "html`\n  <modus-wc-textarea\n    .feedback=${errorFeedback}\n    id=\"error-input\"\n    label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Label'"
+            },
+            ")}\n    ?required=${true}\n    .value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n  ></modus-wc-textarea>\n  <script>\n    // Adding this block to show how to set feedback via JS\n    //const input = document.getElementById('error-input');\n    //input.feedback = { level: 'error', message: 'Value is required.' };\n  </script>\n`"
+          ]
+        },
+        "components-forms-textarea--shadow-dom-parent": {
+          "id": "components-forms-textarea--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  // Create a unique shadow host for textarea component\n  if (!customElements.get('textarea-shadow-host')) {\n    const TextareaShadowHost = createShadowHostClass<TextAreaArgs>({\n      componentTag: 'modus-wc-textarea',\n      propsMapper: (v: TextAreaArgs, el: HTMLElement) => {\n        const textareaEl = el as unknown as {\n          autoCorrect: string;\n          bordered: boolean;\n          customClass: string;\n          disabled: boolean;\n          enterkeyhint: string;\n          feedback: IInputFeedbackProp;\n          inputId: string;\n          inputTabIndex: number;\n          label: string;\n          maxLength: number;\n          minLength: number;\n          name: string;\n          placeholder: string;\n          readonly: boolean;\n          required: boolean;\n          rows: number;\n          size: string;\n        };\n        textareaEl.autoCorrect = v['auto-correct'];\n        textareaEl.bordered = Boolean(v.bordered);\n        textareaEl.customClass = v['custom-class'] || '';\n        textareaEl.disabled = Boolean(v.disabled);\n        textareaEl.enterkeyhint = v.enterkeyhint || '';\n\n        textareaEl.inputId = v['input-id'] || '';\n        textareaEl.inputTabIndex = v['input-tab-index'] || 0;\n        textareaEl.label = v.label || '';\n        textareaEl.maxLength = v['max-length'] || 100;\n        textareaEl.minLength = v['min-length'] || 0;\n        textareaEl.name = v.name || '';\n        textareaEl.placeholder = v.placeholder || '';\n        textareaEl.readonly = Boolean(v.readonly);\n        textareaEl.required = Boolean(v.required);\n        textareaEl.rows = typeof v.rows === 'number' ? v.rows : 2;\n        textareaEl.size = v.size || '';\n      },\n    });\n    customElements.define('textarea-shadow-host', TextareaShadowHost);\n  }\n\n  return html`<textarea-shadow-host\n    .props=${{ ...{ bordered: true, 'custom-class': '', disabled: false, label: 'Label', readonly: false, required: false, size: 'md', spellcheck: false, value: '' } }}\n  ></textarea-shadow-host>`;\n};"
+        },
+        "components-forms-textarea--migration": {
+          "id": "components-forms-textarea--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

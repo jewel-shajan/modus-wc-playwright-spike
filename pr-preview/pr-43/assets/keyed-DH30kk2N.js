@@ -1,0 +1,1 @@
+import{A as s,p as i}from"./iframe-9d7aBhBL.js";import{e as o,i as n}from"./directive-DoeGSK_T.js";const m=o(class extends n{constructor(){super(...arguments),this.key=s}render(r,e){return this.key=r,e}update(r,[e,t]){return e!==this.key&&(i(r),this.key=e),t}});export{m as i};

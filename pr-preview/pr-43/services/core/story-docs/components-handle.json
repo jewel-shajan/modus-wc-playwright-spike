@@ -1,0 +1,35 @@
+{
+  "components": {
+    "components-handle": {
+      "id": "components-handle",
+      "name": "modus-wc-handle",
+      "path": "./src/components/modus-wc-handle/modus-wc-handle.stories.ts",
+      "stories": {
+        "components-handle--default": {
+          "id": "components-handle--default",
+          "name": "Default",
+          "snippet": "Template({ 'button-color': 'tertiary', 'button-size': 'md', 'button-variant': 'filled', 'custom-class': '', 'default-split': 50, density: 'comfortable', 'left-target': '', orientation: 'vertical', 'right-target': '', size: 'default', type: 'bar' })"
+        },
+        "components-handle--button-variant": {
+          "id": "components-handle--button-variant",
+          "name": "Button Variant",
+          "snippet": "const ButtonVariant = () => {\n  return Template({\n    ...{ 'button-color': 'tertiary', 'button-size': 'md', 'button-variant': 'filled', 'custom-class': '', 'default-split': 50, density: 'comfortable', 'left-target': '', orientation: 'vertical', 'right-target': '', size: 'default', type: 'button' },\n    orientation: 'vertical' ?? 'horizontal',\n    size: 'default' ?? 'default',\n    density: 'comfortable' ?? 'comfortable',\n    type: 'button',\n  });\n};"
+        },
+        "components-handle--multiple-handles-nested": {
+          "id": "components-handle--multiple-handles-nested",
+          "name": "Multiple Handles Nested",
+          "snippet": "const MultipleHandlesNested = () => {\n  // prettier-ignore\n  return html`\n<style>${storyStyles}</style>\n<div class=\"handle-demo-container\" style=\"height: 600px;\">\n${PanelTemplate('panel-one', 'One', 'Large left panel', 'initial-size-400')}\n${HandleTemplate({\n  orientation: 'horizontal',\n  size: 'default',\n  density: 'comfortable',\n  type: 'bar',\n  'left-target': '#panel-one',\n  'right-target': '#right-container',\n})}\n<div id=\"right-container\" class=\"handle-demo-right-container\">\n  ${PanelTemplate('panel-two', 'Two', 'Top right panel', 'initial-height-200')}\n  ${HandleTemplate({\n    orientation: 'vertical',\n    size: 'default',\n    density: 'comfortable',\n    type: 'bar',\n    'left-target': '#panel-two',\n    'right-target': '#panel-three',\n  })}\n  ${PanelTemplate('panel-three', 'Three', 'Bottom right panel', 'flex-fill')}\n</div>\n</div>\n  `;\n};",
+          "template": [
+            "const MultipleHandlesNested = () => {\n  // prettier-ignore\n  return html`\n<style>${storyStyles}</style>\n<div class=\"handle-demo-container\" style=\"height: 600px;\">\n${PanelTemplate('panel-one', 'One', 'Large left panel', 'initial-size-400')}\n${HandleTemplate({\n  orientation: 'horizontal',\n  size: 'default',\n  density: 'comfortable',\n  type: 'bar',\n  'left-target': '#panel-one',\n  'right-target': '#right-container',\n})}\n<div id=\"right-container\" class=\"handle-demo-right-container\">\n  ${PanelTemplate('panel-two', 'Two', 'Top right panel', 'initial-height-200')}\n  ${HandleTemplate({\n    orientation: 'vertical',\n    size: 'default',\n    density: 'comfortable',\n    type: 'bar',\n    'left-target': '#panel-two',\n    'right-target': '#panel-three',\n  })}\n  ${PanelTemplate('panel-three', 'Three', 'Bottom right panel', 'flex-fill')}\n</div>\n</div>\n  `;\n};"
+          ]
+        },
+        "components-handle--shadow-dom-parent": {
+          "id": "components-handle--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "Template({ 'button-color': 'tertiary', 'button-size': 'md', 'button-variant': 'filled', 'custom-class': '', 'default-split': 50, density: 'comfortable', 'left-target': '', orientation: 'vertical', 'right-target': '', size: 'default', type: 'bar' })"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

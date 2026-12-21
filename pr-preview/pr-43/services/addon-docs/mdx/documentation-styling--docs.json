@@ -1,0 +1,18 @@
+{
+  "components": {
+    "documentation-styling--docs": {
+      "id": "documentation-styling--docs",
+      "name": "documentation-styling--docs",
+      "docs": {
+        "documentation-styling--docs": {
+          "id": "documentation-styling--docs",
+          "name": "Docs",
+          "path": "./src/stories/styling.mdx",
+          "title": "Documentation/Styling",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Documentation/Styling\" />\n\n# Styling\n\n## Custom Styling\n\nThe Modus Web Components library provides several ways to customize the appearance of components.\n\n### 1. Use a Theme\n\nOur components ship preloaded with several themes. A list of themes can be found\n[here](https://github.com/trimble-oss/modus-wc-2.0/blob/main/tailwind.config.ts)\nwithin the `daisyui.themes` array. Themes can be applied in multiple ways.\n\n#### a. Using the `ThemeSwitcher` component:\n\nThe Theme Switcher will automatically handle theme switching through our theme store. Theme\nvalues are stored in local storage using the key `modus-theme-config`.\n\n```html\n<modus-wc-theme-provider initial-theme='{ \"theme\": \"modus-modern-light\" }'>\n  <modus-wc-theme-switcher aria-label=\"Toggle theme\" />\n</modus-wc-theme-provider>\n```\n\n#### b. Manually applying the following HTML:\n\n```html\n<!-- Light theme -->\n<html class=\"light\" data-theme=\"modus-modern-light\" data-mode=\"light\">\n  ...\n</html>\n\n<!-- Dark theme -->\n<html class=\"dark\" data-theme=\"modus-modern-dark\" data-mode=\"dark\">\n  ...\n</html>\n```\n\n### 2. Override CSS Custom Properties\n\nOur components use CSS custom properties for styling. You can override these globally or at the component level.\n\nA full list of overridable CSS custom properties can be found\n[here](https://github.com/trimble-oss/modus-wc-2.0/blob/main/src/styles/variables.scss).\n\n```css\n:root {\n  --modus-wc-primary-color: purple;\n  --modus-wc-color-info: green;\n  --modus-wc-font-weight-normal: 500;\n}\n```\n\n```css\n.modus-wc-btn {\n  --modus-wc-border-radius-md: 20px;\n}\n```\n\n### 3. Use Custom CSS Classes\n\nMany components accept a `custom-class` attribute for additional styling:\n\n```html\n<modus-wc-button\n  label=\"Custom Button\"\n  custom-class=\"my-custom-button\"\n></modus-wc-button>\n```\n\n```css\n.my-custom-button {\n  background-color: purple;\n  border-color: purple;\n}\n```\n\n### 4. Apply Direct CSS Overrides\n\nSince Shadow DOM is disabled, you can directly target component classes.\n\nOur component classes are all prefixed with `modus-wc-` to avoid collisions.\n\n```css\n.modus-wc-btn {\n  background-color: yellow;\n  color: black;\n}\n```\n\n## CSS Reset (Tailwind Preflight)\n\nTailwind performs a CSS reset (preflight) that normalizes browser styles to ensure all component styles are applied\nconsistently across browsers. This reset is automatically loaded into applications consuming the library. We've\nprovided Modus-specific overrides in `styles/tailwind.css` to maintain compatibility with our design system, though\nthese overrides aren't exhaustive. If you need additional style adjustments, you can either:\n\n1. Add custom CSS overrides in your application\n2. Create a GitHub issue describing the needed override (contributions welcome)\n\n---\n\nNeed help? Check out our [GitHub repository](https://github.com/trimble-oss/modus-wc-2.0)\nor [raise an issue](https://github.com/trimble-oss/modus-wc-2.0/issues).\n",
+          "summary": "# Styling ## Custom Styling The Modus Web Components library provides several ways to cust..."
+        }
+      }
+    }
+  }
+}
