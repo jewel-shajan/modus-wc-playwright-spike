@@ -1,0 +1,210 @@
+{
+  "components": {
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "modus-wc-tabs",
+      "path": "./src/components/modus-wc-tabs/modus-wc-tabs.stories.ts",
+      "description": "A customizable tabs component used to create groups of tabs.\n\nThe component supports a `<slot>` for injecting custom tab content.",
+      "jsDocTags": {},
+      "argTypes": {
+        "tabChange-event": {
+          "name": "tabChange",
+          "description": "When a tab is switched to, this event outputs the relevant indices",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    previousTab: number;\n    newTab: number;\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    previousTab: number;\n    newTab: number;\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "active-tab-index": {
+          "name": "active-tab-index",
+          "description": "The current active tab",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the inner div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the tabs.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "tab-style": {
+          "name": "tab-style",
+          "description": "Additional styling for the tabs.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "boxed",
+              "bordered",
+              "lifted",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'boxed' | 'bordered' | 'lifted' | 'none'"
+            },
+            "defaultValue": {
+              "summary": "'bordered'"
+            },
+            "category": "attributes"
+          }
+        },
+        "tabs": {
+          "name": "tabs",
+          "description": "The tabs to display.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ITab"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ITab[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcTabsAttributes = {\n  /** The current active tab */\n  'active-tab-index'?: string = 0;\n  /** Custom CSS class to apply to the inner div. */\n  'custom-class'?: string = '';\n  /** The size of the tabs. */\n  size?: ModusSize = 'md';\n  /** Additional styling for the tabs. */\n  'tab-style'?: 'boxed' | 'bordered' | 'lifted' | 'none' = 'bordered';\n  /** The tabs to display. */\n  tabs?: ITab[] = [];\n}\n```\n\n## Properties\n\n```\nexport type ModusWcTabsProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcTabsEvents = {\n  /** When a tab is switched to, this event outputs the relevant indices */\n  tabChange: EventEmitter<{\n    previousTab: number;\n    newTab: number;\n  }>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable tabs component used to create groups of tabs.\n\nThe component supports a `<slot>` for injecting custom tab content.",
+          "name": "ModusWcTabs",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "active-tab-index",
+              "fieldName": "activeTabIndex",
+              "default": "0",
+              "description": "The current active tab"
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the inner div.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the tabs.",
+              "type": {
+                "text": "ModusSize"
+              }
+            },
+            {
+              "name": "tab-style",
+              "fieldName": "tabStyle",
+              "default": "'bordered'",
+              "description": "Additional styling for the tabs.",
+              "type": {
+                "text": "'boxed' | 'bordered' | 'lifted' | 'none'"
+              }
+            },
+            {
+              "name": "tabs",
+              "fieldName": "tabs",
+              "default": "[]",
+              "description": "The tabs to display.",
+              "type": {
+                "text": "ITab[]"
+              }
+            }
+          ],
+          "tagName": "modus-wc-tabs",
+          "events": [
+            {
+              "kind": "field",
+              "name": "tabChange",
+              "type": {
+                "text": "EventEmitter<{\n    previousTab: number;\n    newTab: number;\n  }>"
+              },
+              "description": "When a tab is switched to, this event outputs the relevant indices"
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "components": {
+    "components-themeswitcher": {
+      "id": "components-themeswitcher",
+      "name": "modus-wc-theme-switcher",
+      "path": "./src/components/modus-wc-theme-switcher/modus-wc-theme-switcher.stories.ts",
+      "description": "A theme switcher component used to toggle the application theme and/or mode.\n\nAllows consumers to set the initial theme (Modus Classic, Modus Modern, etc.) and end-users to toggle modes (Light, Dark).",
+      "jsDocTags": {},
+      "argTypes": {
+        "themeChange-event": {
+          "name": "themeChange",
+          "description": "An event that fires when the theme is changed.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<IThemeConfig>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<IThemeConfig>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "isDarkMode": {
+          "name": "isDarkMode",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the theme switcher element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcThemeSwitcherAttributes = {\n  /** Custom CSS class to apply to the theme switcher element. */\n  'custom-class'?: string = '';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcThemeSwitcherProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n  isDarkMode?: unknown;\n}\n```\n\n## Events\n\n```\nexport type ModusWcThemeSwitcherEvents = {\n  /** An event that fires when the theme is changed. */\n  themeChange: EventEmitter<IThemeConfig>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A theme switcher component used to toggle the application theme and/or mode.\n\nAllows consumers to set the initial theme (Modus Classic, Modus Modern, etc.) and end-users to toggle modes (Light, Dark).",
+          "name": "ModusWcThemeSwitcher",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            },
+            {
+              "kind": "field",
+              "name": "isDarkMode"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the theme switcher element.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-theme-switcher",
+          "events": [
+            {
+              "name": "themeChange",
+              "type": {
+                "text": "EventEmitter<IThemeConfig>"
+              },
+              "description": "An event that fires when the theme is changed."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

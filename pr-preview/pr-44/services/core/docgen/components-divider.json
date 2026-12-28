@@ -1,0 +1,220 @@
+{
+  "components": {
+    "components-divider": {
+      "id": "components-divider",
+      "name": "modus-wc-divider",
+      "path": "./src/components/modus-wc-divider/modus-wc-divider.stories.ts",
+      "description": "A customizable divider component used to separate content horizontally or vertically",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the divider line.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "tertiary",
+              "high-contrast",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "| 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'high-contrast'\n    | 'success'\n    | 'warning'\n    | 'danger'"
+            },
+            "defaultValue": {
+              "summary": "'tertiary'"
+            },
+            "category": "attributes"
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "The content to display in the divider.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the divider element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "The orientation of the divider. This is in reference to how content will be rendered around the divider.",
+          "type": {
+            "name": "other",
+            "value": "Orientation"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Orientation"
+            },
+            "defaultValue": {
+              "summary": "'vertical'"
+            },
+            "category": "attributes"
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "The position of the divider.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "center",
+              "end",
+              "start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'center' | 'end' | 'start'"
+            },
+            "defaultValue": {
+              "summary": "'center'"
+            },
+            "category": "attributes"
+          }
+        },
+        "responsive": {
+          "name": "responsive",
+          "description": "Whether the divider is responsive or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcDividerAttributes = {\n  /** The color of the divider line. */\n  color?: | 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'high-contrast'\n    | 'success'\n    | 'warning'\n    | 'danger' = 'tertiary';\n  /** The content to display in the divider. */\n  content?: string = '';\n  /** Custom CSS class to apply to the divider element. */\n  'custom-class'?: string = '';\n  /** The orientation of the divider. This is in reference to how content will be rendered around the divider. */\n  orientation?: Orientation = 'vertical';\n  /** The position of the divider. */\n  position?: 'center' | 'end' | 'start' = 'center';\n  /** Whether the divider is responsive or not. */\n  responsive?: boolean = true;\n}\n```\n\n## Properties\n\n```\nexport type ModusWcDividerProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable divider component used to separate content horizontally or vertically",
+          "name": "ModusWcDivider",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "color",
+              "fieldName": "color",
+              "default": "'tertiary'",
+              "description": "The color of the divider line.",
+              "type": {
+                "text": "| 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'high-contrast'\n    | 'success'\n    | 'warning'\n    | 'danger'"
+              }
+            },
+            {
+              "name": "content",
+              "fieldName": "content",
+              "default": "''",
+              "description": "The content to display in the divider.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the divider element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "orientation",
+              "fieldName": "orientation",
+              "default": "'vertical'",
+              "description": "The orientation of the divider. This is in reference to how content will be rendered around the divider.",
+              "type": {
+                "text": "Orientation"
+              }
+            },
+            {
+              "name": "position",
+              "fieldName": "position",
+              "default": "'center'",
+              "description": "The position of the divider.",
+              "type": {
+                "text": "'center' | 'end' | 'start'"
+              }
+            },
+            {
+              "name": "responsive",
+              "fieldName": "responsive",
+              "default": "true",
+              "description": "Whether the divider is responsive or not.",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "tagName": "modus-wc-divider",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

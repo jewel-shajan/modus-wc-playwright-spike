@@ -1,0 +1,1356 @@
+{
+  "components": {
+    "components-forms-autocomplete": {
+      "id": "components-forms-autocomplete",
+      "name": "modus-wc-autocomplete",
+      "path": "./src/components/modus-wc-autocomplete/modus-wc-autocomplete.stories.ts",
+      "stories": {
+        "components-forms-autocomplete--default": {
+          "id": "components-forms-autocomplete--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<style>\ndiv[id^='story--components-forms-autocomplete--default'] {\n  height: 400px;\n}\n</style>\n<modus-wc-autocomplete\nauto-complete=${ifDefined(undefined)}\n?bordered=${true}\ncustom-class=${ifDefined(undefined)}\ndebounce-ms=${ifDefined(300)}\n?disabled=${false}\n.feedback=${ifDefined(undefined)}\n?include-clear=${false}\n?include-search=${false}\ninput-id=${ifDefined(undefined)}\ninput-tab-index=${ifDefined(undefined)}\n.items=${[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]}\nlabel=${ifDefined('Label')}\n?leave-menu-open=${false}\nmin-chars=${0}\nmin-input-width=${ifDefined(15)}\n?multi-select=${false}\nname=${ifDefined(undefined)}\n.noResults=${{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }}\nplaceholder=${ifDefined(undefined)}\n?read-only=${undefined}\n?required=${undefined}\n?show-menu-on-focus=${false}\n?show-spinner=${false}\nsize=${ifDefined('md')}\nvalue=${''}\n></modus-wc-autocomplete>\n<script>\n// Add Autocomplete items\n${Items}\n// Adding this block to show how to set items via JS\n// const autocomplete = document.querySelector('modus-wc-autocomplete');\n// autocomplete.items = autocompleteItems;\n</script>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<style>\ndiv[id^='story--components-forms-autocomplete--default'] {\n  height: 400px;\n}\n</style>\n<modus-wc-autocomplete\nauto-complete=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "auto-complete",
+              "text": "undefined"
+            },
+            ")}\n?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "true"
+            },
+            "}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\ndebounce-ms=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "debounce-ms",
+              "text": "300"
+            },
+            ")}\n?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n.feedback=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "feedback",
+              "text": "undefined"
+            },
+            ")}\n?include-clear=${",
+            {
+              "kind": "code",
+              "arg": "include-clear",
+              "text": "false"
+            },
+            "}\n?include-search=${",
+            {
+              "kind": "code",
+              "arg": "include-search",
+              "text": "false"
+            },
+            "}\ninput-id=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-id",
+              "text": "undefined"
+            },
+            ")}\ninput-tab-index=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-tab-index",
+              "text": "undefined"
+            },
+            ")}\n.items=${",
+            {
+              "kind": "code",
+              "arg": "items",
+              "text": "[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]"
+            },
+            "}\nlabel=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Label'"
+            },
+            ")}\n?leave-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "leave-menu-open",
+              "text": "false"
+            },
+            "}\nmin-chars=${",
+            {
+              "kind": "code",
+              "arg": "min-chars",
+              "text": "0"
+            },
+            "}\nmin-input-width=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "min-input-width",
+              "text": "15"
+            },
+            ")}\n?multi-select=${false}\nname=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "undefined"
+            },
+            ")}\n.noResults=${",
+            {
+              "kind": "code",
+              "arg": "no-results",
+              "text": "{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }"
+            },
+            "}\nplaceholder=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            ")}\n?read-only=${",
+            {
+              "kind": "code",
+              "arg": "read-only",
+              "text": "undefined"
+            },
+            "}\n?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "undefined"
+            },
+            "}\n?show-menu-on-focus=${",
+            {
+              "kind": "code",
+              "arg": "show-menu-on-focus",
+              "text": "false"
+            },
+            "}\n?show-spinner=${",
+            {
+              "kind": "code",
+              "arg": "show-spinner",
+              "text": "false"
+            },
+            "}\nsize=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\nvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n></modus-wc-autocomplete>\n<script>\n// Add Autocomplete items\n${Items}\n// Adding this block to show how to set items via JS\n// const autocomplete = document.querySelector('modus-wc-autocomplete');\n// autocomplete.items = autocompleteItems;\n</script>\n  `;\n};"
+          ]
+        },
+        "components-forms-autocomplete--with-custom-icon-slot": {
+          "id": "components-forms-autocomplete--with-custom-icon-slot",
+          "name": "With Custom Icon Slot",
+          "snippet": "html`\n<style>\ndiv[id^='story--components-forms-autocomplete--with-custom-icon-slot'] {\n  height: 400px;\n}\n</style>\n<modus-wc-autocomplete\n?bordered=${true}\ncustom-class=${ifDefined(undefined)}\ndebounce-ms=${ifDefined(300)}\n?disabled=${false}\n.feedback=${ifDefined(undefined)}\n?include-clear=${false}\n?include-search=${false}\ninput-id=${ifDefined(undefined)}\ninput-tab-index=${ifDefined(undefined)}\n.items=${[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]}\nlabel=${ifDefined('Autocomplete with custom icon')}\n?leave-menu-open=${false}\nmin-chars=${0}\nmin-input-width=${ifDefined(15)}\n?multi-select=${false}\nname=${ifDefined(undefined)}\n.noResults=${{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }}\nplaceholder=${ifDefined('Search fruits...')}\n?read-only=${undefined}\n?required=${undefined}\n?show-menu-on-focus=${false}\n?show-spinner=${false}\nsize=${ifDefined('md')}\nvalue=${''}\n>\n<modus-wc-icon slot=\"custom-icon\" name=\"heart\" size=\"sm\"></modus-wc-icon>\n</modus-wc-autocomplete>\n<script>\n// Add Autocomplete items\n${Items}\n// Adding this block to show how to set items via JS\n// const autocomplete = document.querySelector('modus-wc-autocomplete');\n// autocomplete.items = autocompleteItems;\n</script>\n`",
+          "template": [
+            "html`\n<style>\ndiv[id^='story--components-forms-autocomplete--with-custom-icon-slot'] {\n  height: 400px;\n}\n</style>\n<modus-wc-autocomplete\n?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "true"
+            },
+            "}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\ndebounce-ms=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "debounce-ms",
+              "text": "300"
+            },
+            ")}\n?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n.feedback=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "feedback",
+              "text": "undefined"
+            },
+            ")}\n?include-clear=${",
+            {
+              "kind": "code",
+              "arg": "include-clear",
+              "text": "false"
+            },
+            "}\n?include-search=${",
+            {
+              "kind": "code",
+              "arg": "include-search",
+              "text": "false"
+            },
+            "}\ninput-id=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-id",
+              "text": "undefined"
+            },
+            ")}\ninput-tab-index=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-tab-index",
+              "text": "undefined"
+            },
+            ")}\n.items=${",
+            {
+              "kind": "code",
+              "arg": "items",
+              "text": "[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]"
+            },
+            "}\nlabel=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Autocomplete with custom icon'"
+            },
+            ")}\n?leave-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "leave-menu-open",
+              "text": "false"
+            },
+            "}\nmin-chars=${",
+            {
+              "kind": "code",
+              "arg": "min-chars",
+              "text": "0"
+            },
+            "}\nmin-input-width=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "min-input-width",
+              "text": "15"
+            },
+            ")}\n?multi-select=${false}\nname=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "undefined"
+            },
+            ")}\n.noResults=${",
+            {
+              "kind": "code",
+              "arg": "no-results",
+              "text": "{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }"
+            },
+            "}\nplaceholder=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "'Search fruits...'"
+            },
+            ")}\n?read-only=${",
+            {
+              "kind": "code",
+              "arg": "read-only",
+              "text": "undefined"
+            },
+            "}\n?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "undefined"
+            },
+            "}\n?show-menu-on-focus=${",
+            {
+              "kind": "code",
+              "arg": "show-menu-on-focus",
+              "text": "false"
+            },
+            "}\n?show-spinner=${",
+            {
+              "kind": "code",
+              "arg": "show-spinner",
+              "text": "false"
+            },
+            "}\nsize=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\nvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n>\n<modus-wc-icon slot=\"custom-icon\" name=\"heart\" size=\"sm\"></modus-wc-icon>\n</modus-wc-autocomplete>\n<script>\n// Add Autocomplete items\n${Items}\n// Adding this block to show how to set items via JS\n// const autocomplete = document.querySelector('modus-wc-autocomplete');\n// autocomplete.items = autocompleteItems;\n</script>\n`"
+          ]
+        },
+        "components-forms-autocomplete--with-feedback": {
+          "id": "components-forms-autocomplete--with-feedback",
+          "name": "With Feedback",
+          "snippet": "\n<modus-wc-autocomplete\n  label=\"With Feedback\"\n  required\n></modus-wc-autocomplete>\n\n<script>\n  const autocomplete = document.querySelector('modus-wc-autocomplete');\n  autocomplete.feedback = {\n    level: 'error',\n    message: 'This field is required'\n  };\n  autocomplete.items = autocompleteItems;\n</script>\n        "
+        },
+        "components-forms-autocomplete--with-tooltips": {
+          "id": "components-forms-autocomplete--with-tooltips",
+          "name": "With Tooltips",
+          "snippet": "\n        <script>\nconst tooltipItems = [\n  {\n    label: 'Apple',\n    value: 'apple',\n    tooltipContent: 'A crisp and sweet fruit',\n    tooltipPosition: 'top',\n    visibleInMenu: true,\n    focused: false,\n  },\n  {\n    label: 'Banana',\n    value: 'banana',\n    tooltipContent: 'A tropical yellow fruit',\n    tooltipPosition: 'right',\n    visibleInMenu: true,\n    focused: false,\n  },\n  {\n    label: 'Cherry',\n    value: 'cherry',\n    tooltipContent: 'Small red stone fruit',\n    tooltipPosition: 'bottom',\n    visibleInMenu: true,\n    focused: false,\n  },\n  {\n    label: 'Grape',\n    value: 'grape',\n    tooltipContent: 'Small juicy fruit that grows in clusters',\n    tooltipPosition: 'left',\n    visibleInMenu: true,\n    focused: false,\n  },\n  {\n    label: 'Orange',\n    value: 'orange',\n    tooltipContent: 'Citrus fruit with a bright color',\n    tooltipPosition: 'top',\n    visibleInMenu: true,\n    focused: false,\n  },\n];\n</script>\n<modus-wc-autocomplete\n  label=\"Fruits with tooltips\"\n  leave-menu-open=\"true\"\n  placeholder=\"Search fruits\"\n  min-chars=\"0\"\n></modus-wc-autocomplete>\n\n <script>\n// const autocomplete = document.querySelector('modus-wc-autocomplete');\n// autocomplete.items = tooltipItems;\n</script>\n"
+        },
+        "components-forms-autocomplete--multi-select": {
+          "id": "components-forms-autocomplete--multi-select",
+          "name": "Multi Select",
+          "snippet": "<modus-wc-autocomplete\n  bordered\n  debounce-ms=\"300\"\n  items=\"[{&quot;label&quot;:&quot;Apple&quot;,&quot;value&quot;:&quot;apple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Banana&quot;,&quot;value&quot;:&quot;banana&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Blueberry&quot;,&quot;value&quot;:&quot;blueberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Cherry&quot;,&quot;value&quot;:&quot;cherry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Grape&quot;,&quot;value&quot;:&quot;grape&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Lemon&quot;,&quot;value&quot;:&quot;lemon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Orange&quot;,&quot;value&quot;:&quot;orange&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Peach&quot;,&quot;value&quot;:&quot;peach&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pear&quot;,&quot;value&quot;:&quot;pear&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Strawberry&quot;,&quot;value&quot;:&quot;strawberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Watermelon&quot;,&quot;value&quot;:&quot;watermelon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pineapple&quot;,&quot;value&quot;:&quot;pineapple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Kiwi&quot;,&quot;value&quot;:&quot;kiwi&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Mango&quot;,&quot;value&quot;:&quot;mango&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Papaya&quot;,&quot;value&quot;:&quot;papaya&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Plum&quot;,&quot;value&quot;:&quot;plum&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Raspberry&quot;,&quot;value&quot;:&quot;raspberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Tangerine&quot;,&quot;value&quot;:&quot;tangerine&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false}]\"\n  label=\"Label\"\n  max-chips=\"4\"\n  min-chars=\"0\"\n  min-input-width=\"15\"\n  no-results=\"{&quot;ariaLabel&quot;:&quot;No results found&quot;,&quot;label&quot;:&quot;No results found&quot;,&quot;subLabel&quot;:&quot;Check spelling or try a different keyword&quot;}\"\n  size=\"md\"\n  value=\"\"\n></modus-wc-autocomplete>",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "el",
+              "text": ""
+            },
+            "<modus-wc-autocomplete",
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "mode": "field",
+              "text": "\n  bordered",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "debounce-ms",
+              "mode": "render",
+              "text": "\n  debounce-ms=\"300\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "mode": "field",
+              "text": "\n  items=\"[{&quot;label&quot;:&quot;Apple&quot;,&quot;value&quot;:&quot;apple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Banana&quot;,&quot;value&quot;:&quot;banana&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Blueberry&quot;,&quot;value&quot;:&quot;blueberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Cherry&quot;,&quot;value&quot;:&quot;cherry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Grape&quot;,&quot;value&quot;:&quot;grape&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Lemon&quot;,&quot;value&quot;:&quot;lemon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Orange&quot;,&quot;value&quot;:&quot;orange&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Peach&quot;,&quot;value&quot;:&quot;peach&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pear&quot;,&quot;value&quot;:&quot;pear&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Strawberry&quot;,&quot;value&quot;:&quot;strawberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Watermelon&quot;,&quot;value&quot;:&quot;watermelon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pineapple&quot;,&quot;value&quot;:&quot;pineapple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Kiwi&quot;,&quot;value&quot;:&quot;kiwi&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Mango&quot;,&quot;value&quot;:&quot;mango&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Papaya&quot;,&quot;value&quot;:&quot;papaya&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Plum&quot;,&quot;value&quot;:&quot;plum&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Raspberry&quot;,&quot;value&quot;:&quot;raspberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Tangerine&quot;,&quot;value&quot;:&quot;tangerine&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false}]\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "\n  label=\"Label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max-chips",
+              "mode": "render",
+              "text": "\n  max-chips=\"4\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min-chars",
+              "mode": "render",
+              "text": "\n  min-chars=\"0\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min-input-width",
+              "mode": "render",
+              "text": "\n  min-input-width=\"15\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "no-results",
+              "mode": "render",
+              "text": "\n  no-results=\"{&quot;ariaLabel&quot;:&quot;No results found&quot;,&quot;label&quot;:&quot;No results found&quot;,&quot;subLabel&quot;:&quot;Check spelling or try a different keyword&quot;}\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "mode": "field",
+              "text": "\n  value=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "include-clear",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "include-search",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "leave-menu-open",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "multi-select",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "show-menu-on-focus",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "show-spinner",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "auto-complete",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-blur",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-class",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-input-change",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-item-select",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-key-down",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "feedback",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "input-id",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "input-tab-index",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "read-only",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n></modus-wc-autocomplete>"
+          ],
+          "warning": "Incomplete snippet: `(args) => { // Ensure args.items is initialized if (!args.items) { args.items = [...items]; } // If multi-select, set selected state for some items args.items = args.items.map((item) => { if (item.value === 'apple' || item.value === 'banana') { return { ...item, selected: true }; } return item; }); // prettier-ignore return html` <style> div[id^='story--components-forms-autocomplete--multi-select'] { height: 400px; } .modus-wc-autocomplete-multi-select { width: 480px !important; } </style> <modus-wc-autocomplete ?bordered=${args.bordered} custom-class=${ifDefined(args['custom-class'])} debounce-ms=${ifDefined(args['debounce-ms'])} ?disabled=${args.disabled} ?include-clear=${args['include-clear']} ?include-search=${args['include-search']} id=\"fruit-autocomplete\" input-id=${ifDefined(args['input-id'])} input-tab-index=${ifDefined(args['input-tab-index'])} .items=${args.items} label=${ifDefined(args.label)} ?leave-menu-open=${args['leave-menu-open']} max-chips=${args['max-chips'] ?? 4} min-chars=${args['min-chars']} min-input-width=${ifDefined(args['min-input-width'])} ?multi-select=${true} name=${ifDefined(args.name)} .noResults=${args['no-results']} placeholder=${ifDefined(args.placeholder)} ?read-only=${args['read-only']} ?required=${args.required} ?show-menu-on-focus=${args['show-menu-on-focus']} size=${ifDefined(args.size)} value=${args.value} ></modus-wc-autocomplete> <script> //Commenting out the scripts to avoid duplicate declaration in storybook code // Add Autocomplete items ${Items} // // If multi-select, set selected state for some items // const itemsWithSelection = autocompleteItems.map((item) => { //   if (item.value === 'apple' || item.value === 'banana') { //     return { ...item, selected: true }; //   } //   return item; // }); //  // Adding this block to show how to set items and pre-selected values via JS // const autocomplete = document.getElementById('fruit-autocomplete'); // if (autocomplete) { //   autocomplete.items = itemsWithSelection; // } </script> `; }` could not be resolved statically."
+        },
+        "components-forms-autocomplete--with-spinner": {
+          "id": "components-forms-autocomplete--with-spinner",
+          "name": "With Spinner",
+          "snippet": "const WithSpinner = () => {\n  let debounceTimer: number;\n\n  const handleInputChange = (e: CustomEvent<Event>) => {\n    if (!e.detail?.target) return;\n\n    const autocomplete = (e.target as HTMLInputElement).closest(\n      'modus-wc-autocomplete'\n    ) as Element & {\n      items: IAutocompleteItem[];\n      showSpinner: boolean;\n      value: string;\n    };\n\n    if (autocomplete) {\n      const input = e.detail.target as HTMLInputElement;\n      const searchText = input.value.toLowerCase();\n\n      // Clear previous timeout to avoid multiple API calls\n      if (debounceTimer) {\n        window.clearTimeout(debounceTimer);\n      }\n\n      // Show spinner immediately and update input value\n      autocomplete.showSpinner = true;\n\n      // Simulate an API call with a 2-second delay\n      debounceTimer = window.setTimeout(() => {\n        // Filter the master list of items to get the new results\n        const filteredItems = items.filter((item) =>\n          item.label.toLowerCase().includes(searchText)\n        );\n\n        // Update the component with the new filtered list and hide the spinner\n        autocomplete.items = filteredItems;\n        autocomplete.showSpinner = false;\n      }, 2000);\n    }\n  };\n  // prettier-ignore\n  return html`\n    <style>\n      div[id^='story--components-forms-autocomplete--with-spinner'] {\n        height: 400px;\n      }\n    </style>\n    <modus-wc-autocomplete\n      ?bordered=${true}\n      custom-class=${ifDefined(undefined)}\n      debounce-ms=${ifDefined(300)}\n      ?disabled=${false}\n      input-id=${ifDefined(undefined)}\n      input-tab-index=${ifDefined(undefined)}\n      .items=${[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]}\n      label=${ifDefined('Label')}\n      ?leave-menu-open=${false}\n      min-chars=${0}\n      ?multi-select=${false}\n      name=${ifDefined(undefined)}\n      placeholder=${ifDefined(undefined)}\n      ?read-only=${undefined}\n      ?required=${undefined}\n      ?show-menu-on-focus=${false}\n      ?show-spinner=${false}\n      size=${ifDefined('md')}\n      value=${''}\n      @inputChange=${handleInputChange}\n    ></modus-wc-autocomplete>\n    <script>\n      //Commenting out the scripts to avoid duplicate declaration in storybook code\n      // Add Autocomplete items\n      ${Items}\n      // // Adding this block to show how to set items via JS\n      // const autocomplete = document.querySelector('modus-wc-autocomplete');\n      // autocomplete.items = autocompleteItems;\n      // autocomplete.showSpinner = true;\n\n      // // Debounce timer id\n      // let debounceTimer;\n\n      // // Input change handler for the component's custom event\n      // const handleInputChange = (e) => {\n      //   // Stencil event detail wraps the native event; guard against missing target\n      //   if (!e.detail?.target) return;\n      //   const comp = e.target.closest('modus-wc-autocomplete');\n      //   if (!comp) return;\n\n      //   const inputEl = e.detail.target; //op native input element\n      //   const query = (inputEl.value || '').toLowerCase();\n\n      //   // Clear pending debounce\n      //   if (debounceTimer) {\n      //     clearTimeout(debounceTimer);\n      //   }\n\n      //   // If query empty restore full list immediately and stop spinner\n      //   if (query === '') {\n      //     comp.items = [...autocompleteItems];\n      //     comp.showSpinner = false;\n      //     return;\n      //   }\n\n      //   // Start spinner\n      //   comp.showSpinner = true;\n\n      //   // Simulated async fetch (2s)\n      //   debounceTimer = setTimeout(() => {\n      //     // Filter original dataset (do NOT mutate source array)\n      //     const filtered = autocompleteItems.filter((item) =>\n      //       item.label.toLowerCase().includes(query)\n      //     );\n      //     // Apply results\n      //     comp.items = filtered;\n      //     comp.showSpinner = false;\n      //   }, 2000);\n      // };\n\n      // // Attach listener once (avoid duplicates if script re-executes)\n      // if (autocomplete) {\n      //   autocomplete.removeEventListener('inputChange', handleInputChange);\n      //   autocomplete.addEventListener('inputChange', handleInputChange);\n      // }\n\n    </script>\n  `;\n};",
+          "template": [
+            "const WithSpinner = () => {\n  let debounceTimer: number;\n\n  const handleInputChange = (e: CustomEvent<Event>) => {\n    if (!e.detail?.target) return;\n\n    const autocomplete = (e.target as HTMLInputElement).closest(\n      'modus-wc-autocomplete'\n    ) as Element & {\n      items: IAutocompleteItem[];\n      showSpinner: boolean;\n      value: string;\n    };\n\n    if (autocomplete) {\n      const input = e.detail.target as HTMLInputElement;\n      const searchText = input.value.toLowerCase();\n\n      // Clear previous timeout to avoid multiple API calls\n      if (debounceTimer) {\n        window.clearTimeout(debounceTimer);\n      }\n\n      // Show spinner immediately and update input value\n      autocomplete.showSpinner = true;\n\n      // Simulate an API call with a 2-second delay\n      debounceTimer = window.setTimeout(() => {\n        // Filter the master list of items to get the new results\n        const filteredItems = items.filter((item) =>\n          item.label.toLowerCase().includes(searchText)\n        );\n\n        // Update the component with the new filtered list and hide the spinner\n        autocomplete.items = filteredItems;\n        autocomplete.showSpinner = false;\n      }, 2000);\n    }\n  };\n  // prettier-ignore\n  return html`\n    <style>\n      div[id^='story--components-forms-autocomplete--with-spinner'] {\n        height: 400px;\n      }\n    </style>\n    <modus-wc-autocomplete\n      ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "true"
+            },
+            "}\n      custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n      debounce-ms=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "debounce-ms",
+              "text": "300"
+            },
+            ")}\n      ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n      input-id=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-id",
+              "text": "undefined"
+            },
+            ")}\n      input-tab-index=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-tab-index",
+              "text": "undefined"
+            },
+            ")}\n      .items=${",
+            {
+              "kind": "code",
+              "arg": "items",
+              "text": "[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]"
+            },
+            "}\n      label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Label'"
+            },
+            ")}\n      ?leave-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "leave-menu-open",
+              "text": "false"
+            },
+            "}\n      min-chars=${",
+            {
+              "kind": "code",
+              "arg": "min-chars",
+              "text": "0"
+            },
+            "}\n      ?multi-select=${false}\n      name=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "undefined"
+            },
+            ")}\n      placeholder=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            ")}\n      ?read-only=${",
+            {
+              "kind": "code",
+              "arg": "read-only",
+              "text": "undefined"
+            },
+            "}\n      ?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "undefined"
+            },
+            "}\n      ?show-menu-on-focus=${",
+            {
+              "kind": "code",
+              "arg": "show-menu-on-focus",
+              "text": "false"
+            },
+            "}\n      ?show-spinner=${",
+            {
+              "kind": "code",
+              "arg": "show-spinner",
+              "text": "false"
+            },
+            "}\n      size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\n      value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n      @inputChange=${handleInputChange}\n    ></modus-wc-autocomplete>\n    <script>\n      //Commenting out the scripts to avoid duplicate declaration in storybook code\n      // Add Autocomplete items\n      ${Items}\n      // // Adding this block to show how to set items via JS\n      // const autocomplete = document.querySelector('modus-wc-autocomplete');\n      // autocomplete.items = autocompleteItems;\n      // autocomplete.showSpinner = true;\n\n      // // Debounce timer id\n      // let debounceTimer;\n\n      // // Input change handler for the component's custom event\n      // const handleInputChange = (e) => {\n      //   // Stencil event detail wraps the native event; guard against missing target\n      //   if (!e.detail?.target) return;\n      //   const comp = e.target.closest('modus-wc-autocomplete');\n      //   if (!comp) return;\n\n      //   const inputEl = e.detail.target; //op native input element\n      //   const query = (inputEl.value || '').toLowerCase();\n\n      //   // Clear pending debounce\n      //   if (debounceTimer) {\n      //     clearTimeout(debounceTimer);\n      //   }\n\n      //   // If query empty restore full list immediately and stop spinner\n      //   if (query === '') {\n      //     comp.items = [...autocompleteItems];\n      //     comp.showSpinner = false;\n      //     return;\n      //   }\n\n      //   // Start spinner\n      //   comp.showSpinner = true;\n\n      //   // Simulated async fetch (2s)\n      //   debounceTimer = setTimeout(() => {\n      //     // Filter original dataset (do NOT mutate source array)\n      //     const filtered = autocompleteItems.filter((item) =>\n      //       item.label.toLowerCase().includes(query)\n      //     );\n      //     // Apply results\n      //     comp.items = filtered;\n      //     comp.showSpinner = false;\n      //   }, 2000);\n      // };\n\n      // // Attach listener once (avoid duplicates if script re-executes)\n      // if (autocomplete) {\n      //   autocomplete.removeEventListener('inputChange', handleInputChange);\n      //   autocomplete.addEventListener('inputChange', handleInputChange);\n      // }\n\n    </script>\n  `;\n};"
+          ]
+        },
+        "components-forms-autocomplete--custom-menu-items": {
+          "id": "components-forms-autocomplete--custom-menu-items",
+          "name": "Custom Menu Items",
+          "snippet": "<modus-wc-autocomplete\n  bordered\n  debounce-ms=\"300\"\n  items=\"[{&quot;label&quot;:&quot;Apple&quot;,&quot;value&quot;:&quot;apple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Banana&quot;,&quot;value&quot;:&quot;banana&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Blueberry&quot;,&quot;value&quot;:&quot;blueberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Cherry&quot;,&quot;value&quot;:&quot;cherry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Grape&quot;,&quot;value&quot;:&quot;grape&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Lemon&quot;,&quot;value&quot;:&quot;lemon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Orange&quot;,&quot;value&quot;:&quot;orange&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Peach&quot;,&quot;value&quot;:&quot;peach&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pear&quot;,&quot;value&quot;:&quot;pear&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Strawberry&quot;,&quot;value&quot;:&quot;strawberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Watermelon&quot;,&quot;value&quot;:&quot;watermelon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pineapple&quot;,&quot;value&quot;:&quot;pineapple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Kiwi&quot;,&quot;value&quot;:&quot;kiwi&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Mango&quot;,&quot;value&quot;:&quot;mango&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Papaya&quot;,&quot;value&quot;:&quot;papaya&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Plum&quot;,&quot;value&quot;:&quot;plum&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Raspberry&quot;,&quot;value&quot;:&quot;raspberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Tangerine&quot;,&quot;value&quot;:&quot;tangerine&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false}]\"\n  label=\"Label\"\n  max-chips=\"4\"\n  min-chars=\"0\"\n  min-input-width=\"15\"\n  no-results=\"{&quot;ariaLabel&quot;:&quot;No results found&quot;,&quot;label&quot;:&quot;No results found&quot;,&quot;subLabel&quot;:&quot;Check spelling or try a different keyword&quot;}\"\n  size=\"md\"\n  value=\"\"\n></modus-wc-autocomplete>",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "el",
+              "text": ""
+            },
+            "<modus-wc-autocomplete",
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "mode": "field",
+              "text": "\n  bordered",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "debounce-ms",
+              "mode": "render",
+              "text": "\n  debounce-ms=\"300\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "mode": "field",
+              "text": "\n  items=\"[{&quot;label&quot;:&quot;Apple&quot;,&quot;value&quot;:&quot;apple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Banana&quot;,&quot;value&quot;:&quot;banana&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Blueberry&quot;,&quot;value&quot;:&quot;blueberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Cherry&quot;,&quot;value&quot;:&quot;cherry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Grape&quot;,&quot;value&quot;:&quot;grape&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Lemon&quot;,&quot;value&quot;:&quot;lemon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Orange&quot;,&quot;value&quot;:&quot;orange&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Peach&quot;,&quot;value&quot;:&quot;peach&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pear&quot;,&quot;value&quot;:&quot;pear&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Strawberry&quot;,&quot;value&quot;:&quot;strawberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Watermelon&quot;,&quot;value&quot;:&quot;watermelon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pineapple&quot;,&quot;value&quot;:&quot;pineapple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Kiwi&quot;,&quot;value&quot;:&quot;kiwi&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Mango&quot;,&quot;value&quot;:&quot;mango&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Papaya&quot;,&quot;value&quot;:&quot;papaya&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Plum&quot;,&quot;value&quot;:&quot;plum&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Raspberry&quot;,&quot;value&quot;:&quot;raspberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Tangerine&quot;,&quot;value&quot;:&quot;tangerine&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false}]\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "\n  label=\"Label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max-chips",
+              "mode": "render",
+              "text": "\n  max-chips=\"4\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min-chars",
+              "mode": "render",
+              "text": "\n  min-chars=\"0\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min-input-width",
+              "mode": "render",
+              "text": "\n  min-input-width=\"15\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "no-results",
+              "mode": "render",
+              "text": "\n  no-results=\"{&quot;ariaLabel&quot;:&quot;No results found&quot;,&quot;label&quot;:&quot;No results found&quot;,&quot;subLabel&quot;:&quot;Check spelling or try a different keyword&quot;}\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "mode": "field",
+              "text": "\n  value=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "include-clear",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "include-search",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "leave-menu-open",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "multi-select",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "show-menu-on-focus",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "show-spinner",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "auto-complete",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-blur",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-class",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-input-change",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-item-select",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-key-down",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "feedback",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "input-id",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "input-tab-index",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "read-only",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n></modus-wc-autocomplete>"
+          ],
+          "warning": "Incomplete snippet: `(args) => { const originalNoResults = args['no-results']; if (args['leave-menu-open'] == true) { args['no-results'] = { ariaLabel: '', label: '', subLabel: '', }; } const getVisibleItems = (autocomplete: Element): HTMLElement[] => { const menuItems = autocomplete.querySelectorAll( 'modus-wc-menu-item:not([disabled])' ); return Array.from(menuItems).filter( (item: Element): item is HTMLElement => { const style = window.getComputedStyle(item); return style.display !== 'none' && !item.classList.contains('hidden'); } ); }; const handleCustomKeyDown = (e: KeyboardEvent) => { const autocomplete = (e.target as HTMLInputElement).closest( 'modus-wc-autocomplete' ) as Element & { openMenu: () => Promise<void>; closeMenu: () => Promise<void>; readOnly?: boolean; disabled?: boolean; }; if (!autocomplete) return; // Don't process keyboard events when disabled or readOnly if (autocomplete.disabled || autocomplete.readOnly) return; const visibleItems = getVisibleItems(autocomplete); // Get all button elements within visible menu items const buttons = visibleItems .map((item) => item.querySelector('button')) .filter(Boolean) as HTMLButtonElement[]; const currentFocusedButton = document.activeElement as HTMLButtonElement; const currentIndex = buttons.indexOf(currentFocusedButton); switch (e.key) { case 'ArrowDown': { e.preventDefault(); // Open menu when arrow key is pressed void autocomplete.openMenu(); let nextIndex = currentIndex + 1; // Stop at the last item instead of wrapping if (nextIndex >= buttons.length) return; if (nextIndex < 0) nextIndex = 0; buttons[nextIndex]?.focus(); break; } case 'ArrowUp': { e.preventDefault(); // Open menu when arrow key is pressed void autocomplete.openMenu(); let prevIndex = currentIndex - 1; // Stop at the first item instead of wrapping if (prevIndex < 0) return; buttons[prevIndex]?.focus(); break; } case 'Enter': { e.preventDefault(); // If a button is focused, click it if (buttons.includes(currentFocusedButton)) { currentFocusedButton.click(); } const input = autocomplete.querySelector('input'); input?.focus(); break; } case 'Escape': { e.preventDefault(); void autocomplete.closeMenu(); // Return focus to input const input = autocomplete.querySelector('input'); input?.focus(); break; } } }; const handleInputChange = (e: CustomEvent<Event>) => { if (!e.detail?.target) return; const autocomplete = (e.target as HTMLInputElement).closest( 'modus-wc-autocomplete' ) as Element & { noResults: IAutocompleteNoResults }; if (autocomplete) { const searchText = ( e.detail.target as HTMLInputElement ).value.toLowerCase(); const menuItems = autocomplete?.querySelectorAll('modus-wc-menu-item'); // Clear selected state when input is empty if (searchText === '') { menuItems?.forEach((item) => { item.removeAttribute('selected'); }); } let hiddenCount = 0; Array.from(menuItems ?? []).forEach((menuItem) => { const label = menuItem.getAttribute('label')?.toLowerCase() || ''; if (!label.includes(searchText)) { menuItem.classList.add('hidden'); hiddenCount++; } else { menuItem.classList.remove('hidden'); } }); // Show no results if all items are hidden autocomplete.noResults = hiddenCount === menuItems?.length ? originalNoResults : { ariaLabel: '', label: '', subLabel: '' }; // Show/hide the no results element const noResultsElement = autocomplete.querySelector( '.no-results-item' ) as HTMLElement; if (noResultsElement) { if (hiddenCount === menuItems?.length) { noResultsElement.classList.add('visible'); } else { noResultsElement.classList.remove('visible'); } } } }; const handleItemSelect = (e: CustomEvent<{ value: string }>) => { const autocomplete = (e.target as HTMLInputElement).closest( 'modus-wc-autocomplete' ) as HTMLElement & { value: string; closeMenu: () => Promise<void> }; if (autocomplete) { const selectedValue = e.detail.value; autocomplete.value = selectedValue; // Update selected state on menu items const menuItems = autocomplete.querySelectorAll('modus-wc-menu-item'); menuItems.forEach((item) => { if (item.getAttribute('value') === selectedValue) { item.setAttribute('selected', 'true'); } else { item.removeAttribute('selected'); } }); // Close menu after selection unless leaveMenuOpen is true if (!args['leave-menu-open']) { void autocomplete.closeMenu(); } } }; // prettier-ignore return html` <style> div[id^='story--components-forms-autocomplete--custom-menu-items'] { height: 400px; } .modus-wc-autocomplete { width: 480px !important; } .custom-menu-content { display: flex; align-items: center; gap: 12px; width: 100%; } .content-wrapper { flex: 1; } .title { font-weight: 500; } .subtitle { font-size: 0.875rem; color: #666; } modus-wc-menu-item.hidden { display: none; } .no-results-item { display: none; padding: 16px; text-align: center; } .no-results-item.visible { display: block; } .no-results-header { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; } .no-results-title { font-weight: bold; } .no-results-header modus-wc-icon { color: var(--modus-wc-color-gray-6); } </style> <modus-wc-autocomplete ?bordered=${args.bordered} custom-class=${ifDefined(args['custom-class'])} debounce-ms=${ifDefined(args['debounce-ms'])} ?disabled=${args.disabled} id=\"custom-autocomplete\" input-id=${ifDefined(args['input-id'])} input-tab-index=${ifDefined(args['input-tab-index'])} label=${ifDefined(args.label)} ?leave-menu-open=${args['leave-menu-open']} min-chars=${args['min-chars']} ?multi-select=${false} name=${ifDefined(args.name)} .noResults=${args['no-results']} placeholder=${ifDefined(args.placeholder)} ?read-only=${args['read-only']} ?required=${args.required} ?show-menu-on-focus=${args['show-menu-on-focus']} size=${ifDefined(args.size)} ?show-spinner=${args['show-spinner']} value=${args.value} .customKeyDown=${handleCustomKeyDown} @inputChange=${handleInputChange} ?include-search=${true} > <div slot=\"menu-items\"> <modus-wc-menu-item label=\"John Doe\" sub-label=\"john.doe@example.com\" value=\"John Doe\" @itemSelect=${handleItemSelect} > <div slot=\"start-icon\"> <modus-wc-avatar aria-label=\"Avatar\" size=\"sm\" img-src=\"https://i.pinimg.com/474x/73/54/79/7354794bf3873c3ef2666f778da4bcac.jpg\" shape=\"circle\"></modus-wc-avatar> </div> </modus-wc-menu-item> <modus-wc-menu-item label=\"Jane Smith\" sub-label=\"jane.smith@example.com\" value=\"Jane Smith\" @itemSelect=${handleItemSelect} > <div slot=\"start-icon\"> <modus-wc-avatar aria-label=\"Avatar\" size=\"sm\" img-src=\"https://i.pinimg.com/474x/73/54/79/7354794bf3873c3ef2666f778da4bcac.jpg\" shape=\"circle\"></modus-wc-avatar> </div> </modus-wc-menu-item> <modus-wc-menu-item label=\"Bob Johnson\" sub-label=\"bob.johnson@example.com\" value=\"Bob Johnson\" @itemSelect=${handleItemSelect} > <div slot=\"start-icon\"> <modus-wc-avatar aria-label=\"Avatar\" size=\"sm\" img-src=\"https://i.pinimg.com/474x/73/54/79/7354794bf3873c3ef2666f778da4bcac.jpg\" shape=\"circle\"></modus-wc-avatar> </div> </modus-wc-menu-item> <modus-wc-menu-item label=\"Alice Williams\" sub-label=\"alice.williams@example.com\" value=\"Alice Williams\" @itemSelect=${handleItemSelect} > <div slot=\"start-icon\"> <modus-wc-avatar aria-label=\"Avatar\" size=\"sm\" alt=\"Example avatar\" img-src=\"https://i.pinimg.com/474x/73/54/79/7354794bf3873c3ef2666f778da4bcac.jpg\" shape=\"circle\"></modus-wc-avatar> </div> </modus-wc-menu-item> <li class=\"no-results-item\"> <div class=\"no-results-header\"> <modus-wc-icon name=\"search\" size=\"lg\"></modus-wc-icon> <div class=\"no-results-title\">No results found</div> </div> </li> </div> </modus-wc-autocomplete> <script> // // Get the autocomplete element // const autocomplete = document.getElementById('custom-autocomplete'); // const getVisibleItems = (autocompleteElement) => { //   const menuItems = autocompleteElement.querySelectorAll( //     'modus-wc-menu-item:not([disabled])' //   ); //   return Array.from(menuItems).filter((item) => { //     const style = window.getComputedStyle(item); //     return ( //       style.display !== 'none' && !item.classList.contains('hidden') //     ); //   }); // }; // const handleCustomKeyDown = (e) => { //   const autocompleteElement = e.target.closest('modus-wc-autocomplete'); //   if (!autocompleteElement) return; //   // Don't process keyboard events when disabled or readOnly //   if (autocompleteElement.disabled || autocompleteElement.readOnly) //     return; //   const visibleItems = getVisibleItems(autocompleteElement); //   // Get all button elements within visible menu items //   const buttons = visibleItems //     .map((item) => item.querySelector('button')) //     .filter(Boolean); //   const currentFocusedButton = document.activeElement; //   const currentIndex = buttons.indexOf(currentFocusedButton); //   switch (e.key) { //     case 'ArrowDown': { //       e.preventDefault(); //       // Open menu when arrow key is pressed //       autocompleteElement.openMenu(); //       let nextIndex = currentIndex + 1; //       // Stop at the last item instead of wrapping //       if (nextIndex >= buttons.length) return; //       if (nextIndex < 0) nextIndex = 0; //       buttons[nextIndex]?.focus(); //       break; //     } //     case 'ArrowUp': { //       e.preventDefault(); //       // Open menu when arrow key is pressed //       autocompleteElement.openMenu(); //       let prevIndex = currentIndex - 1; //       // Stop at the first item instead of wrapping //       if (prevIndex < 0) return; //       buttons[prevIndex]?.focus(); //       break; //     } //     case 'Enter': { //       e.preventDefault(); //       // If a button is focused, click it //       if (buttons.includes(currentFocusedButton)) { //         currentFocusedButton.click(); //       } //       break; //     } //     case 'Escape': { //       e.preventDefault(); //       autocompleteElement.closeMenu(); //       // Return focus to input //       const input = autocompleteElement.querySelector('input'); //       input?.focus(); //       break; //     } //   } // }; // const handleInputChange = (e) => { //   if (!e.detail?.target) return; //   const autocompleteElement = e.target.closest('modus-wc-autocomplete'); //   if (autocompleteElement) { //     const searchText = e.detail.target.value.toLowerCase(); //     const menuItems = //       autocompleteElement.querySelectorAll('modus-wc-menu-item'); //     // Clear selected state when input is empty //     if (searchText === '') { //       menuItems?.forEach((item) => { //         item.removeAttribute('selected'); //       }); //     } //     let hiddenCount = 0; //     Array.from(menuItems ?? []).forEach((menuItem) => { //       const label = menuItem.getAttribute('label')?.toLowerCase() || ''; //       if (!label.includes(searchText)) { //         menuItem.classList.add('hidden'); //         hiddenCount++; //       } else { //         menuItem.classList.remove('hidden'); //       } //     }); //     // Show/hide the no results element //     const noResultsElement = //       autocompleteElement.querySelector('.no-results-item'); //     if (noResultsElement) { //       if (hiddenCount === menuItems?.length) { //         noResultsElement.classList.add('visible'); //       } else { //         noResultsElement.classList.remove('visible'); //       } //     } //   } // }; // const handleItemSelect = (e) => { //   const autocompleteElement = e.target.closest('modus-wc-autocomplete'); //   if (autocompleteElement) { //     const selectedValue = e.detail.value; //     autocompleteElement.value = selectedValue; //     // Update selected state on menu items //     const menuItems = //       autocompleteElement.querySelectorAll('modus-wc-menu-item'); //     menuItems.forEach((item) => { //       if (item.getAttribute('value') === selectedValue) { //         item.setAttribute('selected', 'true'); //       } else { //         item.removeAttribute('selected'); //       } //     }); //     // Close menu after selection //     autocompleteElement.closeMenu(); //   } // }; // // Attach event listeners to the autocomplete component // if (autocomplete) { //   autocomplete.addEventListener('keydown', handleCustomKeyDown); //   autocomplete.addEventListener('inputChange', handleInputChange); //   autocomplete.addEventListener('itemSelect', handleItemSelect); // } </script> `; }` could not be resolved statically."
+        },
+        "components-forms-autocomplete--custom-event-handlers": {
+          "id": "components-forms-autocomplete--custom-event-handlers",
+          "name": "Custom Event Handlers",
+          "snippet": "<modus-wc-autocomplete\n  bordered\n  debounce-ms=\"0\"\n  include-clear\n  include-search\n  items=\"[{&quot;label&quot;:&quot;Apple&quot;,&quot;value&quot;:&quot;apple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Banana&quot;,&quot;value&quot;:&quot;banana&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Blueberry&quot;,&quot;value&quot;:&quot;blueberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Cherry&quot;,&quot;value&quot;:&quot;cherry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Grape&quot;,&quot;value&quot;:&quot;grape&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Lemon&quot;,&quot;value&quot;:&quot;lemon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Orange&quot;,&quot;value&quot;:&quot;orange&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Peach&quot;,&quot;value&quot;:&quot;peach&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pear&quot;,&quot;value&quot;:&quot;pear&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Strawberry&quot;,&quot;value&quot;:&quot;strawberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Watermelon&quot;,&quot;value&quot;:&quot;watermelon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pineapple&quot;,&quot;value&quot;:&quot;pineapple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Kiwi&quot;,&quot;value&quot;:&quot;kiwi&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Mango&quot;,&quot;value&quot;:&quot;mango&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Papaya&quot;,&quot;value&quot;:&quot;papaya&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Plum&quot;,&quot;value&quot;:&quot;plum&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Raspberry&quot;,&quot;value&quot;:&quot;raspberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Tangerine&quot;,&quot;value&quot;:&quot;tangerine&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false}]\"\n  label=\"Label\"\n  max-chips=\"4\"\n  min-chars=\"0\"\n  min-input-width=\"15\"\n  show-menu-on-focus\n  no-results=\"{&quot;label&quot;:&quot;No fruits found&quot;,&quot;subLabel&quot;:&quot;Try different characters&quot;}\"\n  size=\"md\"\n  value=\"\"\n  placeholder=\"Search fruits...\"\n  input-id=\"custom-handlers-input\"\n></modus-wc-autocomplete>",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "el",
+              "text": ""
+            },
+            "<modus-wc-autocomplete",
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "mode": "field",
+              "text": "\n  bordered",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "debounce-ms",
+              "mode": "render",
+              "text": "\n  debounce-ms=\"0\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "include-clear",
+              "mode": "render",
+              "text": "\n  include-clear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "include-search",
+              "mode": "render",
+              "text": "\n  include-search",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "mode": "field",
+              "text": "\n  items=\"[{&quot;label&quot;:&quot;Apple&quot;,&quot;value&quot;:&quot;apple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Banana&quot;,&quot;value&quot;:&quot;banana&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Blueberry&quot;,&quot;value&quot;:&quot;blueberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Cherry&quot;,&quot;value&quot;:&quot;cherry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Grape&quot;,&quot;value&quot;:&quot;grape&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Lemon&quot;,&quot;value&quot;:&quot;lemon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Orange&quot;,&quot;value&quot;:&quot;orange&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Peach&quot;,&quot;value&quot;:&quot;peach&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pear&quot;,&quot;value&quot;:&quot;pear&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Strawberry&quot;,&quot;value&quot;:&quot;strawberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Watermelon&quot;,&quot;value&quot;:&quot;watermelon&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;disabled&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Pineapple&quot;,&quot;value&quot;:&quot;pineapple&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Kiwi&quot;,&quot;value&quot;:&quot;kiwi&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Mango&quot;,&quot;value&quot;:&quot;mango&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Papaya&quot;,&quot;value&quot;:&quot;papaya&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Plum&quot;,&quot;value&quot;:&quot;plum&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Raspberry&quot;,&quot;value&quot;:&quot;raspberry&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false},{&quot;label&quot;:&quot;Tangerine&quot;,&quot;value&quot;:&quot;tangerine&quot;,&quot;visibleInMenu&quot;:true,&quot;focused&quot;:false,&quot;checkbox&quot;:false}]\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "\n  label=\"Label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max-chips",
+              "mode": "render",
+              "text": "\n  max-chips=\"4\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min-chars",
+              "mode": "render",
+              "text": "\n  min-chars=\"0\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min-input-width",
+              "mode": "render",
+              "text": "\n  min-input-width=\"15\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "show-menu-on-focus",
+              "mode": "render",
+              "text": "\n  show-menu-on-focus",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "no-results",
+              "mode": "render",
+              "text": "\n  no-results=\"{&quot;label&quot;:&quot;No fruits found&quot;,&quot;subLabel&quot;:&quot;Try different characters&quot;}\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "mode": "field",
+              "text": "\n  value=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "mode": "field",
+              "text": "\n  placeholder=\"Search fruits...\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "input-id",
+              "mode": "render",
+              "text": "\n  input-id=\"custom-handlers-input\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "leave-menu-open",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "multi-select",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "show-spinner",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "read-only",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "auto-complete",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-blur",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-class",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-input-change",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-item-select",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "custom-key-down",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "feedback",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "input-tab-index",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n></modus-wc-autocomplete>"
+          ],
+          "warning": "Incomplete snippet: `(args) => { interface AutocompleteElement extends HTMLElement { items: IAutocompleteItem[]; value: string; openMenu(): Promise<void>; closeMenu(): Promise<void>; } // The component owns menu visibility and exposes no accessor for it, so // mirror the last requested state to avoid re-issuing openMenu() on every // keystroke. `inputBlur` re-syncs it, since the component closes the menu // itself when focus leaves. let menuRequestedOpen = false; const requestMenu = (autocomplete: AutocompleteElement, open: boolean) => { if (open === menuRequestedOpen) return; menuRequestedOpen = open; void (open ? autocomplete.openMenu() : autocomplete.closeMenu()); }; // Play a short scale animation when Escape is pressed. const customEscapeKeyDown = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; const autocomplete = e.currentTarget as HTMLElement | null; if (!autocomplete) return; autocomplete.style.transform = 'scale(0.98)'; setTimeout(() => { autocomplete.style.transform = ''; }, 200); }; // Custom input change handler with fuzzy character matching const customInputChange = (value: string) => { const autocomplete = document.getElementById( 'autocomplete-custom-event-handlers' ) as AutocompleteElement; if (!autocomplete) return; const searchChars = value.toLowerCase().split(''); // Custom fuzzy search: Match items that contain ALL typed characters (in any order) if (value.length > 0) { // Calculate match score for each item const scoredItems = args.items.map((item) => { const itemLower = item.label.toLowerCase(); let score = 0; let allCharsFound = true; // Check if all search characters exist in the item for (const char of searchChars) { if (itemLower.includes(char)) { // Bonus points for consecutive characters const charIndex = itemLower.indexOf(char); if (charIndex === 0) score += 3; // Start of word bonus else if (itemLower[charIndex - 1] === ' ') score += 2; // Start of any word else score += 1; } else { allCharsFound = false; break; } } // Additional bonus for exact substring match if (allCharsFound && itemLower.includes(value.toLowerCase())) { score += 10; } return { item, score: allCharsFound ? score : -1, visible: allCharsFound, }; }); // Sort by score (highest first) and update items scoredItems.sort((a, b) => b.score - a.score); args.items = scoredItems.map(({ item, visible }) => ({ ...item, visibleInMenu: visible, focused: false, // Single select: the selection is only valid while the input still // holds the selected label, so editing the text clears it. selected: item.selected && visible && item.label.toLowerCase() === value.toLowerCase(), // Add score as part of label for demonstration (you can remove this in production) label: item.label, })); } else { // No search text, show all items and drop the stale selection args.items = args.items.map((item) => ({ ...item, visibleInMenu: true, focused: false, selected: false, })); } autocomplete.items = [...args.items]; autocomplete.value = value; // Show match count in console for demonstration const matchCount = args.items.filter((item) => item.visibleInMenu).length; console.log(`Fuzzy search for \"${value}\": ${matchCount} matches found`); // Show menu if there are visible items const hasVisibleItems = args.items.some((item) => item.visibleInMenu); requestMenu( autocomplete, hasVisibleItems && value.length >= args['min-chars'] ); }; // Custom item select handler const customItemSelect = (item: IAutocompleteItem) => { const autocomplete = document.getElementById( 'autocomplete-custom-event-handlers' ) as AutocompleteElement; if (!autocomplete) return; // Clear previous selections for single select args.items = args.items.map((menuItem) => ({ ...menuItem, selected: menuItem.value === item.value, focused: false, })); autocomplete.items = [...args.items]; autocomplete.value = item.label; if (!args['leave-menu-open']) { requestMenu(autocomplete, false); } else { args.items = args.items.map((menuItem) => ({ ...menuItem, visibleInMenu: true, focused: false, })); autocomplete.items = [...args.items]; requestMenu(autocomplete, true); } }; // prettier-ignore return html` <style> div[id^='story--components-forms-autocomplete--custom-event-handlers'] { height: 400px; } .modus-wc-autocomplete.modus-wc-autocomplete { width: 300px; } .fuzzy-info { margin-top: 1rem; padding: 1rem; background-color: var(--modus-wc-color-info-light); border-radius: 4px; font-size: 0.875rem; } </style> <modus-wc-autocomplete ?bordered=${args.bordered} custom-class=${ifDefined(args['custom-class'])} debounce-ms=${0} ?disabled=${args.disabled} id=\"autocomplete-custom-event-handlers\" ?include-clear=${args['include-clear']} ?include-search=${args['include-search']} input-id=${ifDefined(args['input-id'])} input-tab-index=${ifDefined(args['input-tab-index'])} .items=${args.items} label=\"Fruit list with custom handlers\" ?leave-menu-open=${args['leave-menu-open']} min-chars=${args['min-chars']} ?multi-select=${false} name=${ifDefined(args.name)} .noResults=${args['no-results']} placeholder=\"Type 'bry' for Blueberry or Raspberry\" ?read-only=${args['read-only']} ?required=${args.required} ?show-menu-on-focus=${args['show-menu-on-focus']} ?show-spinner=${args['show-spinner']} size=${ifDefined(args.size)} value=${args.value} .customInputChange=${customInputChange} .customItemSelect=${customItemSelect} @keydown=${customEscapeKeyDown} @inputBlur=${() => { menuRequestedOpen = false; }} ></modus-wc-autocomplete> <script> // Commented out so Storybook does not run this twice; mirrors the live handlers above. ${Items} // const autocomplete = document.getElementById('autocomplete-custom-event-handlers'); // autocomplete.items = autocompleteItems; // // let menuRequestedOpen = false; // const requestMenu = (open) => { //   if (open === menuRequestedOpen) return; //   menuRequestedOpen = open; //   void (open ? autocomplete.openMenu() : autocomplete.closeMenu()); // }; // // // Play a short scale animation when Escape is pressed. // autocomplete.addEventListener('keydown', (e) => { //   if (e.key !== 'Escape') return; //   autocomplete.style.transform = 'scale(0.98)'; //   setTimeout(() => { //     autocomplete.style.transform = ''; //   }, 200); // }); // // const customInputChange = (value) => { //   if (!autocomplete) return; //   const searchChars = value.toLowerCase().split(''); //   const minChars = autocomplete.minChars ?? 0; //   if (value.length > 0) { //     const scoredItems = autocomplete.items.map((item) => { //       const itemLower = item.label.toLowerCase(); //       let score = 0; //       let allCharsFound = true; //       for (const char of searchChars) { //         if (itemLower.includes(char)) { //           const charIndex = itemLower.indexOf(char); //           if (charIndex === 0) score += 3; //           else if (itemLower[charIndex - 1] === ' ') score += 2; //           else score += 1; //         } else { //           allCharsFound = false; //           break; //         } //       } //       if (allCharsFound && itemLower.includes(value.toLowerCase())) { //         score += 10; //       } //       return { //         item, //         score: allCharsFound ? score : -1, //         visible: allCharsFound, //       }; //     }); //     scoredItems.sort((a, b) => b.score - a.score); //     autocomplete.items = scoredItems.map(({ item, visible }) => ({ //       ...item, //       visibleInMenu: visible, //       focused: false, //       selected: //         item.selected && //         visible && //         item.label.toLowerCase() === value.toLowerCase(), //       label: item.label, //     })); //   } else { //     autocomplete.items = autocomplete.items.map((item) => ({ //       ...item, //       visibleInMenu: true, //       focused: false, //       selected: false, //     })); //   } //   autocomplete.value = value; //   const hasVisibleItems = autocomplete.items.some( //     (item) => item.visibleInMenu //   ); //   requestMenu(hasVisibleItems && value.length >= minChars); // }; // // const customItemSelect = (item) => { //   if (!autocomplete) return; //   autocomplete.items = autocomplete.items.map((menuItem) => ({ //     ...menuItem, //     selected: menuItem.value === item.value, //     focused: false, //   })); //   autocomplete.value = item.label; //   if (!autocomplete.leaveMenuOpen) { //     requestMenu(false); //   } else { //     autocomplete.items = autocomplete.items.map((menuItem) => ({ //       ...menuItem, //       visibleInMenu: true, //       focused: false, //     })); //     requestMenu(true); //   } // }; // // autocomplete.customInputChange = customInputChange; // autocomplete.customItemSelect = customItemSelect; // autocomplete.addEventListener('inputBlur', () => { //   menuRequestedOpen = false; // }); </script> `; }` could not be resolved statically."
+        },
+        "components-forms-autocomplete--with-programmatic-control": {
+          "id": "components-forms-autocomplete--with-programmatic-control",
+          "name": "With Programmatic Control",
+          "snippet": "const WithProgrammaticControl = () => {\n  // Type for autocomplete element with methods\n  interface AutocompleteElement extends HTMLElement {\n    selectItem(item: IAutocompleteItem | null): Promise<void>;\n    openMenu(): Promise<void>;\n    closeMenu(): Promise<void>;\n    toggleMenu(): Promise<void>;\n    focusInput(): Promise<void>;\n    clearInput(): Promise<void>;\n  }\n\n  // Handler functions that will be attached to buttons\n  const handleSelectApple = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      const appleItem = items.find((item) => item.value === 'apple') || null;\n      await autocomplete.selectItem(appleItem);\n    }\n  };\n\n  const handleSelectNull = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.selectItem(null);\n    }\n  };\n\n  const handleOpenMenu = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.openMenu();\n    }\n  };\n\n  const handleCloseMenu = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.closeMenu();\n    }\n  };\n\n  const handleToggleMenu = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.toggleMenu();\n    }\n  };\n\n  const handleFocusInput = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.focusInput();\n    }\n  };\n\n  const handleClearInput = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.clearInput();\n    }\n  };\n\n  // Attach handlers to window for inline onclick\n  interface WindowWithHandlers extends Window {\n    handleSelectApple?: () => Promise<void>;\n    handleSelectNull?: () => Promise<void>;\n    handleOpenMenu?: () => Promise<void>;\n    handleCloseMenu?: () => Promise<void>;\n    handleToggleMenu?: () => Promise<void>;\n    handleFocusInput?: () => Promise<void>;\n    handleClearInput?: () => Promise<void>;\n  }\n\n  const windowWithHandlers = window as WindowWithHandlers;\n  windowWithHandlers.handleSelectApple = handleSelectApple;\n  windowWithHandlers.handleSelectNull = handleSelectNull;\n  windowWithHandlers.handleOpenMenu = handleOpenMenu;\n  windowWithHandlers.handleCloseMenu = handleCloseMenu;\n  windowWithHandlers.handleToggleMenu = handleToggleMenu;\n  windowWithHandlers.handleFocusInput = handleFocusInput;\n  windowWithHandlers.handleClearInput = handleClearInput;\n\n  // prettier-ignore\n  return html`\n    <style>\n      div[id^='story--components-forms-autocomplete--with-programmatic-control'] {\n        height: 500px;\n      }\n\n      .controls-content {\n        display: flex;\n        flex-direction: column;\n        gap: 1rem;\n      }\n      .control-group {\n        margin-bottom: 1rem;\n      }\n      .control-group label {\n        display: block;\n        margin-bottom: 0.5rem;\n        font-weight: 600;\n      }\n      .button-row {\n        display: flex;\n        gap: 0.5rem;\n        flex-wrap: wrap;\n      }\n    </style>\n\n    <modus-wc-card class=\"controls-card\">\n      <div class=\"controls-content\">\n        <h3>Programmatic Control Methods</h3>\n\n        <div class=\"control-group\">\n          <label>Selection Methods:</label>\n          <div class=\"button-row\">\n            <modus-wc-button\n              onclick=\"window.handleSelectApple()\"\n              size=\"sm\"\n            >\n              Select Apple\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleSelectNull()\"\n              size=\"sm\"\n            >\n              Clear Selection\n            </modus-wc-button>\n          </div>\n        </div>\n\n        <div class=\"control-group\">\n          <label>Menu Control Methods:</label>\n          <div class=\"button-row\">\n            <modus-wc-button\n              onclick=\"window.handleOpenMenu()\"\n              size=\"sm\"\n            >\n              Open Menu\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleCloseMenu()\"\n              size=\"sm\"\n            >\n              Close Menu\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleToggleMenu()\"\n              size=\"sm\"\n            >\n              Toggle Menu\n            </modus-wc-button>\n          </div>\n        </div>\n\n        <div class=\"control-group\">\n          <label>Input Control Methods:</label>\n          <div class=\"button-row\">\n            <modus-wc-button\n              onclick=\"window.handleFocusInput()\"\n              size=\"sm\"\n            >\n              Focus Input\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleClearInput()\"\n              size=\"sm\"\n            >\n              Clear All\n            </modus-wc-button>\n          </div>\n        </div>\n      </div>\n    </modus-wc-card>\n    <modus-wc-autocomplete\n      id=\"programmatic-autocomplete\"\n      ?bordered=${true}\n      custom-class=${ifDefined(undefined)}\n      debounce-ms=${ifDefined(300)}\n      ?disabled=${false}\n      ?include-clear=${false}\n      ?include-search=${false}\n      input-id=${ifDefined(undefined)}\n      input-tab-index=${ifDefined(undefined)}\n      .items=${[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]}\n      label=\"Try the control buttons above\"\n      ?leave-menu-open=${false}\n      max-chips=${4 ?? 4}\n      min-chars=${0}\n      min-input-width=${ifDefined(15)}\n      ?multi-select=${false}\n      name=${ifDefined(undefined)}\n      .noResults=${{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }}\n      placeholder=\"Use buttons above to control\"\n      ?read-only=${undefined}\n      ?required=${undefined}\n      ?show-menu-on-focus=${false}\n      ?show-spinner=${false}\n      size=${ifDefined('md')}\n      value=${''}\n    ></modus-wc-autocomplete>\n    <script type=\"module\">\n      //  //Commenting out the scripts to avoid duplicate declaration in storybook code\n      //   const handleSelectApple = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       const appleItem =\n      //         autocompleteItems.find((item) => item.value === 'apple') || null;\n      //       await autocomplete.selectItem(appleItem);\n      //     }\n      //   };\n\n      //   const handleSelectNull = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.selectItem(null);\n      //     }\n      //   };\n\n      //   const handleOpenMenu = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.openMenu();\n      //     }\n      //   };\n\n      //   const handleCloseMenu = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.closeMenu();\n      //     }\n      //   };\n\n      //   const handleToggleMenu = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.toggleMenu();\n      //     }\n      //   };\n\n      //   const handleFocusInput = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.focusInput();\n      //     }\n      //   };\n\n      //   const handleClearInput = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.clearInput();\n      //     }\n      //   };\n      //   window.handleSelectApple = handleSelectApple;\n      //   window.handleSelectNull = handleSelectNull;\n      //   window.handleOpenMenu = handleOpenMenu;\n      //   window.handleCloseMenu = handleCloseMenu;\n      //   window.handleToggleMenu = handleToggleMenu;\n      //   window.handleFocusInput = handleFocusInput;\n      //   window.handleClearInput = handleClearInput;\n\n      // // Add Autocomplete items\n      ${Items}\n      // // Adding this block to show how to set options using JS\n      // const autocomplete = document.getElementById(\n      //   'programmatic-autocomplete'\n      // );\n      // autocomplete.items = autocompleteItems;\n    </script>\n  `;\n};",
+          "template": [
+            "const WithProgrammaticControl = () => {\n  // Type for autocomplete element with methods\n  interface AutocompleteElement extends HTMLElement {\n    selectItem(item: IAutocompleteItem | null): Promise<void>;\n    openMenu(): Promise<void>;\n    closeMenu(): Promise<void>;\n    toggleMenu(): Promise<void>;\n    focusInput(): Promise<void>;\n    clearInput(): Promise<void>;\n  }\n\n  // Handler functions that will be attached to buttons\n  const handleSelectApple = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      const appleItem = items.find((item) => item.value === 'apple') || null;\n      await autocomplete.selectItem(appleItem);\n    }\n  };\n\n  const handleSelectNull = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.selectItem(null);\n    }\n  };\n\n  const handleOpenMenu = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.openMenu();\n    }\n  };\n\n  const handleCloseMenu = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.closeMenu();\n    }\n  };\n\n  const handleToggleMenu = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.toggleMenu();\n    }\n  };\n\n  const handleFocusInput = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.focusInput();\n    }\n  };\n\n  const handleClearInput = async () => {\n    const autocomplete = document.getElementById(\n      'programmatic-autocomplete'\n    ) as AutocompleteElement;\n    if (autocomplete) {\n      await autocomplete.clearInput();\n    }\n  };\n\n  // Attach handlers to window for inline onclick\n  interface WindowWithHandlers extends Window {\n    handleSelectApple?: () => Promise<void>;\n    handleSelectNull?: () => Promise<void>;\n    handleOpenMenu?: () => Promise<void>;\n    handleCloseMenu?: () => Promise<void>;\n    handleToggleMenu?: () => Promise<void>;\n    handleFocusInput?: () => Promise<void>;\n    handleClearInput?: () => Promise<void>;\n  }\n\n  const windowWithHandlers = window as WindowWithHandlers;\n  windowWithHandlers.handleSelectApple = handleSelectApple;\n  windowWithHandlers.handleSelectNull = handleSelectNull;\n  windowWithHandlers.handleOpenMenu = handleOpenMenu;\n  windowWithHandlers.handleCloseMenu = handleCloseMenu;\n  windowWithHandlers.handleToggleMenu = handleToggleMenu;\n  windowWithHandlers.handleFocusInput = handleFocusInput;\n  windowWithHandlers.handleClearInput = handleClearInput;\n\n  // prettier-ignore\n  return html`\n    <style>\n      div[id^='story--components-forms-autocomplete--with-programmatic-control'] {\n        height: 500px;\n      }\n\n      .controls-content {\n        display: flex;\n        flex-direction: column;\n        gap: 1rem;\n      }\n      .control-group {\n        margin-bottom: 1rem;\n      }\n      .control-group label {\n        display: block;\n        margin-bottom: 0.5rem;\n        font-weight: 600;\n      }\n      .button-row {\n        display: flex;\n        gap: 0.5rem;\n        flex-wrap: wrap;\n      }\n    </style>\n\n    <modus-wc-card class=\"controls-card\">\n      <div class=\"controls-content\">\n        <h3>Programmatic Control Methods</h3>\n\n        <div class=\"control-group\">\n          <label>Selection Methods:</label>\n          <div class=\"button-row\">\n            <modus-wc-button\n              onclick=\"window.handleSelectApple()\"\n              size=\"sm\"\n            >\n              Select Apple\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleSelectNull()\"\n              size=\"sm\"\n            >\n              Clear Selection\n            </modus-wc-button>\n          </div>\n        </div>\n\n        <div class=\"control-group\">\n          <label>Menu Control Methods:</label>\n          <div class=\"button-row\">\n            <modus-wc-button\n              onclick=\"window.handleOpenMenu()\"\n              size=\"sm\"\n            >\n              Open Menu\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleCloseMenu()\"\n              size=\"sm\"\n            >\n              Close Menu\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleToggleMenu()\"\n              size=\"sm\"\n            >\n              Toggle Menu\n            </modus-wc-button>\n          </div>\n        </div>\n\n        <div class=\"control-group\">\n          <label>Input Control Methods:</label>\n          <div class=\"button-row\">\n            <modus-wc-button\n              onclick=\"window.handleFocusInput()\"\n              size=\"sm\"\n            >\n              Focus Input\n            </modus-wc-button>\n            <modus-wc-button\n              onclick=\"window.handleClearInput()\"\n              size=\"sm\"\n            >\n              Clear All\n            </modus-wc-button>\n          </div>\n        </div>\n      </div>\n    </modus-wc-card>\n    <modus-wc-autocomplete\n      id=\"programmatic-autocomplete\"\n      ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "true"
+            },
+            "}\n      custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n      debounce-ms=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "debounce-ms",
+              "text": "300"
+            },
+            ")}\n      ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n      ?include-clear=${",
+            {
+              "kind": "code",
+              "arg": "include-clear",
+              "text": "false"
+            },
+            "}\n      ?include-search=${",
+            {
+              "kind": "code",
+              "arg": "include-search",
+              "text": "false"
+            },
+            "}\n      input-id=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-id",
+              "text": "undefined"
+            },
+            ")}\n      input-tab-index=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-tab-index",
+              "text": "undefined"
+            },
+            ")}\n      .items=${",
+            {
+              "kind": "code",
+              "arg": "items",
+              "text": "[{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }]"
+            },
+            "}\n      label=\"Try the control buttons above\"\n      ?leave-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "leave-menu-open",
+              "text": "false"
+            },
+            "}\n      max-chips=${",
+            {
+              "kind": "code",
+              "arg": "max-chips",
+              "text": "4"
+            },
+            " ?? 4}\n      min-chars=${",
+            {
+              "kind": "code",
+              "arg": "min-chars",
+              "text": "0"
+            },
+            "}\n      min-input-width=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "min-input-width",
+              "text": "15"
+            },
+            ")}\n      ?multi-select=${",
+            {
+              "kind": "code",
+              "arg": "multi-select",
+              "text": "false"
+            },
+            "}\n      name=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "undefined"
+            },
+            ")}\n      .noResults=${",
+            {
+              "kind": "code",
+              "arg": "no-results",
+              "text": "{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }"
+            },
+            "}\n      placeholder=\"Use buttons above to control\"\n      ?read-only=${",
+            {
+              "kind": "code",
+              "arg": "read-only",
+              "text": "undefined"
+            },
+            "}\n      ?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "undefined"
+            },
+            "}\n      ?show-menu-on-focus=${",
+            {
+              "kind": "code",
+              "arg": "show-menu-on-focus",
+              "text": "false"
+            },
+            "}\n      ?show-spinner=${",
+            {
+              "kind": "code",
+              "arg": "show-spinner",
+              "text": "false"
+            },
+            "}\n      size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\n      value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n    ></modus-wc-autocomplete>\n    <script type=\"module\">\n      //  //Commenting out the scripts to avoid duplicate declaration in storybook code\n      //   const handleSelectApple = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       const appleItem =\n      //         autocompleteItems.find((item) => item.value === 'apple') || null;\n      //       await autocomplete.selectItem(appleItem);\n      //     }\n      //   };\n\n      //   const handleSelectNull = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.selectItem(null);\n      //     }\n      //   };\n\n      //   const handleOpenMenu = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.openMenu();\n      //     }\n      //   };\n\n      //   const handleCloseMenu = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.closeMenu();\n      //     }\n      //   };\n\n      //   const handleToggleMenu = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.toggleMenu();\n      //     }\n      //   };\n\n      //   const handleFocusInput = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.focusInput();\n      //     }\n      //   };\n\n      //   const handleClearInput = async () => {\n      //     const autocomplete = document.getElementById(\n      //       'programmatic-autocomplete'\n      //     );\n      //     if (autocomplete) {\n      //       await autocomplete.clearInput();\n      //     }\n      //   };\n      //   window.handleSelectApple = handleSelectApple;\n      //   window.handleSelectNull = handleSelectNull;\n      //   window.handleOpenMenu = handleOpenMenu;\n      //   window.handleCloseMenu = handleCloseMenu;\n      //   window.handleToggleMenu = handleToggleMenu;\n      //   window.handleFocusInput = handleFocusInput;\n      //   window.handleClearInput = handleClearInput;\n\n      // // Add Autocomplete items\n      ${Items}\n      // // Adding this block to show how to set options using JS\n      // const autocomplete = document.getElementById(\n      //   'programmatic-autocomplete'\n      // );\n      // autocomplete.items = autocompleteItems;\n    </script>\n  `;\n};"
+          ]
+        },
+        "components-forms-autocomplete--dynamic-options": {
+          "id": "components-forms-autocomplete--dynamic-options",
+          "name": "Dynamic Options",
+          "snippet": "const DynamicOptions = () => {\n  const defaultFruits = [\n    { label: 'Apple', value: 'apple', visibleInMenu: true },\n    { label: 'Banana', value: 'banana', visibleInMenu: true },\n    { label: 'Orange', value: 'orange', visibleInMenu: true },\n    { label: 'Strawberry', value: 'strawberry', visibleInMenu: true },\n  ];\n\n  // Extended dataset that will be searched when typing\n  const allFruits = [\n    ...defaultFruits,\n    { label: 'Blackberry', value: 'blackberry', visibleInMenu: true },\n    { label: 'Blueberry', value: 'blueberry', visibleInMenu: true },\n    { label: 'Cherry', value: 'cherry', visibleInMenu: true },\n    { label: 'Cranberry', value: 'cranberry', visibleInMenu: true },\n    { label: 'Fig', value: 'fig', visibleInMenu: true },\n    { label: 'Grape', value: 'grape', visibleInMenu: true },\n    { label: 'Kiwi', value: 'kiwi', visibleInMenu: true },\n    { label: 'Lemon', value: 'lemon', visibleInMenu: true },\n    { label: 'Lime', value: 'lime', visibleInMenu: true },\n    { label: 'Mango', value: 'mango', visibleInMenu: true },\n    { label: 'Melon', value: 'melon', visibleInMenu: true },\n    { label: 'Peach', value: 'peach', visibleInMenu: true },\n    { label: 'Pineapple', value: 'pineapple', visibleInMenu: true },\n    { label: 'Raspberry', value: 'raspberry', visibleInMenu: true },\n    { label: 'Watermelon', value: 'watermelon', visibleInMenu: true },\n  ];\n\n  const handleInputChange = (e: CustomEvent<Event>) => {\n    if (!e.detail?.target) return;\n\n    const autocomplete = (e.target as HTMLInputElement).closest(\n      'modus-wc-autocomplete'\n    );\n\n    if (autocomplete) {\n      const input = e.detail.target as HTMLInputElement;\n      const searchText = input.value.toLowerCase();\n\n      if (searchText === '') {\n        autocomplete.items = [...defaultFruits];\n        autocomplete.value = input.value;\n        return;\n      }\n\n      autocomplete.showSpinner = true;\n      setTimeout(() => {\n        const filteredFruits = allFruits.filter((fruit) =>\n          fruit.label.toLowerCase().includes(searchText)\n        );\n\n        autocomplete.items = filteredFruits;\n        autocomplete.showSpinner = false;\n      }, 1000);\n\n      autocomplete.value = input.value;\n    }\n  };\n\n  const handleItemSelect = (e: CustomEvent<IAutocompleteItem>) => {\n    const autocomplete = (e.target as HTMLInputElement).closest(\n      'modus-wc-autocomplete'\n    );\n\n    if (autocomplete) {\n      const label = e.detail.label;\n      if (label) {\n        autocomplete.value = label;\n      }\n    }\n  };\n\n  return html`\n    <style>\n      div[id^='story--components-forms-autocomplete--dynamic-options'] {\n        height: 400px;\n      }\n    </style>\n    <modus-wc-autocomplete\n      ?bordered=${true}\n      custom-class=${ifDefined(undefined)}\n      debounce-ms=${ifDefined(300)}\n      ?disabled=${false}\n      input-id=${ifDefined(undefined)}\n      input-tab-index=${ifDefined(undefined)}\n      .items=${defaultFruits}\n      label=${ifDefined('Label')}\n      ?leave-menu-open=${false}\n      min-chars=${0}\n      ?multi-select=${false}\n      name=${ifDefined(undefined)}\n      .noResults=${{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }}\n      placeholder=\"Type to search fruits...\"\n      ?read-only=${undefined}\n      ?required=${undefined}\n      ?show-menu-on-focus=${true}\n      size=${ifDefined('md')}\n      value=${''}\n      @inputChange=${handleInputChange}\n      @itemSelect=${handleItemSelect}\n    ></modus-wc-autocomplete>\n    <script>\n      // const defaultFruits = [\n      //   { label: 'Apple', value: 'apple', visibleInMenu: true },\n      //   { label: 'Banana', value: 'banana', visibleInMenu: true },\n      //   { label: 'Orange', value: 'orange', visibleInMenu: true },\n      //   { label: 'Strawberry', value: 'strawberry', visibleInMenu: true },\n      // ];\n\n      // // Extended dataset that will be searched when typing\n      // const allFruits = [\n      //   ...defaultFruits,\n      //   { label: 'Blackberry', value: 'blackberry', visibleInMenu: true },\n      //   { label: 'Blueberry', value: 'blueberry', visibleInMenu: true },\n      //   { label: 'Cherry', value: 'cherry', visibleInMenu: true },\n      //   { label: 'Cranberry', value: 'cranberry', visibleInMenu: true },\n      //   { label: 'Fig', value: 'fig', visibleInMenu: true },\n      //   { label: 'Grape', value: 'grape', visibleInMenu: true },\n      //   { label: 'Kiwi', value: 'kiwi', visibleInMenu: true },\n      //   { label: 'Lemon', value: 'lemon', visibleInMenu: true },\n      //   { label: 'Lime', value: 'lime', visibleInMenu: true },\n      //   { label: 'Mango', value: 'mango', visibleInMenu: true },\n      //   { label: 'Melon', value: 'melon', visibleInMenu: true },\n      //   { label: 'Peach', value: 'peach', visibleInMenu: true },\n      //   { label: 'Pineapple', value: 'pineapple', visibleInMenu: true },\n      //   { label: 'Raspberry', value: 'raspberry', visibleInMenu: true },\n      //   { label: 'Watermelon', value: 'watermelon', visibleInMenu: true },\n      // ];\n\n      // const handleInputChange = (e) => {\n      //   if (!e.detail?.target) return;\n\n      //   const autocomplete = e.target.closest('modus-wc-autocomplete');\n\n      //   if (autocomplete) {\n      //     const input = e.detail.target;\n      //     const searchText = input.value.toLowerCase();\n\n      //     // If empty, show default fruits again\n      //     if (searchText === '') {\n      //       autocomplete.items = [...defaultFruits];\n      //       autocomplete.value = input.value;\n      //       return;\n      //     }\n\n      //     // Show spinner while \"loading\" data\n      //     autocomplete.showSpinner = true;\n\n      //     // Simulate API call delay with setTimeout\n      //     setTimeout(() => {\n      //       const filteredFruits = allFruits.filter((fruit) =>\n      //         fruit.label.toLowerCase().includes(searchText)\n      //       );\n\n      //       // Update the items with the \"API response\"\n      //       autocomplete.items = filteredFruits;\n\n      //       // Hide spinner after \"loading\" completes\n      //       autocomplete.showSpinner = false;\n      //     }, 1000);\n\n      //     autocomplete.value = input.value;\n      //   }\n      // };\n\n      // const handleItemSelect = (e) => {\n      //   const autocomplete = e.target.closest('modus-wc-autocomplete');\n\n      //   if (autocomplete) {\n      //     const label = e.detail.label;\n      //     if (label) {\n      //       autocomplete.value = label;\n      //     }\n      //   }\n      // };\n\n      // // Adding this block to show how to set Autocomplete items and attching event listeners via JS\n      // const autocomplete = document.querySelector('modus-wc-autocomplete');\n\n      // if (autocomplete) {\n      // // Set initial items\n      // autocomplete.items = [...defaultFruits];\n      // // Attach event listeners\n      // autocomplete.addEventListener('inputChange', handleInputChange);\n      // autocomplete.addEventListener('itemSelect', handleItemSelect);\n      // }\n    </script>\n  `;\n};",
+          "template": [
+            "const DynamicOptions = () => {\n  const defaultFruits = [\n    { label: 'Apple', value: 'apple', visibleInMenu: true },\n    { label: 'Banana', value: 'banana', visibleInMenu: true },\n    { label: 'Orange', value: 'orange', visibleInMenu: true },\n    { label: 'Strawberry', value: 'strawberry', visibleInMenu: true },\n  ];\n\n  // Extended dataset that will be searched when typing\n  const allFruits = [\n    ...defaultFruits,\n    { label: 'Blackberry', value: 'blackberry', visibleInMenu: true },\n    { label: 'Blueberry', value: 'blueberry', visibleInMenu: true },\n    { label: 'Cherry', value: 'cherry', visibleInMenu: true },\n    { label: 'Cranberry', value: 'cranberry', visibleInMenu: true },\n    { label: 'Fig', value: 'fig', visibleInMenu: true },\n    { label: 'Grape', value: 'grape', visibleInMenu: true },\n    { label: 'Kiwi', value: 'kiwi', visibleInMenu: true },\n    { label: 'Lemon', value: 'lemon', visibleInMenu: true },\n    { label: 'Lime', value: 'lime', visibleInMenu: true },\n    { label: 'Mango', value: 'mango', visibleInMenu: true },\n    { label: 'Melon', value: 'melon', visibleInMenu: true },\n    { label: 'Peach', value: 'peach', visibleInMenu: true },\n    { label: 'Pineapple', value: 'pineapple', visibleInMenu: true },\n    { label: 'Raspberry', value: 'raspberry', visibleInMenu: true },\n    { label: 'Watermelon', value: 'watermelon', visibleInMenu: true },\n  ];\n\n  const handleInputChange = (e: CustomEvent<Event>) => {\n    if (!e.detail?.target) return;\n\n    const autocomplete = (e.target as HTMLInputElement).closest(\n      'modus-wc-autocomplete'\n    );\n\n    if (autocomplete) {\n      const input = e.detail.target as HTMLInputElement;\n      const searchText = input.value.toLowerCase();\n\n      if (searchText === '') {\n        autocomplete.items = [...defaultFruits];\n        autocomplete.value = input.value;\n        return;\n      }\n\n      autocomplete.showSpinner = true;\n      setTimeout(() => {\n        const filteredFruits = allFruits.filter((fruit) =>\n          fruit.label.toLowerCase().includes(searchText)\n        );\n\n        autocomplete.items = filteredFruits;\n        autocomplete.showSpinner = false;\n      }, 1000);\n\n      autocomplete.value = input.value;\n    }\n  };\n\n  const handleItemSelect = (e: CustomEvent<IAutocompleteItem>) => {\n    const autocomplete = (e.target as HTMLInputElement).closest(\n      'modus-wc-autocomplete'\n    );\n\n    if (autocomplete) {\n      const label = e.detail.label;\n      if (label) {\n        autocomplete.value = label;\n      }\n    }\n  };\n\n  return html`\n    <style>\n      div[id^='story--components-forms-autocomplete--dynamic-options'] {\n        height: 400px;\n      }\n    </style>\n    <modus-wc-autocomplete\n      ?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "true"
+            },
+            "}\n      custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n      debounce-ms=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "debounce-ms",
+              "text": "300"
+            },
+            ")}\n      ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n      input-id=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-id",
+              "text": "undefined"
+            },
+            ")}\n      input-tab-index=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "input-tab-index",
+              "text": "undefined"
+            },
+            ")}\n      .items=${defaultFruits}\n      label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Label'"
+            },
+            ")}\n      ?leave-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "leave-menu-open",
+              "text": "false"
+            },
+            "}\n      min-chars=${0}\n      ?multi-select=${false}\n      name=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "undefined"
+            },
+            ")}\n      .noResults=${",
+            {
+              "kind": "code",
+              "arg": "no-results",
+              "text": "{ ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }"
+            },
+            "}\n      placeholder=\"Type to search fruits...\"\n      ?read-only=${",
+            {
+              "kind": "code",
+              "arg": "read-only",
+              "text": "undefined"
+            },
+            "}\n      ?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "undefined"
+            },
+            "}\n      ?show-menu-on-focus=${true}\n      size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\n      value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n      @inputChange=${handleInputChange}\n      @itemSelect=${handleItemSelect}\n    ></modus-wc-autocomplete>\n    <script>\n      // const defaultFruits = [\n      //   { label: 'Apple', value: 'apple', visibleInMenu: true },\n      //   { label: 'Banana', value: 'banana', visibleInMenu: true },\n      //   { label: 'Orange', value: 'orange', visibleInMenu: true },\n      //   { label: 'Strawberry', value: 'strawberry', visibleInMenu: true },\n      // ];\n\n      // // Extended dataset that will be searched when typing\n      // const allFruits = [\n      //   ...defaultFruits,\n      //   { label: 'Blackberry', value: 'blackberry', visibleInMenu: true },\n      //   { label: 'Blueberry', value: 'blueberry', visibleInMenu: true },\n      //   { label: 'Cherry', value: 'cherry', visibleInMenu: true },\n      //   { label: 'Cranberry', value: 'cranberry', visibleInMenu: true },\n      //   { label: 'Fig', value: 'fig', visibleInMenu: true },\n      //   { label: 'Grape', value: 'grape', visibleInMenu: true },\n      //   { label: 'Kiwi', value: 'kiwi', visibleInMenu: true },\n      //   { label: 'Lemon', value: 'lemon', visibleInMenu: true },\n      //   { label: 'Lime', value: 'lime', visibleInMenu: true },\n      //   { label: 'Mango', value: 'mango', visibleInMenu: true },\n      //   { label: 'Melon', value: 'melon', visibleInMenu: true },\n      //   { label: 'Peach', value: 'peach', visibleInMenu: true },\n      //   { label: 'Pineapple', value: 'pineapple', visibleInMenu: true },\n      //   { label: 'Raspberry', value: 'raspberry', visibleInMenu: true },\n      //   { label: 'Watermelon', value: 'watermelon', visibleInMenu: true },\n      // ];\n\n      // const handleInputChange = (e) => {\n      //   if (!e.detail?.target) return;\n\n      //   const autocomplete = e.target.closest('modus-wc-autocomplete');\n\n      //   if (autocomplete) {\n      //     const input = e.detail.target;\n      //     const searchText = input.value.toLowerCase();\n\n      //     // If empty, show default fruits again\n      //     if (searchText === '') {\n      //       autocomplete.items = [...defaultFruits];\n      //       autocomplete.value = input.value;\n      //       return;\n      //     }\n\n      //     // Show spinner while \"loading\" data\n      //     autocomplete.showSpinner = true;\n\n      //     // Simulate API call delay with setTimeout\n      //     setTimeout(() => {\n      //       const filteredFruits = allFruits.filter((fruit) =>\n      //         fruit.label.toLowerCase().includes(searchText)\n      //       );\n\n      //       // Update the items with the \"API response\"\n      //       autocomplete.items = filteredFruits;\n\n      //       // Hide spinner after \"loading\" completes\n      //       autocomplete.showSpinner = false;\n      //     }, 1000);\n\n      //     autocomplete.value = input.value;\n      //   }\n      // };\n\n      // const handleItemSelect = (e) => {\n      //   const autocomplete = e.target.closest('modus-wc-autocomplete');\n\n      //   if (autocomplete) {\n      //     const label = e.detail.label;\n      //     if (label) {\n      //       autocomplete.value = label;\n      //     }\n      //   }\n      // };\n\n      // // Adding this block to show how to set Autocomplete items and attching event listeners via JS\n      // const autocomplete = document.querySelector('modus-wc-autocomplete');\n\n      // if (autocomplete) {\n      // // Set initial items\n      // autocomplete.items = [...defaultFruits];\n      // // Attach event listeners\n      // autocomplete.addEventListener('inputChange', handleInputChange);\n      // autocomplete.addEventListener('itemSelect', handleItemSelect);\n      // }\n    </script>\n  `;\n};"
+          ]
+        },
+        "components-forms-autocomplete--shadow-dom-parent": {
+          "id": "components-forms-autocomplete--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  // Create a unique shadow host for autocomplete component\n  if (!customElements.get('autocomplete-shadow-host')) {\n    const AutocompleteShadowHost = createShadowHostClass<AutocompleteArgs>({\n      componentTag: 'modus-wc-autocomplete',\n      propsMapper: (v: AutocompleteArgs, el: HTMLElement) => {\n        const autocompleteEl = el as unknown as {\n          bordered: boolean;\n          customClass: string;\n          debounceMs: number;\n          disabled: boolean;\n          includeClear: boolean;\n          includeSearch: boolean;\n          inputId: string;\n          inputTabIndex: number;\n          items: IAutocompleteItem[];\n          label: string;\n          leaveMenuOpen: boolean;\n          maxChips: number;\n          minChars: number;\n          minInputWidth: number;\n          multiSelect: boolean;\n          name: string;\n          noResults: IAutocompleteNoResults;\n          placeholder: string;\n          readOnly: boolean;\n          required: boolean;\n          showMenuOnFocus: boolean;\n          showSpinner: boolean;\n          size: string;\n          value: string;\n        };\n        autocompleteEl.bordered = Boolean(v.bordered);\n        autocompleteEl.customClass = v['custom-class'] || '';\n        if (typeof v['debounce-ms'] === 'number') {\n          autocompleteEl.debounceMs = v['debounce-ms'];\n        }\n        autocompleteEl.disabled = Boolean(v.disabled);\n        autocompleteEl.includeClear = Boolean(v['include-clear']);\n        autocompleteEl.includeSearch = Boolean(v['include-search']);\n        if (typeof v['input-id'] === 'string') {\n          autocompleteEl.inputId = v['input-id'];\n        }\n        if (typeof v['input-tab-index'] === 'number') {\n          autocompleteEl.inputTabIndex = v['input-tab-index'];\n        }\n        autocompleteEl.items = v.items;\n        if (typeof v.label === 'string') {\n          autocompleteEl.label = v.label;\n        }\n        if (typeof v['leave-menu-open'] === 'boolean') {\n          autocompleteEl.leaveMenuOpen = v['leave-menu-open'];\n        }\n        if (typeof v['max-chips'] === 'number') {\n          autocompleteEl.maxChips = v['max-chips'];\n        }\n        if (typeof v['min-chars'] === 'number') {\n          autocompleteEl.minChars = v['min-chars'];\n        }\n        if (typeof v['min-input-width'] === 'number') {\n          autocompleteEl.minInputWidth = v['min-input-width'];\n        }\n        autocompleteEl.multiSelect = Boolean(v['multi-select']);\n        if (typeof v.name === 'string') {\n          autocompleteEl.name = v.name;\n        }\n        autocompleteEl.noResults = v['no-results'];\n        if (typeof v.placeholder === 'string') {\n          autocompleteEl.placeholder = v.placeholder;\n        }\n        autocompleteEl.readOnly = Boolean(v['read-only']);\n        autocompleteEl.required = Boolean(v.required);\n        if (typeof v['show-menu-on-focus'] === 'boolean') {\n          autocompleteEl.showMenuOnFocus = v['show-menu-on-focus'];\n        }\n        autocompleteEl.showSpinner = Boolean(v['show-spinner']);\n        if (typeof v.size === 'string') {\n          autocompleteEl.size = v.size;\n        }\n        autocompleteEl.value = v.value;\n      },\n    });\n    customElements.define('autocomplete-shadow-host', AutocompleteShadowHost);\n  }\n\n  return html`<autocomplete-shadow-host\n    .props=${{ ...{ 'auto-complete': undefined, bordered: true, 'debounce-ms': 300, disabled: false, 'include-clear': false, 'include-search': false, items: [{ label: 'Apple', value: 'apple', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Banana', value: 'banana', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Blueberry', value: 'blueberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Cherry', value: 'cherry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Grape', value: 'grape', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Lemon', value: 'lemon', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Orange', value: 'orange', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Peach', value: 'peach', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Pear', value: 'pear', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Strawberry', value: 'strawberry', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Watermelon', value: 'watermelon', visibleInMenu: true, focused: false, disabled: false, checkbox: false }, { label: 'Pineapple', value: 'pineapple', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Kiwi', value: 'kiwi', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Mango', value: 'mango', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Papaya', value: 'papaya', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Plum', value: 'plum', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Raspberry', value: 'raspberry', visibleInMenu: true, focused: false, checkbox: false }, { label: 'Tangerine', value: 'tangerine', visibleInMenu: true, focused: false, checkbox: false }], label: 'Label', 'leave-menu-open': false, 'max-chips': 4, 'min-chars': 0, 'min-input-width': 15, 'multi-select': false, 'show-menu-on-focus': false, 'show-spinner': false, 'no-results': { ariaLabel: 'No results found', label: 'No results found', subLabel: 'Check spelling or try a different keyword' }, size: 'md', value: '' } }}\n  ></autocomplete-shadow-host>`;\n};"
+        },
+        "components-forms-autocomplete--migration": {
+          "id": "components-forms-autocomplete--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

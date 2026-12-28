@@ -1,0 +1,228 @@
+{
+  "components": {
+    "components-collapse": {
+      "id": "components-collapse",
+      "name": "modus-wc-collapse",
+      "path": "./src/components/modus-wc-collapse/modus-wc-collapse.stories.ts",
+      "description": "A customizable collapse component used for showing and hiding content.\n\nThe component supports a 'header' and 'content' `<slot>` for injecting custom HTML.",
+      "jsDocTags": {},
+      "argTypes": {
+        "expandedChange-event": {
+          "name": "expandedChange",
+          "description": "Event emitted when the expanded prop is internally changed.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ expanded: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ expanded: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "When true, renders a border-bottom on the collapse component.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "chevron-position": {
+          "name": "chevron-position",
+          "description": "Controls chevron placement.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'left' | 'right'"
+            },
+            "defaultValue": {
+              "summary": "'right'"
+            },
+            "category": "attributes"
+          }
+        },
+        "collapse-id": {
+          "name": "collapse-id",
+          "description": "A unique identifier used to set the id attributes of various elements.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the outer div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "expanded": {
+          "name": "expanded",
+          "description": "Controls whether the collapse is expanded or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "Configuration options for rendering the pre-laid out collapse component.\nDo not set this prop if you intend to use the 'header' slot.",
+          "type": {
+            "name": "other",
+            "value": "ICollapseOptions"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ICollapseOptions"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcCollapseAttributes = {\n  /** When true, renders a border-bottom on the collapse component. */\n  bordered?: boolean = false;\n  /** Controls chevron placement. */\n  'chevron-position'?: 'left' | 'right' = 'right';\n  /** A unique identifier used to set the id attributes of various elements. */\n  'collapse-id'?: string;\n  /** Custom CSS class to apply to the outer div. */\n  'custom-class'?: string = '';\n  /** Controls whether the collapse is expanded or not. */\n  expanded?: boolean = false;\n  /**\n   * Configuration options for rendering the pre-laid out collapse component.\n   * Do not set this prop if you intend to use the 'header' slot.\n   */\n  options?: ICollapseOptions;\n}\n```\n\n## Properties\n\n```\nexport type ModusWcCollapseProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcCollapseEvents = {\n  /** Event emitted when the expanded prop is internally changed. */\n  expandedChange: EventEmitter<{ expanded: boolean }>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable collapse component used for showing and hiding content.\n\nThe component supports a 'header' and 'content' `<slot>` for injecting custom HTML.",
+          "name": "ModusWcCollapse",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "default": "false",
+              "description": "When true, renders a border-bottom on the collapse component.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "chevron-position",
+              "fieldName": "chevronPosition",
+              "default": "'right'",
+              "description": "Controls chevron placement.",
+              "type": {
+                "text": "'left' | 'right'"
+              }
+            },
+            {
+              "name": "collapse-id",
+              "fieldName": "collapseId",
+              "description": "A unique identifier used to set the id attributes of various elements.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the outer div.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "expanded",
+              "fieldName": "expanded",
+              "default": "false",
+              "description": "Controls whether the collapse is expanded or not.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "options",
+              "fieldName": "options",
+              "description": "Configuration options for rendering the pre-laid out collapse component.\nDo not set this prop if you intend to use the 'header' slot.",
+              "type": {
+                "text": "ICollapseOptions"
+              }
+            }
+          ],
+          "tagName": "modus-wc-collapse",
+          "events": [
+            {
+              "kind": "field",
+              "name": "expandedChange",
+              "type": {
+                "text": "EventEmitter<{ expanded: boolean }>"
+              },
+              "description": "Event emitted when the expanded prop is internally changed."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}
