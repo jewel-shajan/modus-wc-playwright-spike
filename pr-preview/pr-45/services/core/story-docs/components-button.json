@@ -1,0 +1,135 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "modus-wc-button",
+      "path": "./src/components/modus-wc-button/modus-wc-button.stories.ts",
+      "stories": {
+        "components-button--default": {
+          "id": "components-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button\ncolor=\"${'primary'}\"\ncustom-class=\"${ifDefined(undefined)}\"\n?disabled=\"${false}\"\n?full-width=\"${false}\"\n?pressed=\"${false}\"\nshape=\"${'rectangle'}\"\nsize=\"${'md'}\"\ntype=\"${'button'}\"\nvariant=\"${'filled'}\"\n>\nClick me\n</modus-wc-button>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button\ncolor=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\ncustom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\"\n?disabled=\"${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\"\n?full-width=\"${",
+            {
+              "kind": "code",
+              "arg": "full-width",
+              "text": "false"
+            },
+            "}\"\n?pressed=\"${",
+            {
+              "kind": "code",
+              "arg": "pressed",
+              "text": "false"
+            },
+            "}\"\nshape=\"${",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'rectangle'"
+            },
+            "}\"\nsize=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\ntype=\"${",
+            {
+              "kind": "code",
+              "arg": "type",
+              "text": "'button'"
+            },
+            "}\"\nvariant=\"${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'filled'"
+            },
+            "}\"\n>\nClick me\n</modus-wc-button>\n  `;\n};"
+          ]
+        },
+        "components-button--button-shapes": {
+          "id": "components-button--button-shapes",
+          "name": "Button Shapes",
+          "snippet": "const ButtonShapes = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button\n  shape=\"rectangle\"\n>\n  Rectangle\n</modus-wc-button>\n<modus-wc-button\nshape=\"circle\"\n>\nCircle\n</modus-wc-button>\n<modus-wc-button\nshape=\"square\"\n>\nSquare\n</modus-wc-button>\n<modus-wc-button\nshape=\"ellipse\"\n>\nEllipse\n</modus-wc-button>\n  `;\n};",
+          "template": [
+            "const ButtonShapes = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button\n  shape=\"rectangle\"\n>\n  Rectangle\n</modus-wc-button>\n<modus-wc-button\nshape=\"circle\"\n>\nCircle\n</modus-wc-button>\n<modus-wc-button\nshape=\"square\"\n>\nSquare\n</modus-wc-button>\n<modus-wc-button\nshape=\"ellipse\"\n>\nEllipse\n</modus-wc-button>\n  `;\n};"
+          ]
+        },
+        "components-button--dynamic-text-update": {
+          "id": "components-button--dynamic-text-update",
+          "name": "Dynamic Text Update",
+          "snippet": "const DynamicTextUpdate = () => {\n  const updateButtonText = () => {\n    const btnText = document.getElementById('btn-text') as HTMLSpanElement;\n    const input = document.getElementById(\n      'btn-text-input'\n    ) as HTMLInputElement;\n\n    btnText.textContent = input.value;\n  };\n\n  // prettier-ignore\n  return html`\n<script>\nfunction updateButtonText() {\n  const btnText = document.getElementById('btn-text');\n  const input = document.getElementById('btn-text-input');\n  btnText.textContent = input.value;\n}\n// Call updateButtonText function using the button's click event\n// Example:  <modus-wc-button color=\"primary\" variant=\"filled\" buttonClick=\"updateButtonText()\"></modus-wc-button>\n</script>\n\n<div>\n<modus-wc-button id=\"text-update-btn\" color=\"primary\" variant=\"filled\" @buttonClick=${updateButtonText}>\n  <modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon><span id=\"btn-text\">Press button to update content</span>\n  <modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon>\n</modus-wc-button>\n\n<div style=\"margin-top: 8px; display: flex; gap: 8px; align-items: center;\">\n  <modus-wc-text-input id=\"btn-text-input\" type=\"text\" value=\"Updated Text\" style=\"padding: 4px 8px;\" />\n</div>\n</div>\n  `;\n};",
+          "template": [
+            "const DynamicTextUpdate = () => {\n  const updateButtonText = () => {\n    const btnText = document.getElementById('btn-text') as HTMLSpanElement;\n    const input = document.getElementById(\n      'btn-text-input'\n    ) as HTMLInputElement;\n\n    btnText.textContent = input.value;\n  };\n\n  // prettier-ignore\n  return html`\n<script>\nfunction updateButtonText() {\n  const btnText = document.getElementById('btn-text');\n  const input = document.getElementById('btn-text-input');\n  btnText.textContent = input.value;\n}\n// Call updateButtonText function using the button's click event\n// Example:  <modus-wc-button color=\"primary\" variant=\"filled\" buttonClick=\"updateButtonText()\"></modus-wc-button>\n</script>\n\n<div>\n<modus-wc-button id=\"text-update-btn\" color=\"primary\" variant=\"filled\" @buttonClick=${updateButtonText}>\n  <modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon><span id=\"btn-text\">Press button to update content</span>\n  <modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon>\n</modus-wc-button>\n\n<div style=\"margin-top: 8px; display: flex; gap: 8px; align-items: center;\">\n  <modus-wc-text-input id=\"btn-text-input\" type=\"text\" value=\"Updated Text\" style=\"padding: 4px 8px;\" />\n</div>\n</div>\n  `;\n};"
+          ]
+        },
+        "components-button--icon-only-button": {
+          "id": "components-button--icon-only-button",
+          "name": "Icon Only Button",
+          "snippet": "const IconOnlyButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button aria-label=\"Notification button\">\n<modus-wc-icon decorative name=\"notifications\"></modus-wc-icon>\n</modus-wc-button>\n  `;\n};",
+          "template": [
+            "const IconOnlyButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button aria-label=\"Notification button\">\n<modus-wc-icon decorative name=\"notifications\"></modus-wc-icon>\n</modus-wc-button>\n  `;\n};"
+          ]
+        },
+        "components-button--icon-left-button": {
+          "id": "components-button--icon-left-button",
+          "name": "Icon Left Button",
+          "snippet": "const IconLeftButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button>\n<modus-wc-icon decorative name=\"download\"></modus-wc-icon>\nDownload\n</modus-wc-button>\n  `;\n};",
+          "template": [
+            "const IconLeftButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button>\n<modus-wc-icon decorative name=\"download\"></modus-wc-icon>\nDownload\n</modus-wc-button>\n  `;\n};"
+          ]
+        },
+        "components-button--icon-right-button": {
+          "id": "components-button--icon-right-button",
+          "name": "Icon Right Button",
+          "snippet": "const IconRightButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button>\nDetails\n<modus-wc-icon decorative name=\"launch\"></modus-wc-icon>\n</modus-wc-button>\n  `;\n};",
+          "template": [
+            "const IconRightButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button>\nDetails\n<modus-wc-icon decorative name=\"launch\"></modus-wc-icon>\n</modus-wc-button>\n  `;\n};"
+          ]
+        },
+        "components-button--icon-left-and-right-button": {
+          "id": "components-button--icon-left-and-right-button",
+          "name": "Icon Left And Right Button",
+          "snippet": "const IconLeftAndRightButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button>\n<modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon>\nCheckout\n<modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon>\n</modus-wc-button>\n  `;\n};",
+          "template": [
+            "const IconLeftAndRightButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-button>\n<modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon>\nCheckout\n<modus-wc-icon decorative name=\"shopping_cart\"></modus-wc-icon>\n</modus-wc-button>\n  `;\n};"
+          ]
+        },
+        "components-button--shadow-dom-parent": {
+          "id": "components-button--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  // Create a unique shadow host for button component\n  if (!customElements.get('button-shadow-host')) {\n    const ButtonShadowHost = createShadowHostClass<ButtonArgs>({\n      componentTag: 'modus-wc-button',\n      propsMapper: (v: ButtonArgs, el: HTMLElement) => {\n        const buttonEl = el as unknown as {\n          ariaLabel: string;\n          color: string;\n          shape: string;\n          size: string;\n          type: string;\n          variant: string;\n          customClass: string;\n          disabled: boolean;\n          fullWidth: boolean;\n          pressed: boolean;\n        };\n        buttonEl.ariaLabel = 'Click me button';\n        buttonEl.color = v.color;\n        buttonEl.shape = v.shape;\n        buttonEl.size = v.size;\n        buttonEl.type = v.type;\n        buttonEl.variant = v.variant;\n        buttonEl.customClass = v['custom-class'] || '';\n        buttonEl.disabled = Boolean(v.disabled);\n        buttonEl.fullWidth = Boolean(v['full-width']);\n        buttonEl.pressed = Boolean(v.pressed);\n        // DO NOT set textContent - it destroys the component's internal structure!\n        // Button content should be set via defaultContent in the helper config\n      },\n      defaultContent: 'Click me', // Set content here instead\n    });\n    customElements.define('button-shadow-host', ButtonShadowHost);\n  }\n\n  return html`<button-shadow-host\n    .props=${{ ...{ color: 'primary', disabled: false, 'full-width': false, pressed: false, shape: 'rectangle', size: 'md', type: 'button', variant: 'filled' } }}\n  ></button-shadow-host>`;\n};"
+        },
+        "components-button--migration": {
+          "id": "components-button--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

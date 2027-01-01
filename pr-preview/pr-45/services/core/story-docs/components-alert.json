@@ -1,0 +1,285 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "modus-wc-alert",
+      "path": "./src/components/modus-wc-alert/modus-wc-alert.stories.ts",
+      "stories": {
+        "components-alert--default": {
+          "id": "components-alert--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nalert-description=${ifDefined('You have 3 new messages.')}\nalert-title=${'New message!'}\ncontent-display-mode=${ifDefined('default')}\ncustom-class=${ifDefined(undefined)}\ndelay=${ifDefined(undefined)}\ndisable-icon=${ifDefined(false)}\ndismissible=${ifDefined(false)}\nicon=${ifDefined(undefined)}\nrole=${'status'}\nvariant=${ifDefined('info')}\n>\n</modus-wc-alert>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nalert-description=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "alert-description",
+              "text": "'You have 3 new messages.'"
+            },
+            ")}\nalert-title=${",
+            {
+              "kind": "code",
+              "arg": "alert-title",
+              "text": "'New message!'"
+            },
+            "}\ncontent-display-mode=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "content-display-mode",
+              "text": "'default'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\ndelay=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "delay",
+              "text": "undefined"
+            },
+            ")}\ndisable-icon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "disable-icon",
+              "text": "false"
+            },
+            ")}\ndismissible=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "dismissible",
+              "text": "false"
+            },
+            ")}\nicon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "undefined"
+            },
+            ")}\nrole=${",
+            {
+              "kind": "code",
+              "arg": "role",
+              "text": "'status'"
+            },
+            "}\nvariant=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'info'"
+            },
+            ")}\n>\n</modus-wc-alert>\n  `;\n};"
+          ]
+        },
+        "components-alert--expandable": {
+          "id": "components-alert--expandable",
+          "name": "Expandable",
+          "snippet": "const Expandable = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nalert-description=${ifDefined('Your project export finished successfully. Open the downloads folder to review the package, share it with your team, or archive a copy for compliance. The archive includes metadata, checksums, and a manifest so auditors can verify what was exported and when. If anything looks wrong, re-run the export from project settings or contact support with the job ID shown in the activity log. This message is intentionally long so the body clamps to two lines with an ellipsis and the Show more control appears below the preview.')}\nalert-title=${'System notification'}\ncontent-display-mode=${ifDefined('expandable')}\ncustom-class=${ifDefined(undefined)}\ndelay=${ifDefined(undefined)}\ndisable-icon=${ifDefined(false)}\ndismissible=${ifDefined(true)}\nicon=${ifDefined(undefined)}\nrole=${'status'}\nvariant=${ifDefined('info')}\n>\n</modus-wc-alert>\n  `;\n};",
+          "template": [
+            "const Expandable = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nalert-description=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "alert-description",
+              "text": "'Your project export finished successfully. Open the downloads folder to review the package, share it with your team, or archive a copy for compliance. The archive includes metadata, checksums, and a manifest so auditors can verify what was exported and when. If anything looks wrong, re-run the export from project settings or contact support with the job ID shown in the activity log. This message is intentionally long so the body clamps to two lines with an ellipsis and the Show more control appears below the preview.'"
+            },
+            ")}\nalert-title=${",
+            {
+              "kind": "code",
+              "arg": "alert-title",
+              "text": "'System notification'"
+            },
+            "}\ncontent-display-mode=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "content-display-mode",
+              "text": "'expandable'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\ndelay=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "delay",
+              "text": "undefined"
+            },
+            ")}\ndisable-icon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "disable-icon",
+              "text": "false"
+            },
+            ")}\ndismissible=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "dismissible",
+              "text": "true"
+            },
+            ")}\nicon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "undefined"
+            },
+            ")}\nrole=${",
+            {
+              "kind": "code",
+              "arg": "role",
+              "text": "'status'"
+            },
+            "}\nvariant=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'info'"
+            },
+            ")}\n>\n</modus-wc-alert>\n  `;\n};"
+          ]
+        },
+        "components-alert--custom-button": {
+          "id": "components-alert--custom-button",
+          "name": "Custom Button",
+          "snippet": "const CustomButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nalert-description=${ifDefined('You have 3 new messages.')}\nalert-title=${'New message!'}\ncontent-display-mode=${ifDefined('default')}\ncustom-class=${ifDefined(undefined)}\ndelay=${ifDefined(undefined)}\ndisable-icon=${ifDefined(false)}\ndismissible=${ifDefined(false)}\nicon=${ifDefined(undefined)}\nrole=${'status'}\nvariant=${ifDefined('info')}\n>\n<modus-wc-button\n  aria-label=\"View messages\"\n  color=\"tertiary\"\n  slot=\"button\"\n  variant=\"outlined\"\n>View Messages</modus-wc-button>\n</modus-wc-alert>\n  `;\n};",
+          "template": [
+            "const CustomButton = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nalert-description=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "alert-description",
+              "text": "'You have 3 new messages.'"
+            },
+            ")}\nalert-title=${",
+            {
+              "kind": "code",
+              "arg": "alert-title",
+              "text": "'New message!'"
+            },
+            "}\ncontent-display-mode=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "content-display-mode",
+              "text": "'default'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\ndelay=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "delay",
+              "text": "undefined"
+            },
+            ")}\ndisable-icon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "disable-icon",
+              "text": "false"
+            },
+            ")}\ndismissible=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "dismissible",
+              "text": "false"
+            },
+            ")}\nicon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "undefined"
+            },
+            ")}\nrole=${",
+            {
+              "kind": "code",
+              "arg": "role",
+              "text": "'status'"
+            },
+            "}\nvariant=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'info'"
+            },
+            ")}\n>\n<modus-wc-button\n  aria-label=\"View messages\"\n  color=\"tertiary\"\n  slot=\"button\"\n  variant=\"outlined\"\n>View Messages</modus-wc-button>\n</modus-wc-alert>\n  `;\n};"
+          ]
+        },
+        "components-alert--with-custom-content": {
+          "id": "components-alert--with-custom-content",
+          "name": "With Custom Content",
+          "snippet": "const WithCustomContent = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nid=\"alert-123\"\ncontent-display-mode=${ifDefined('default')}\ncustom-class=${ifDefined(undefined)}\ndelay=${ifDefined(undefined)}\ndisable-icon=${ifDefined(false)}\ndismissible=${ifDefined(false)}\nicon=${ifDefined(undefined)}\nrole=${'status'}\nvariant=${ifDefined('info')}\n>\n<div slot=\"content\">New custom message!</div>\n</modus-wc-alert>\n  `;\n};",
+          "template": [
+            "const WithCustomContent = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-alert\nid=\"alert-123\"\ncontent-display-mode=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "content-display-mode",
+              "text": "'default'"
+            },
+            ")}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\ndelay=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "delay",
+              "text": "undefined"
+            },
+            ")}\ndisable-icon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "disable-icon",
+              "text": "false"
+            },
+            ")}\ndismissible=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "dismissible",
+              "text": "false"
+            },
+            ")}\nicon=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "undefined"
+            },
+            ")}\nrole=${",
+            {
+              "kind": "code",
+              "arg": "role",
+              "text": "'status'"
+            },
+            "}\nvariant=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'info'"
+            },
+            ")}\n>\n<div slot=\"content\">New custom message!</div>\n</modus-wc-alert>\n  `;\n};"
+          ]
+        },
+        "components-alert--shadow-dom-parent": {
+          "id": "components-alert--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('alert-shadow-host')) {\n    const AlertShadowHost = createShadowHostClass<AlertArgs>({\n      componentTag: 'modus-wc-alert',\n      propsMapper: (v: AlertArgs, el: HTMLElement) => {\n        const alertEl = el as unknown as {\n          alertDescription: string;\n          alertTitle: string;\n          contentDisplayMode: string;\n          customClass: string;\n          delay: number;\n          disableIcon: boolean;\n          dismissible: boolean;\n          icon: string;\n          variant: string;\n        };\n        alertEl.alertDescription = v['alert-description'] ?? '';\n        alertEl.alertTitle = v['alert-title'];\n        alertEl.contentDisplayMode = v['content-display-mode'] ?? 'default';\n        alertEl.customClass = v['custom-class'] || '';\n        alertEl.delay = v.delay ?? 0;\n        alertEl.disableIcon = Boolean(v['disable-icon']);\n        alertEl.dismissible = Boolean(v.dismissible);\n        alertEl.icon = v.icon ?? '';\n        alertEl.variant = v.variant;\n      },\n    });\n    customElements.define('alert-shadow-host', AlertShadowHost);\n  }\n\n  return html`<alert-shadow-host .props=${{ ...{ 'alert-description': 'You have 3 new messages.', 'alert-title': 'New message!', 'content-display-mode': 'default', 'disable-icon': false, dismissible: false, role: 'status', variant: 'info' } }}></alert-shadow-host>`;\n};"
+        },
+        "components-alert--migration": {
+          "id": "components-alert--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

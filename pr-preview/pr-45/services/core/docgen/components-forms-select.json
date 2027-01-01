@@ -1,0 +1,416 @@
+{
+  "components": {
+    "components-forms-select": {
+      "id": "components-forms-select",
+      "name": "modus-wc-select",
+      "path": "./src/components/modus-wc-select/modus-wc-select.stories.ts",
+      "description": "A customizable select component used to pick a value from a list of options",
+      "jsDocTags": {},
+      "argTypes": {
+        "inputBlur-event": {
+          "name": "inputBlur",
+          "description": "Event emitted when the input loses focus.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<FocusEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<FocusEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "inputChange-event": {
+          "name": "inputChange",
+          "description": "Event emitted when the input value changes.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<InputEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<InputEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "inputFocus-event": {
+          "name": "inputFocus",
+          "description": "Event emitted when the input gains focus.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<FocusEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<FocusEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Indicates that the input should have a border.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the inner div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the form control is disabled.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "feedback": {
+          "name": "feedback",
+          "description": "Feedback to render below the input.",
+          "type": {
+            "name": "other",
+            "value": "IInputFeedbackProp"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "IInputFeedbackProp"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "input-id": {
+          "name": "input-id",
+          "description": "The ID of the input element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "input-tab-index": {
+          "name": "input-tab-index",
+          "description": "Determine the control's relative ordering for sequential focus navigation (typically with the Tab key).",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The text to display within the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the form control. Submitted with the form as part of a name/value pair.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "The options to display in the select dropdown.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ISelectOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ISelectOption[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "A value is required for the form to be submittable.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the input.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize | 'xs' | 'xl'"
+          },
+          "table": {
+            "type": {
+              "summary": "ModusSize | 'xs' | 'xl'"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the control.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcSelectAttributes = {\n  /** Indicates that the input should have a border. */\n  bordered?: boolean = true;\n  /** Custom CSS class to apply to the inner div. */\n  'custom-class'?: string = '';\n  /** Whether the form control is disabled. */\n  disabled?: boolean = false;\n  /** Feedback to render below the input. */\n  feedback?: IInputFeedbackProp;\n  /** The ID of the input element. */\n  'input-id'?: string;\n  /** Determine the control's relative ordering for sequential focus navigation (typically with the Tab key). */\n  'input-tab-index'?: number;\n  /** The text to display within the label. */\n  label?: string;\n  /** Name of the form control. Submitted with the form as part of a name/value pair. */\n  name?: string;\n  /** The options to display in the select dropdown. */\n  options?: ISelectOption[] = [];\n  /** A value is required for the form to be submittable. */\n  required?: boolean = false;\n  /** The size of the input. */\n  size?: ModusSize | 'xs' | 'xl' = 'md';\n  /** The value of the control. */\n  value?: string = '';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcSelectProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcSelectEvents = {\n  /** Event emitted when the input loses focus. */\n  inputBlur: EventEmitter<FocusEvent>;\n  /** Event emitted when the input value changes. */\n  inputChange: EventEmitter<InputEvent>;\n  /** Event emitted when the input gains focus. */\n  inputFocus: EventEmitter<FocusEvent>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable select component used to pick a value from a list of options",
+          "name": "ModusWcSelect",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "default": "true",
+              "description": "Indicates that the input should have a border.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the inner div.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "fieldName": "disabled",
+              "default": "false",
+              "description": "Whether the form control is disabled.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "feedback",
+              "fieldName": "feedback",
+              "description": "Feedback to render below the input.",
+              "type": {
+                "text": "IInputFeedbackProp"
+              }
+            },
+            {
+              "name": "input-id",
+              "fieldName": "inputId",
+              "description": "The ID of the input element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "input-tab-index",
+              "fieldName": "inputTabIndex",
+              "description": "Determine the control's relative ordering for sequential focus navigation (typically with the Tab key).",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "description": "The text to display within the label.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "fieldName": "name",
+              "description": "Name of the form control. Submitted with the form as part of a name/value pair.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "options",
+              "fieldName": "options",
+              "default": "[]",
+              "description": "The options to display in the select dropdown.",
+              "type": {
+                "text": "ISelectOption[]"
+              }
+            },
+            {
+              "name": "required",
+              "fieldName": "required",
+              "default": "false",
+              "description": "A value is required for the form to be submittable.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the input.",
+              "type": {
+                "text": "ModusSize | 'xs' | 'xl'"
+              }
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "default": "''",
+              "description": "The value of the control.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-select",
+          "events": [
+            {
+              "kind": "field",
+              "name": "inputBlur",
+              "type": {
+                "text": "EventEmitter<FocusEvent>"
+              },
+              "description": "Event emitted when the input loses focus."
+            },
+            {
+              "kind": "field",
+              "name": "inputChange",
+              "type": {
+                "text": "EventEmitter<InputEvent>"
+              },
+              "description": "Event emitted when the input value changes."
+            },
+            {
+              "kind": "field",
+              "name": "inputFocus",
+              "type": {
+                "text": "EventEmitter<FocusEvent>"
+              },
+              "description": "Event emitted when the input gains focus."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

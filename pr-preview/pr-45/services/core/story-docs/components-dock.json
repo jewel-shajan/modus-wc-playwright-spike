@@ -1,0 +1,40 @@
+{
+  "components": {
+    "components-dock": {
+      "id": "components-dock",
+      "name": "modus-wc-dock",
+      "path": "./src/components/modus-wc-dock/modus-wc-dock.stories.ts",
+      "stories": {
+        "components-dock--default": {
+          "id": "components-dock--default",
+          "name": "Default",
+          "snippet": "renderDockElement({ items: [{ label: 'Home', icon: 'home' }, { label: 'Inbox', icon: 'email' }, { label: 'Settings', icon: 'settings' }], position: 'bottom', 'show-labels': true, size: 'md', 'active-item-index': 2 }, 'bottom' ?? 'bottom')",
+          "warning": "Incomplete snippet: `dockStoryDescription( 'Bottom dock with labels. The dock renders at its intrinsic size without requiring container styles.' )` could not be resolved statically."
+        },
+        "components-dock--icons-only": {
+          "id": "components-dock--icons-only",
+          "name": "Icons Only",
+          "snippet": "renderDockElement({ items: [{ label: 'Home', icon: 'home' }, { label: 'Inbox', icon: 'email' }, { label: 'Settings', icon: 'settings' }], position: 'bottom', 'show-labels': false, size: 'md', 'active-item-index': 2 }, 'bottom' ?? 'bottom')",
+          "warning": "Incomplete snippet: `dockStoryDescription( 'Icon-only dock. Labels are hidden visually but remain available to assistive technologies via `aria-label` on each item button.' )` could not be resolved statically."
+        },
+        "components-dock--active-and-disabled": {
+          "id": "components-dock--active-and-disabled",
+          "name": "Active and disabled",
+          "snippet": "renderDockElement({ items: [{ label: 'Home', icon: 'home' }, { label: 'Inbox', icon: 'email', disabled: true }, { label: 'Settings', icon: 'settings' }], position: 'bottom', 'show-labels': true, size: 'md', 'active-item-index': 0 }, 'bottom' ?? 'bottom')",
+          "warning": "Incomplete snippet: `dockStoryDescription( 'Dock with an active item and a disabled item that cannot be selected.' )` could not be resolved statically."
+        },
+        "components-dock--container-placement": {
+          "id": "components-dock--container-placement",
+          "name": "Container placement",
+          "snippet": "const ContainerPlacement = () => {\n  const position = 'bottom' ?? 'bottom';\n\n  return html`\n    <style>\n      ${containerPlacementStyles}\n    </style>\n\n    <div class=\"dock-container dock-container--${position}\">\n      ${renderDockElement({ items: [{ label: 'Home', icon: 'home' }, { label: 'Inbox', icon: 'email' }, { label: 'Settings', icon: 'settings' }], position: 'bottom', 'show-labels': true, size: 'md', 'active-item-index': 2 }, position)}\n    </div>\n  `;\n};"
+        },
+        "components-dock--shadow-dom-parent": {
+          "id": "components-dock--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "<dock-shadow-host></dock-shadow-host>\n\n<script>\n  customElements.whenDefined('dock-shadow-host').then(() => {\n    const host = document.querySelector('dock-shadow-host');\n    host.props = {\n      items: [\n        { label: 'Home', icon: 'home' },\n        { label: 'Inbox', icon: 'email' },\n        { label: 'Settings', icon: 'settings' },\n      ],\n      position: 'bottom',\n      showLabels: true,\n      size: 'md',\n      activeItemIndex: 2,\n    };\n  });\n</script>"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

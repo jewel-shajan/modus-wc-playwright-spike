@@ -1,0 +1,81 @@
+{
+  "components": {
+    "components-tree-menu": {
+      "id": "components-tree-menu",
+      "name": "modus-wc-tree-menu",
+      "path": "./src/components/modus-wc-tree-menu/modus-wc-tree-menu.stories.ts",
+      "stories": {
+        "components-tree-menu--default": {
+          "id": "components-tree-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tree-menu\naria-label=\"Tree menu\"\n?bordered=${undefined}\ncustom-class=${ifDefined(undefined)}\norientation=${ifDefined('vertical')}\nselection-mode=${ifDefined('single')}\nsize=${ifDefined('md')}\n>\n<modus-wc-tree-item\n  label=\"Small\"\n  value=\"1\"\n  size=\"sm\"\n></modus-wc-tree-item>\n<modus-wc-tree-item label=\"Medium\" value=\"2\"></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Large\"\n  value=\"3\"\n  size=\"lg\"\n></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Bordered\"\n  value=\"4\"\n  bordered=\"true\"\n></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"With Sub-label\"\n  value=\"5\"\n  sub-label=\"Sub-label\"\n></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Selected\"\n  value=\"6\"\n  selected=\"true\"\n></modus-wc-tree-item>\n<modus-wc-tree-item label=\"With Start Icon\" value=\"7\">\n  <modus-wc-icon slot=\"start\" name=\"info\"></modus-wc-icon>\n</modus-wc-tree-item>\n<modus-wc-tree-item label=\"With End Action\" value=\"8\">\n  <div slot=\"end\" style=\"display: flex; align-items: center;\">\n    <modus-wc-button\n      variant=\"borderless\"\n      size=\"sm\"\n      shape=\"circle\"\n      color=\"primary\"\n      aria-label=\"More options\"\n    >\n      <modus-wc-icon name=\"more_vertical\" size=\"sm\"></modus-wc-icon>\n    </modus-wc-button>\n  </div>\n</modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Disabled\"\n  value=\"9\"\n  disabled=\"true\"\n></modus-wc-tree-item>\n</modus-wc-tree-menu>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tree-menu\naria-label=\"Tree menu\"\n?bordered=${",
+            {
+              "kind": "code",
+              "arg": "bordered",
+              "text": "undefined"
+            },
+            "}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\norientation=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'vertical'"
+            },
+            ")}\nselection-mode=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "selection-mode",
+              "text": "'single'"
+            },
+            ")}\nsize=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            ")}\n>\n<modus-wc-tree-item\n  label=\"Small\"\n  value=\"1\"\n  size=\"sm\"\n></modus-wc-tree-item>\n<modus-wc-tree-item label=\"Medium\" value=\"2\"></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Large\"\n  value=\"3\"\n  size=\"lg\"\n></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Bordered\"\n  value=\"4\"\n  bordered=\"true\"\n></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"With Sub-label\"\n  value=\"5\"\n  sub-label=\"Sub-label\"\n></modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Selected\"\n  value=\"6\"\n  selected=\"true\"\n></modus-wc-tree-item>\n<modus-wc-tree-item label=\"With Start Icon\" value=\"7\">\n  <modus-wc-icon slot=\"start\" name=\"info\"></modus-wc-icon>\n</modus-wc-tree-item>\n<modus-wc-tree-item label=\"With End Action\" value=\"8\">\n  <div slot=\"end\" style=\"display: flex; align-items: center;\">\n    <modus-wc-button\n      variant=\"borderless\"\n      size=\"sm\"\n      shape=\"circle\"\n      color=\"primary\"\n      aria-label=\"More options\"\n    >\n      <modus-wc-icon name=\"more_vertical\" size=\"sm\"></modus-wc-icon>\n    </modus-wc-button>\n  </div>\n</modus-wc-tree-item>\n<modus-wc-tree-item\n  label=\"Disabled\"\n  value=\"9\"\n  disabled=\"true\"\n></modus-wc-tree-item>\n</modus-wc-tree-menu>\n  `;\n};"
+          ],
+          "warning": "Incomplete snippet: `treeMenuDefaultSourceCode` could not be resolved statically."
+        },
+        "components-tree-menu--multi-select": {
+          "id": "components-tree-menu--multi-select",
+          "name": "Multi Select",
+          "snippet": "const MultiSelect = () => {\n  let outputEl: Element | undefined;\n\n  const handleSelectionChange = (\n    e: CustomEvent<{ selectedItems: HTMLElement[] }>\n  ) => {\n    if (!outputEl) return;\n    const { selectedItems } = e.detail;\n    outputEl.textContent =\n      selectedItems.length > 0\n        ? `Selected: ${selectedItems.map((i) => i.getAttribute('value')).join(', ')}`\n        : 'Selected: none';\n  };\n\n  // prettier-ignore\n  return html`\n<modus-wc-tree-menu\naria-label=\"Tree menu\"\nselection-mode=${ifDefined('multiple')}\n@menuSelectionChange=${handleSelectionChange}\n>\n<modus-wc-tree-item label=\"Item 1\" value=\"1\"></modus-wc-tree-item>\n<modus-wc-tree-item label=\"Item 2\" value=\"2\"></modus-wc-tree-item>\n<modus-wc-tree-item label=\"Item 3\" value=\"3\"></modus-wc-tree-item>\n</modus-wc-tree-menu>\n<p ${ref((el) => (outputEl = el ?? undefined))}>Selected: none</p>\n  `;\n};",
+          "template": [
+            "const MultiSelect = () => {\n  let outputEl: Element | undefined;\n\n  const handleSelectionChange = (\n    e: CustomEvent<{ selectedItems: HTMLElement[] }>\n  ) => {\n    if (!outputEl) return;\n    const { selectedItems } = e.detail;\n    outputEl.textContent =\n      selectedItems.length > 0\n        ? `Selected: ${selectedItems.map((i) => i.getAttribute('value')).join(', ')}`\n        : 'Selected: none';\n  };\n\n  // prettier-ignore\n  return html`\n<modus-wc-tree-menu\naria-label=\"Tree menu\"\nselection-mode=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "selection-mode",
+              "text": "'multiple'"
+            },
+            ")}\n@menuSelectionChange=${handleSelectionChange}\n>\n<modus-wc-tree-item label=\"Item 1\" value=\"1\"></modus-wc-tree-item>\n<modus-wc-tree-item label=\"Item 2\" value=\"2\"></modus-wc-tree-item>\n<modus-wc-tree-item label=\"Item 3\" value=\"3\"></modus-wc-tree-item>\n</modus-wc-tree-menu>\n<p ${ref((el) => (outputEl = el ?? undefined))}>Selected: none</p>\n  `;\n};"
+          ],
+          "warning": "Incomplete snippet: `treeMenuMultiSelectSourceCode` could not be resolved statically."
+        },
+        "components-tree-menu--collapsible-menu": {
+          "id": "components-tree-menu--collapsible-menu",
+          "name": "Collapsible Menu",
+          "snippet": "const CollapsibleMenu = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tree-menu aria-label=\"Tree menu\">\n<modus-wc-tree-item label=\"Parent Item\" value=\"parent\" has-submenu=\"true\">\n  <modus-wc-tree-menu is-sub-menu=\"true\">\n    <modus-wc-tree-item label=\"Child 1\" value=\"child-1\"></modus-wc-tree-item>\n    <modus-wc-tree-item label=\"Child 2\" value=\"child-2\"></modus-wc-tree-item>\n  </modus-wc-tree-menu>\n</modus-wc-tree-item>\n<modus-wc-tree-item label=\"Sibling Item\" value=\"sibling\"></modus-wc-tree-item>\n</modus-wc-tree-menu>\n  `;\n};",
+          "template": [
+            "const CollapsibleMenu = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-tree-menu aria-label=\"Tree menu\">\n<modus-wc-tree-item label=\"Parent Item\" value=\"parent\" has-submenu=\"true\">\n  <modus-wc-tree-menu is-sub-menu=\"true\">\n    <modus-wc-tree-item label=\"Child 1\" value=\"child-1\"></modus-wc-tree-item>\n    <modus-wc-tree-item label=\"Child 2\" value=\"child-2\"></modus-wc-tree-item>\n  </modus-wc-tree-menu>\n</modus-wc-tree-item>\n<modus-wc-tree-item label=\"Sibling Item\" value=\"sibling\"></modus-wc-tree-item>\n</modus-wc-tree-menu>\n  `;\n};"
+          ],
+          "warning": "Incomplete snippet: `treeMenuCollapsibleMenuSourceCode` could not be resolved statically."
+        },
+        "components-tree-menu--shadow-dom-parent": {
+          "id": "components-tree-menu--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('tree-menu-shadow-host')) {\n    const TreeMenuShadowHost = createShadowHostClass<TreeMenuArgs>({\n      componentTag: 'modus-wc-tree-menu',\n      propsMapper: (v: TreeMenuArgs, el: HTMLElement) => {\n        const treeMenuEl = el as unknown as {\n          ariaLabel: string;\n          bordered: boolean;\n          customClass: string;\n          orientation: string;\n          selectionMode: string;\n          size: string;\n        };\n        treeMenuEl.ariaLabel = 'Tree menu';\n        treeMenuEl.bordered = Boolean(v.bordered);\n        treeMenuEl.customClass = v['custom-class'] || '';\n        treeMenuEl.orientation = v.orientation || 'vertical';\n        treeMenuEl.selectionMode = v['selection-mode'] || 'single';\n        treeMenuEl.size = v.size || 'md';\n\n        if (!el.querySelector('modus-wc-tree-item')) {\n          el.innerHTML = `\n            <modus-wc-tree-item label=\"Small\" value=\"1\" size=\"sm\"></modus-wc-tree-item>\n            <modus-wc-tree-item label=\"Medium\" value=\"2\"></modus-wc-tree-item>\n            <modus-wc-tree-item label=\"Large\" value=\"3\" size=\"lg\"></modus-wc-tree-item>\n            <modus-wc-tree-item label=\"Bordered\" value=\"4\" bordered=\"true\"></modus-wc-tree-item>\n            <modus-wc-tree-item label=\"With Sub-label\" value=\"5\" sub-label=\"Sub-label\"></modus-wc-tree-item>\n            <modus-wc-tree-item label=\"Selected\" value=\"6\" selected=\"true\"></modus-wc-tree-item>\n            <modus-wc-tree-item label=\"With Start Icon\" value=\"7\">\n              <modus-wc-icon slot=\"start\" name=\"info\"></modus-wc-icon>\n            </modus-wc-tree-item>\n            <modus-wc-tree-item label=\"With End Action\" value=\"8\">\n              <div slot=\"end\" style=\"display: flex; align-items: center;\">\n                <modus-wc-button\n                  variant=\"borderless\"\n                  size=\"sm\"\n                  shape=\"circle\"\n                  color=\"primary\"\n                  aria-label=\"More options\"\n                >\n                  <modus-wc-icon name=\"more_vertical\" size=\"sm\"></modus-wc-icon>\n                </modus-wc-button>\n              </div>\n            </modus-wc-tree-item>\n            <modus-wc-tree-item label=\"Disabled\" value=\"9\" disabled=\"true\"></modus-wc-tree-item>\n          `;\n        }\n      },\n    });\n    customElements.define('tree-menu-shadow-host', TreeMenuShadowHost);\n  }\n\n  return html`<tree-menu-shadow-host\n    .props=${{ ...{ orientation: 'vertical', 'selection-mode': 'single', size: 'md' } }}\n  ></tree-menu-shadow-host>`;\n};",
+          "warning": "Incomplete snippet: `treeMenuShadowDomParentSourceCode` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

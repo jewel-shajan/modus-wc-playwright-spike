@@ -1,0 +1,197 @@
+{
+  "components": {
+    "components-navbar": {
+      "id": "components-navbar",
+      "name": "modus-wc-navbar",
+      "path": "./src/components/modus-wc-navbar/modus-wc-navbar.stories.ts",
+      "stories": {
+        "components-navbar--default": {
+          "id": "components-navbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<style>\ndiv[id^='story--components-navbar--default'] {\n  border: 1px dashed black;\n  height: 360px;\n  overflow: hidden;\n}\n[slot=main-menu] {\n  background-color: #0063a3;\n  color: white;\n  height: 400px;\n}\n</style>\n<modus-wc-navbar\n?apps-menu-open=${undefined}\n?condensed=${false}\n?condensed-menu-open=${undefined}\ncustom-class=${ifDefined(undefined)}\n?main-menu-open=${undefined}\n?notifications-menu-open=${undefined}\nsearch-debounce-ms=${ifDefined(300)}\n?search-input-open=${undefined}\n.textOverrides=${ifDefined({ apps: 'Apps', help: 'Help', notifications: 'Notifications', search: 'Search' })}\n.userCard=${{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }}\n?user-menu-open=${undefined}\n.visibility=${{ ai: true, apps: true, help: true, logo: true, mainMenu: true, notifications: true, search: true, searchInput: true, user: true }}\nlogo-name=${'trimble'}\n>\n<div slot=\"main-menu\">Main menu contents</div>\n<div slot=\"notifications\">Notification contents</div>\n<div slot=\"apps\">App drawer contents</div>\n</modus-wc-navbar>\n<script>\n// Added this block to demonstrate how to handle navbar visibility settings using JavaScript.\n//   const visibility = {\n//     ai: true,\n//     apps: true,\n//     help: true,\n//     logo: true,\n//     mainMenu: true,\n//     notifications: true,\n//     search: true,\n//     searchInput: true,\n//     user: true,\n//     };\n//  const userCard = {\n//   avatarAlt: 'Sonic',\n//   avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg',\n//   email: 'sonic@trimble.com',\n//   name: 'Sonic the Hedgehog',\n// };\n// const navbar = document.querySelector('modus-wc-navbar');\n// navbar.visibility = visibility;\n// navbar.userCard = userCard;\n</script>\n\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<style>\ndiv[id^='story--components-navbar--default'] {\n  border: 1px dashed black;\n  height: 360px;\n  overflow: hidden;\n}\n[slot=main-menu] {\n  background-color: #0063a3;\n  color: white;\n  height: 400px;\n}\n</style>\n<modus-wc-navbar\n?apps-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "apps-menu-open",
+              "text": "undefined"
+            },
+            "}\n?condensed=${",
+            {
+              "kind": "code",
+              "arg": "condensed",
+              "text": "false"
+            },
+            "}\n?condensed-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "condensed-menu-open",
+              "text": "undefined"
+            },
+            "}\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n?main-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "main-menu-open",
+              "text": "undefined"
+            },
+            "}\n?notifications-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "notifications-menu-open",
+              "text": "undefined"
+            },
+            "}\nsearch-debounce-ms=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "search-debounce-ms",
+              "text": "300"
+            },
+            ")}\n?search-input-open=${",
+            {
+              "kind": "code",
+              "arg": "search-input-open",
+              "text": "undefined"
+            },
+            "}\n.textOverrides=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "text-overrides",
+              "text": "{ apps: 'Apps', help: 'Help', notifications: 'Notifications', search: 'Search' }"
+            },
+            ")}\n.userCard=${",
+            {
+              "kind": "code",
+              "arg": "user-card",
+              "text": "{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }"
+            },
+            "}\n?user-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "user-menu-open",
+              "text": "undefined"
+            },
+            "}\n.visibility=${",
+            {
+              "kind": "code",
+              "arg": "visibility",
+              "text": "{ ai: true, apps: true, help: true, logo: true, mainMenu: true, notifications: true, search: true, searchInput: true, user: true }"
+            },
+            "}\nlogo-name=${",
+            {
+              "kind": "code",
+              "arg": "logo-name",
+              "text": "'trimble'"
+            },
+            "}\n>\n<div slot=\"main-menu\">Main menu contents</div>\n<div slot=\"notifications\">Notification contents</div>\n<div slot=\"apps\">App drawer contents</div>\n</modus-wc-navbar>\n<script>\n// Added this block to demonstrate how to handle navbar visibility settings using JavaScript.\n//   const visibility = {\n//     ai: true,\n//     apps: true,\n//     help: true,\n//     logo: true,\n//     mainMenu: true,\n//     notifications: true,\n//     search: true,\n//     searchInput: true,\n//     user: true,\n//     };\n//  const userCard = {\n//   avatarAlt: 'Sonic',\n//   avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg',\n//   email: 'sonic@trimble.com',\n//   name: 'Sonic the Hedgehog',\n// };\n// const navbar = document.querySelector('modus-wc-navbar');\n// navbar.visibility = visibility;\n// navbar.userCard = userCard;\n</script>\n\n  `;\n};"
+          ]
+        },
+        "components-navbar--custom-menu-and-slots": {
+          "id": "components-navbar--custom-menu-and-slots",
+          "name": "Custom Menu And Slots",
+          "snippet": "const CustomMenuAndSlots = () => {\n  function toggleCustomUserMenu(e) {\n    const customIcon = e.currentTarget;\n    const menu = customIcon.parentElement?.querySelector('#custom-user-menu');\n    menu?.classList.toggle('hidden');\n  }\n  return html`\n    <div id=\"custom-menu-and-slots\">\n      <style>\n        #custom-menu-and-slots .modus-wc-navbar {\n          align-items: center;\n          display: flex;\n          gap: 0.2rem;\n          padding: 0 1rem;\n          width: 100%;\n        }\n        .modus-wc-card-body {\n          padding: 1rem;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-center,\n        #custom-menu-and-slots .modus-wc-navbar-end,\n        #custom-menu-and-slots .modus-wc-navbar-start {\n          align-items: center;\n          display: flex;\n          flex: 1;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-center {\n          background: #d9d9d969;\n          justify-content: center;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-end {\n          background: #d9d9d969;\n          justify-content: flex-end;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-start {\n          background: #d9d9d969;\n          justify-content: flex-start;\n        }\n        #custom-user-menu {\n          position: absolute;\n          right: 10px;\n          top: 50px;\n          z-index: 1000;\n        }\n        #custom-user-menu.hidden {\n          display: none;\n        }\n        .custom-user-email {\n          font-size: 0.8rem;\n        }\n        .custom-user-icon {\n          cursor: pointer;\n          margin-inline-start: 8px;\n          margin-inline-end: 8px;\n          position: relative;\n          top: 3px;\n        }\n        .custom-user-menu-header {\n          border-bottom: 1px solid #e0e0e0;\n          margin-bottom: 8px;\n          padding: 8px 16px;\n        }\n        .custom-user-menu-title {\n          font-weight: bold;\n        }\n        div[id^='story--components-navbar--custom-menu-and-slots'] {\n          border: 1px dashed black;\n          height: 365px;\n        }\n        .menu-item {\n          align-items: center;\n          cursor: pointer;\n          display: flex;\n          padding: 8px;\n        }\n        .slot-bg {\n          align-items: center;\n          display: flex;\n          font-weight: 600;\n          height: 40px;\n          justify-content: center;\n          opacity: 0.4;\n        }\n      </style>\n      <modus-wc-navbar\n        ?apps-menu-open=${undefined}\n        ?condensed=${false}\n        ?condensed-menu-open=${undefined}\n        custom-class=${ifDefined(undefined)}\n        ?main-menu-open=${undefined}\n        ?notifications-menu-open=${undefined}\n        search-debounce-ms=${ifDefined(300)}\n        ?search-input-open=${undefined}\n        .textOverrides=${ifDefined({ apps: 'Apps', help: 'Help', notifications: 'Notifications', search: 'Search' })}\n        .userCard=${{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }}\n        ?user-menu-open=${undefined}\n        .visibility=${{\n          ai: false,\n          apps: false,\n          help: false,\n          mainMenu: false,\n          notifications: false,\n          search: false,\n          searchInput: false,\n          user: false,\n        }}\n      >\n        <div slot=\"main-menu\">Main menu contents</div>\n        <div slot=\"notifications\">Notification contents</div>\n        <div slot=\"apps\">App drawer contents</div>\n\n        <!-- Slots demonstration -->\n        <div slot=\"start\">\n          <div class=\"slot-bg\">Left slot</div>\n        </div>\n        <div slot=\"center\">\n          <div class=\"slot-bg\">Center slot</div>\n        </div>\n        <div slot=\"end\">\n          <div class=\"slot-bg\">Right slot</div>\n          <div class=\"custom-user-icon\" @click=${toggleCustomUserMenu}>\n            <modus-wc-avatar\n              alt=\"Sonic the Hedgehog\"\n              img-src=\"https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg\"\n              size=\"xs\"\n              shape=\"circle\"\n            ></modus-wc-avatar>\n          </div>\n\n          <!-- Custom user menu -->\n          <modus-wc-card id=\"custom-user-menu\" bordered=\"true\">\n            <div class=\"custom-user-menu-header\">\n              <div class=\"custom-user-menu-title\">Custom Menu</div>\n              <div class=\"custom-user-email\">custom.user@example.com</div>\n            </div>\n            <div class=\"menu-item\">\n              <span class=\"menu-item-icon\"\n                ><modus-wc-icon\n                  name=\"settings_solid\"\n                  size=\"16px\"\n                ></modus-wc-icon\n              ></span>\n              <span class=\"custom-user-icon\">Account Settings</span>\n            </div>\n            <div class=\"menu-item\">\n              <span class=\"menu-item-icon\"\n                ><modus-wc-icon\n                  name=\"person_solid\"\n                  size=\"16px\"\n                ></modus-wc-icon\n              ></span>\n              <span class=\"custom-user-icon\">Profile</span>\n            </div>\n            <div class=\"menu-item\">\n              <span class=\"menu-item-icon\"\n                ><modus-wc-icon name=\"sign_out\" size=\"16px\"></modus-wc-icon\n              ></span>\n              <span class=\"custom-user-icon\">Logout</span>\n            </div>\n          </modus-wc-card>\n        </div>\n      </modus-wc-navbar>\n    </div>\n    <script>\n      // Added this block to demonstrate how to toggle a custom user menu and manage navbar visibility settings using JavaScript.\n      // const toggleCustomUserMenu = (e) => {\n      //    const customIcon = e.currentTarget;\n      //    const menu = customIcon.parentElement?.querySelector('#custom-user-menu');\n      //    menu?.classList.toggle('hidden');\n      // };\n      //  const navbar = document.querySelector('modus-wc-navbar');\n      //  const userIcon = document.querySelector('.custom-user-icon');\n      //  if (userIcon) {\n      //     userIcon.addEventListener('click', toggleCustomUserMenu);\n      //   }\n      //  if (navbar) {\n      //   navbar.visibility = {\n      //     ai: false,\n      //     apps: false,\n      //     help: false,\n      //     logo: true,\n      //     mainMenu: false,\n      //     notifications: false,\n      //     search: false,\n      //     searchInput: false,\n      //     user: false\n      //   };\n      // }\n    </script>\n  `;\n};",
+          "template": [
+            "const CustomMenuAndSlots = () => {\n  function toggleCustomUserMenu(e) {\n    const customIcon = e.currentTarget;\n    const menu = customIcon.parentElement?.querySelector('#custom-user-menu');\n    menu?.classList.toggle('hidden');\n  }\n  return html`\n    <div id=\"custom-menu-and-slots\">\n      <style>\n        #custom-menu-and-slots .modus-wc-navbar {\n          align-items: center;\n          display: flex;\n          gap: 0.2rem;\n          padding: 0 1rem;\n          width: 100%;\n        }\n        .modus-wc-card-body {\n          padding: 1rem;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-center,\n        #custom-menu-and-slots .modus-wc-navbar-end,\n        #custom-menu-and-slots .modus-wc-navbar-start {\n          align-items: center;\n          display: flex;\n          flex: 1;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-center {\n          background: #d9d9d969;\n          justify-content: center;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-end {\n          background: #d9d9d969;\n          justify-content: flex-end;\n        }\n        #custom-menu-and-slots .modus-wc-navbar-start {\n          background: #d9d9d969;\n          justify-content: flex-start;\n        }\n        #custom-user-menu {\n          position: absolute;\n          right: 10px;\n          top: 50px;\n          z-index: 1000;\n        }\n        #custom-user-menu.hidden {\n          display: none;\n        }\n        .custom-user-email {\n          font-size: 0.8rem;\n        }\n        .custom-user-icon {\n          cursor: pointer;\n          margin-inline-start: 8px;\n          margin-inline-end: 8px;\n          position: relative;\n          top: 3px;\n        }\n        .custom-user-menu-header {\n          border-bottom: 1px solid #e0e0e0;\n          margin-bottom: 8px;\n          padding: 8px 16px;\n        }\n        .custom-user-menu-title {\n          font-weight: bold;\n        }\n        div[id^='story--components-navbar--custom-menu-and-slots'] {\n          border: 1px dashed black;\n          height: 365px;\n        }\n        .menu-item {\n          align-items: center;\n          cursor: pointer;\n          display: flex;\n          padding: 8px;\n        }\n        .slot-bg {\n          align-items: center;\n          display: flex;\n          font-weight: 600;\n          height: 40px;\n          justify-content: center;\n          opacity: 0.4;\n        }\n      </style>\n      <modus-wc-navbar\n        ?apps-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "apps-menu-open",
+              "text": "undefined"
+            },
+            "}\n        ?condensed=${",
+            {
+              "kind": "code",
+              "arg": "condensed",
+              "text": "false"
+            },
+            "}\n        ?condensed-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "condensed-menu-open",
+              "text": "undefined"
+            },
+            "}\n        custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n        ?main-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "main-menu-open",
+              "text": "undefined"
+            },
+            "}\n        ?notifications-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "notifications-menu-open",
+              "text": "undefined"
+            },
+            "}\n        search-debounce-ms=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "search-debounce-ms",
+              "text": "300"
+            },
+            ")}\n        ?search-input-open=${",
+            {
+              "kind": "code",
+              "arg": "search-input-open",
+              "text": "undefined"
+            },
+            "}\n        .textOverrides=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "text-overrides",
+              "text": "{ apps: 'Apps', help: 'Help', notifications: 'Notifications', search: 'Search' }"
+            },
+            ")}\n        .userCard=${",
+            {
+              "kind": "code",
+              "arg": "user-card",
+              "text": "{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }"
+            },
+            "}\n        ?user-menu-open=${",
+            {
+              "kind": "code",
+              "arg": "user-menu-open",
+              "text": "undefined"
+            },
+            "}\n        .visibility=${{\n          ai: false,\n          apps: false,\n          help: false,\n          mainMenu: false,\n          notifications: false,\n          search: false,\n          searchInput: false,\n          user: false,\n        }}\n      >\n        <div slot=\"main-menu\">Main menu contents</div>\n        <div slot=\"notifications\">Notification contents</div>\n        <div slot=\"apps\">App drawer contents</div>\n\n        <!-- Slots demonstration -->\n        <div slot=\"start\">\n          <div class=\"slot-bg\">Left slot</div>\n        </div>\n        <div slot=\"center\">\n          <div class=\"slot-bg\">Center slot</div>\n        </div>\n        <div slot=\"end\">\n          <div class=\"slot-bg\">Right slot</div>\n          <div class=\"custom-user-icon\" @click=${toggleCustomUserMenu}>\n            <modus-wc-avatar\n              alt=\"Sonic the Hedgehog\"\n              img-src=\"https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg\"\n              size=\"xs\"\n              shape=\"circle\"\n            ></modus-wc-avatar>\n          </div>\n\n          <!-- Custom user menu -->\n          <modus-wc-card id=\"custom-user-menu\" bordered=\"true\">\n            <div class=\"custom-user-menu-header\">\n              <div class=\"custom-user-menu-title\">Custom Menu</div>\n              <div class=\"custom-user-email\">custom.user@example.com</div>\n            </div>\n            <div class=\"menu-item\">\n              <span class=\"menu-item-icon\"\n                ><modus-wc-icon\n                  name=\"settings_solid\"\n                  size=\"16px\"\n                ></modus-wc-icon\n              ></span>\n              <span class=\"custom-user-icon\">Account Settings</span>\n            </div>\n            <div class=\"menu-item\">\n              <span class=\"menu-item-icon\"\n                ><modus-wc-icon\n                  name=\"person_solid\"\n                  size=\"16px\"\n                ></modus-wc-icon\n              ></span>\n              <span class=\"custom-user-icon\">Profile</span>\n            </div>\n            <div class=\"menu-item\">\n              <span class=\"menu-item-icon\"\n                ><modus-wc-icon name=\"sign_out\" size=\"16px\"></modus-wc-icon\n              ></span>\n              <span class=\"custom-user-icon\">Logout</span>\n            </div>\n          </modus-wc-card>\n        </div>\n      </modus-wc-navbar>\n    </div>\n    <script>\n      // Added this block to demonstrate how to toggle a custom user menu and manage navbar visibility settings using JavaScript.\n      // const toggleCustomUserMenu = (e) => {\n      //    const customIcon = e.currentTarget;\n      //    const menu = customIcon.parentElement?.querySelector('#custom-user-menu');\n      //    menu?.classList.toggle('hidden');\n      // };\n      //  const navbar = document.querySelector('modus-wc-navbar');\n      //  const userIcon = document.querySelector('.custom-user-icon');\n      //  if (userIcon) {\n      //     userIcon.addEventListener('click', toggleCustomUserMenu);\n      //   }\n      //  if (navbar) {\n      //   navbar.visibility = {\n      //     ai: false,\n      //     apps: false,\n      //     help: false,\n      //     logo: true,\n      //     mainMenu: false,\n      //     notifications: false,\n      //     search: false,\n      //     searchInput: false,\n      //     user: false\n      //   };\n      // }\n    </script>\n  `;\n};"
+          ]
+        },
+        "components-navbar--custom-logo-sizes": {
+          "id": "components-navbar--custom-logo-sizes",
+          "name": "Custom Logo Sizes",
+          "snippet": "html`\n  <style>\n    .logo-small .modus-wc-logo {\n      width: 90px;\n    }\n\n    .logo-large .modus-wc-logo {\n      width: 140px;\n    }\n\n    .wrapper {\n      display: flex;\n      flex-direction: column;\n      gap: 40px;\n      font-family: sans-serif;\n    }\n\n    .navbar-frame {\n      border: 1px dashed black;\n      height: 360px;\n      width: 100%;\n      overflow: hidden;\n      box-sizing: border-box;\n    }\n    .navbar-frame-outer {\n      border: 1px dashed black;\n    }\n\n    [slot='main-menu'] {\n      background-color: #0063a3;\n      color: white;\n      height: 400px;\n    }\n  </style>\n\n  <div class=\"wrapper\">\n    <div>\n      <div class=\"navbar-frame-outer\">\n        <div class=\"navbar-frame\">\n          <modus-wc-navbar\n            search-debounce-ms=\"300\"\n            logo-name=\"trimble\"\n            custom-class=\"logo-small\"\n            .userCard=${{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }}\n          >\n            <div slot=\"main-menu\">Main menu contents</div>\n            <div slot=\"notifications\">Notification contents</div>\n            <div slot=\"apps\">App drawer contents</div>\n          </modus-wc-navbar>\n        </div>\n      </div>\n    </div>\n\n    <div>\n      <div class=\"navbar-frame-outer\">\n        <div class=\"navbar-frame\">\n          <modus-wc-navbar\n            search-debounce-ms=\"300\"\n            logo-name=\"trimble\"\n            custom-class=\"logo-large\"\n            .userCard=${{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }}\n          >\n            <div slot=\"main-menu\">Main menu contents</div>\n            <div slot=\"notifications\">Notification contents</div>\n            <div slot=\"apps\">App drawer contents</div>\n          </modus-wc-navbar>\n        </div>\n      </div>\n    </div>\n  </div>\n`",
+          "template": [
+            "html`\n  <style>\n    .logo-small .modus-wc-logo {\n      width: 90px;\n    }\n\n    .logo-large .modus-wc-logo {\n      width: 140px;\n    }\n\n    .wrapper {\n      display: flex;\n      flex-direction: column;\n      gap: 40px;\n      font-family: sans-serif;\n    }\n\n    .navbar-frame {\n      border: 1px dashed black;\n      height: 360px;\n      width: 100%;\n      overflow: hidden;\n      box-sizing: border-box;\n    }\n    .navbar-frame-outer {\n      border: 1px dashed black;\n    }\n\n    [slot='main-menu'] {\n      background-color: #0063a3;\n      color: white;\n      height: 400px;\n    }\n  </style>\n\n  <div class=\"wrapper\">\n    <div>\n      <div class=\"navbar-frame-outer\">\n        <div class=\"navbar-frame\">\n          <modus-wc-navbar\n            search-debounce-ms=\"300\"\n            logo-name=\"trimble\"\n            custom-class=\"logo-small\"\n            .userCard=${",
+            {
+              "kind": "code",
+              "arg": "user-card",
+              "text": "{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }"
+            },
+            "}\n          >\n            <div slot=\"main-menu\">Main menu contents</div>\n            <div slot=\"notifications\">Notification contents</div>\n            <div slot=\"apps\">App drawer contents</div>\n          </modus-wc-navbar>\n        </div>\n      </div>\n    </div>\n\n    <div>\n      <div class=\"navbar-frame-outer\">\n        <div class=\"navbar-frame\">\n          <modus-wc-navbar\n            search-debounce-ms=\"300\"\n            logo-name=\"trimble\"\n            custom-class=\"logo-large\"\n            .userCard=${",
+            {
+              "kind": "code",
+              "arg": "user-card",
+              "text": "{ avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }"
+            },
+            "}\n          >\n            <div slot=\"main-menu\">Main menu contents</div>\n            <div slot=\"notifications\">Notification contents</div>\n            <div slot=\"apps\">App drawer contents</div>\n          </modus-wc-navbar>\n        </div>\n      </div>\n    </div>\n  </div>\n`"
+          ]
+        },
+        "components-navbar--shadow-dom-parent": {
+          "id": "components-navbar--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('navbar-shadow-host')) {\n    const NavbarShadowHost = createShadowHostClass<NavbarArgs>({\n      componentTag: 'modus-wc-navbar',\n      propsMapper: (v: NavbarArgs, el: HTMLElement) => {\n        const navbarEl = el as unknown as {\n          condensed: boolean;\n          customClass: string;\n          logoName: LogoName;\n          searchDebounceMs: number;\n          textOverrides: INavbarTextOverrides;\n          userCard: INavbarUserCard;\n          visibility: INavbarVisibility;\n        };\n        navbarEl.condensed = Boolean(v.condensed);\n        navbarEl.customClass = v['custom-class'] || '';\n        navbarEl.logoName = v['logo-name'];\n        navbarEl.searchDebounceMs = v['search-debounce-ms'] ?? 300;\n        navbarEl.textOverrides = v['text-overrides'] as INavbarTextOverrides;\n        navbarEl.userCard = v['user-card'];\n        navbarEl.visibility = v.visibility as INavbarVisibility;\n\n        if (!el.querySelector('[slot=\"main-menu\"]')) {\n          const mainMenu = document.createElement('div');\n          mainMenu.setAttribute('slot', 'main-menu');\n          mainMenu.textContent = 'Main menu contents';\n\n          const notifications = document.createElement('div');\n          notifications.setAttribute('slot', 'notifications');\n          notifications.textContent = 'Notification contents';\n\n          const apps = document.createElement('div');\n          apps.setAttribute('slot', 'apps');\n          apps.textContent = 'App drawer contents';\n\n          el.appendChild(mainMenu);\n          el.appendChild(notifications);\n          el.appendChild(apps);\n\n          // Inject slot styles into shadow root (matches Default story styling)\n          const shadowRoot = el.getRootNode() as ShadowRoot;\n          const styleEl = document.createElement('style');\n          styleEl.textContent = `\n            :host {\n              display: block;\n              border: 1px dashed black;\n              height: 360px;\n              overflow: hidden;\n            }\n            [slot='main-menu'] {\n              background-color: #0063a3;\n              color: white;\n              height: 400px;\n            }\n          `;\n          shadowRoot.appendChild(styleEl);\n        }\n      },\n    });\n    customElements.define('navbar-shadow-host', NavbarShadowHost);\n  }\n\n  return html`<navbar-shadow-host\n    .props=${{ ...{ condensed: false, 'search-debounce-ms': 300, 'text-overrides': { apps: 'Apps', help: 'Help', notifications: 'Notifications', search: 'Search' }, 'user-card': { avatarAlt: 'Sonic', avatarSrc: 'https://i1.sndcdn.com/artworks-000405996468-wmh3uv-t500x500.jpg', email: 'sonic@trimble.com', name: 'Sonic the Hedgehog' }, visibility: { ai: true, apps: true, help: true, logo: true, mainMenu: true, notifications: true, search: true, searchInput: true, user: true }, 'logo-name': 'trimble' } }}\n  ></navbar-shadow-host>`;\n};"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

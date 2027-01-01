@@ -1,0 +1,128 @@
+{
+  "components": {
+    "components-toast": {
+      "id": "components-toast",
+      "name": "modus-wc-toast",
+      "path": "./src/components/modus-wc-toast/modus-wc-toast.stories.ts",
+      "description": "A customizable toast component used to stack elements, positioned on the corner of a page.\n\nThe component supports a `<slot>` for injecting additional custom content inside the toast.",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Additional classes for custom styling.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "delay": {
+          "name": "delay",
+          "description": "Time taken to dismiss the toast in milliseconds",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "The position of the toast in the parent container.",
+          "type": {
+            "name": "other",
+            "value": "ToastPosition"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ToastPosition"
+            },
+            "defaultValue": {
+              "summary": "'top-end'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcToastAttributes = {\n  /** Additional classes for custom styling. */\n  'custom-class'?: string = '';\n  /** Time taken to dismiss the toast in milliseconds */\n  delay?: number;\n  /** The position of the toast in the parent container. */\n  position?: ToastPosition = 'top-end';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcToastProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable toast component used to stack elements, positioned on the corner of a page.\n\nThe component supports a `<slot>` for injecting additional custom content inside the toast.",
+          "name": "ModusWcToast",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Additional classes for custom styling.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "delay",
+              "fieldName": "delay",
+              "description": "Time taken to dismiss the toast in milliseconds",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "position",
+              "fieldName": "position",
+              "default": "'top-end'",
+              "description": "The position of the toast in the parent container.",
+              "type": {
+                "text": "ToastPosition"
+              }
+            }
+          ],
+          "tagName": "modus-wc-toast",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

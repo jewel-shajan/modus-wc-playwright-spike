@@ -1,0 +1,158 @@
+{
+  "components": {
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "name": "modus-wc-skeleton",
+      "path": "./src/components/modus-wc-skeleton/modus-wc-skeleton.stories.ts",
+      "description": "A customizable skeleton component used to create skeletons of various sizes and shapes",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the inner div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the skeleton.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'var(--modus-wc-line-height-md)'"
+            },
+            "category": "attributes"
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "The shape of the skeleton.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "circle",
+              "rectangle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'circle' | 'rectangle'"
+            },
+            "defaultValue": {
+              "summary": "'rectangle'"
+            },
+            "category": "attributes"
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the skeleton.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'100%'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcSkeletonAttributes = {\n  /** Custom CSS class to apply to the inner div. */\n  'custom-class'?: string = '';\n  /** The height of the skeleton. */\n  height?: string = 'var(--modus-wc-line-height-md)';\n  /** The shape of the skeleton. */\n  shape?: 'circle' | 'rectangle' = 'rectangle';\n  /** The width of the skeleton. */\n  width?: string = '100%';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcSkeletonProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable skeleton component used to create skeletons of various sizes and shapes",
+          "name": "ModusWcSkeleton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the inner div.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "height",
+              "fieldName": "height",
+              "default": "'var(--modus-wc-line-height-md)'",
+              "description": "The height of the skeleton.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "shape",
+              "fieldName": "shape",
+              "default": "'rectangle'",
+              "description": "The shape of the skeleton.",
+              "type": {
+                "text": "'circle' | 'rectangle'"
+              }
+            },
+            {
+              "name": "width",
+              "fieldName": "width",
+              "default": "'100%'",
+              "description": "The width of the skeleton.",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "tagName": "modus-wc-skeleton",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

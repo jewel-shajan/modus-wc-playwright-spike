@@ -1,0 +1,131 @@
+{
+  "components": {
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "modus-wc-tooltip",
+      "path": "./src/components/modus-wc-tooltip/modus-wc-tooltip.stories.ts",
+      "stories": {
+        "components-tooltip--default": {
+          "id": "components-tooltip--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n    <modus-wc-tooltip\n      content=${ifDefined('Tooltip content')}\n      custom-class=\"${ifDefined(undefined)}\"\n      ?disabled=\"${undefined}\"\n      ?force-open=\"${undefined}\"\n      show-delay=${ifDefined(undefined)}\n      tooltip-id=\"${ifDefined('storybook-tooltip')}\"\n      position=${ifDefined('auto')}\n    >\n      ${tooltipTrigger('storybook-tooltip')}\n    </modus-wc-tooltip>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n    <modus-wc-tooltip\n      content=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Tooltip content'"
+            },
+            ")}\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\"\n      ?disabled=\"${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\"\n      ?force-open=\"${",
+            {
+              "kind": "code",
+              "arg": "force-open",
+              "text": "undefined"
+            },
+            "}\"\n      show-delay=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "show-delay",
+              "text": "undefined"
+            },
+            ")}\n      tooltip-id=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tooltip-id",
+              "text": "'storybook-tooltip'"
+            },
+            ")}\"\n      position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "position",
+              "text": "'auto'"
+            },
+            ")}\n    >\n      ${tooltipTrigger(",
+            {
+              "kind": "code",
+              "arg": "tooltip-id",
+              "text": "'storybook-tooltip'"
+            },
+            ")}\n    </modus-wc-tooltip>\n  `;\n};"
+          ]
+        },
+        "components-tooltip--content-element": {
+          "id": "components-tooltip--content-element",
+          "name": "Content Element",
+          "snippet": "const ContentElement = () => {\n  const contentElement = buildRichTooltipContent(defaultRichHtml);\n  // prettier-ignore\n  return html`\n    <modus-wc-tooltip\n      .contentElement=${contentElement}\n      content=${ifDefined('Tooltip content')}\n      custom-class=\"${ifDefined('tooltip-rich-html-demo')}\"\n      ?disabled=\"${undefined}\"\n      ?force-open=\"${undefined}\"\n      tooltip-id=\"${ifDefined('storybook-tooltip-rich')}\"\n      position=${ifDefined('top')}\n    >\n      ${tooltipTrigger('storybook-tooltip-rich')}\n    </modus-wc-tooltip>\n  `;\n};",
+          "template": [
+            "const ContentElement = () => {\n  const contentElement = buildRichTooltipContent(defaultRichHtml);\n  // prettier-ignore\n  return html`\n    <modus-wc-tooltip\n      .contentElement=${contentElement}\n      content=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Tooltip content'"
+            },
+            ")}\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "'tooltip-rich-html-demo'"
+            },
+            ")}\"\n      ?disabled=\"${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\"\n      ?force-open=\"${",
+            {
+              "kind": "code",
+              "arg": "force-open",
+              "text": "undefined"
+            },
+            "}\"\n      tooltip-id=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "tooltip-id",
+              "text": "'storybook-tooltip-rich'"
+            },
+            ")}\"\n      position=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "position",
+              "text": "'top'"
+            },
+            ")}\n    >\n      ${tooltipTrigger(",
+            {
+              "kind": "code",
+              "arg": "tooltip-id",
+              "text": "'storybook-tooltip-rich'"
+            },
+            ")}\n    </modus-wc-tooltip>\n  `;\n};"
+          ]
+        },
+        "components-tooltip--shadow-dom-parent": {
+          "id": "components-tooltip--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('tooltip-shadow-host')) {\n    const TooltipShadowHost = createShadowHostClass<TooltipArgs>({\n      componentTag: 'modus-wc-tooltip',\n      defaultContent: () => [createTooltipShadowTrigger()],\n      propsMapper: (v, el) => {\n        const tooltipEl = el as unknown as {\n          content: string;\n          customClass: string;\n          disabled: boolean;\n          forceOpen: boolean | undefined;\n          showDelay: number | undefined;\n          tooltipId: string;\n          position: string;\n        };\n        tooltipEl.content = v.content ?? 'Tooltip content';\n        tooltipEl.customClass = v['custom-class'] || '';\n        tooltipEl.disabled = Boolean(v.disabled);\n        tooltipEl.forceOpen = v['force-open'] ?? false;\n        tooltipEl.showDelay = v['show-delay'];\n        tooltipEl.tooltipId = v['tooltip-id'] ?? 'storybook-tooltip-shadow';\n        tooltipEl.position = v.position ?? 'auto';\n\n        const trigger = el.querySelector('modus-wc-button');\n        if (trigger && tooltipEl.tooltipId) {\n          trigger.setAttribute('aria-describedby', tooltipEl.tooltipId);\n        }\n      },\n    });\n    customElements.define('tooltip-shadow-host', TooltipShadowHost);\n  }\n\n  return html`<tooltip-shadow-host\n    .props=${{ ...{ content: 'Tooltip content', position: 'auto', 'tooltip-id': 'storybook-tooltip-shadow' } }}\n  ></tooltip-shadow-host>`;\n};"
+        },
+        "components-tooltip--migration": {
+          "id": "components-tooltip--migration",
+          "name": "Migration",
+          "snippet": "html`<div></div>`",
+          "template": [
+            "html`<div></div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,272 @@
+{
+  "components": {
+    "components-bottom-sheet": {
+      "id": "components-bottom-sheet",
+      "name": "modus-wc-bottom-sheet",
+      "path": "./src/components/modus-wc-bottom-sheet/modus-wc-bottom-sheet.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "displayModeChange-event": {
+          "name": "displayModeChange",
+          "description": "Event emitted when the display mode changes, whether from a drag/keyboard\ninteraction or from setting the `displayMode` prop. The new mode is in\n`detail.displayMode`.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    displayMode: TBottomSheetDisplayMode;\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    displayMode: TBottomSheetDisplayMode;\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "headerBackClick-event": {
+          "name": "headerBackClick",
+          "description": "Event emitted when the header back button is clicked. Does not change sheet state.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<void>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<void>"
+            },
+            "category": "events"
+          }
+        },
+        "headerCloseClick-event": {
+          "name": "headerCloseClick",
+          "description": "Event emitted when the header dismiss button is clicked.\nThe sheet is also closed automatically (`visible` is set to `false`).",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<void>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<void>"
+            },
+            "category": "events"
+          }
+        },
+        "sheetVisibilityChange-event": {
+          "name": "sheetVisibilityChange",
+          "description": "Event emitted when the visibility of the bottom sheet changes.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{ visible: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{ visible: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the outer div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "display-mode": {
+          "name": "display-mode",
+          "description": "Resting display mode: 'minimized', 'default', or 'expanded'. Drag/keyboard interactions do not overwrite this prop.",
+          "type": {
+            "name": "other",
+            "value": "TBottomSheetDisplayMode"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "TBottomSheetDisplayMode"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            },
+            "category": "attributes"
+          }
+        },
+        "drag-step-threshold": {
+          "name": "drag-step-threshold",
+          "description": "Fraction (0-1) of the sheet height it must be dragged, in either direction, before it steps one level.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.4"
+            },
+            "category": "attributes"
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "Configuration for the built-in header layout.\nDo not set this prop if you intend to use the 'header' slot.",
+          "type": {
+            "name": "other",
+            "value": "IBottomSheetHeader"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "IBottomSheetHeader"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "visible": {
+          "name": "visible",
+          "description": "Controls whether the bottom sheet is visible.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcBottomSheetAttributes = {\n  /** Custom CSS class to apply to the outer div. */\n  'custom-class'?: string = '';\n  /** Resting display mode: 'minimized', 'default', or 'expanded'. Drag/keyboard interactions do not overwrite this prop. */\n  'display-mode'?: TBottomSheetDisplayMode = 'default';\n  /** Fraction (0-1) of the sheet height it must be dragged, in either direction, before it steps one level. */\n  'drag-step-threshold'?: number = 0.4;\n  /**\n   * Configuration for the built-in header layout.\n   * Do not set this prop if you intend to use the 'header' slot.\n   */\n  header?: IBottomSheetHeader;\n  /** Controls whether the bottom sheet is visible. */\n  visible?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type ModusWcBottomSheetProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcBottomSheetEvents = {\n  /**\n   * Event emitted when the display mode changes, whether from a drag/keyboard\n   * interaction or from setting the `displayMode` prop. The new mode is in\n   * `detail.displayMode`.\n   */\n  displayModeChange: EventEmitter<{\n    displayMode: TBottomSheetDisplayMode;\n  }>;\n  /** Event emitted when the header back button is clicked. Does not change sheet state. */\n  headerBackClick: EventEmitter<void>;\n  /**\n   * Event emitted when the header dismiss button is clicked.\n   * The sheet is also closed automatically (`visible` is set to `false`).\n   */\n  headerCloseClick: EventEmitter<void>;\n  /** Event emitted when the visibility of the bottom sheet changes. */\n  sheetVisibilityChange: EventEmitter<{ visible: boolean }>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "",
+          "name": "ModusWcBottomSheet",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the outer div.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "display-mode",
+              "fieldName": "displayMode",
+              "default": "'default'",
+              "description": "Resting display mode: 'minimized', 'default', or 'expanded'. Drag/keyboard interactions do not overwrite this prop.",
+              "type": {
+                "text": "TBottomSheetDisplayMode"
+              }
+            },
+            {
+              "name": "drag-step-threshold",
+              "fieldName": "dragStepThreshold",
+              "default": "0.4",
+              "description": "Fraction (0-1) of the sheet height it must be dragged, in either direction, before it steps one level.",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "header",
+              "fieldName": "header",
+              "description": "Configuration for the built-in header layout.\nDo not set this prop if you intend to use the 'header' slot.",
+              "type": {
+                "text": "IBottomSheetHeader"
+              }
+            },
+            {
+              "name": "visible",
+              "fieldName": "visible",
+              "default": "false",
+              "description": "Controls whether the bottom sheet is visible.",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "tagName": "modus-wc-bottom-sheet",
+          "events": [
+            {
+              "kind": "field",
+              "name": "displayModeChange",
+              "type": {
+                "text": "EventEmitter<{\n    displayMode: TBottomSheetDisplayMode;\n  }>"
+              },
+              "description": "Event emitted when the display mode changes, whether from a drag/keyboard\ninteraction or from setting the `displayMode` prop. The new mode is in\n`detail.displayMode`."
+            },
+            {
+              "kind": "field",
+              "name": "headerBackClick",
+              "type": {
+                "text": "EventEmitter<void>"
+              },
+              "description": "Event emitted when the header back button is clicked. Does not change sheet state."
+            },
+            {
+              "kind": "field",
+              "name": "headerCloseClick",
+              "type": {
+                "text": "EventEmitter<void>"
+              },
+              "description": "Event emitted when the header dismiss button is clicked.\nThe sheet is also closed automatically (`visible` is set to `false`)."
+            },
+            {
+              "kind": "field",
+              "name": "sheetVisibilityChange",
+              "type": {
+                "text": "EventEmitter<{ visible: boolean }>"
+              },
+              "description": "Event emitted when the visibility of the bottom sheet changes."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "modus-wc-avatar",
+      "path": "./src/components/modus-wc-avatar/modus-wc-avatar.stories.ts",
+      "stories": {
+        "components-avatar--default": {
+          "id": "components-avatar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return html`\n    <modus-wc-avatar\n      alt=\"${'Example avatar'}\"\n      custom-class=\"${ifDefined(undefined)}\"\n      img-src=\"${'https://i.pinimg.com/474x/73/54/79/7354794bf3873c3ef2666f778da4bcac.jpg'}\"\n      initials=\"${''}\"\n      shape=\"${'circle'}\"\n      size=\"${'md'}\"\n    ></modus-wc-avatar>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  return html`\n    <modus-wc-avatar\n      alt=\"${",
+            {
+              "kind": "code",
+              "arg": "alt",
+              "text": "'Example avatar'"
+            },
+            "}\"\n      custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\"\n      img-src=\"${",
+            {
+              "kind": "code",
+              "arg": "img-src",
+              "text": "'https://i.pinimg.com/474x/73/54/79/7354794bf3873c3ef2666f778da4bcac.jpg'"
+            },
+            "}\"\n      initials=\"${",
+            {
+              "kind": "code",
+              "arg": "initials",
+              "text": "''"
+            },
+            "}\"\n      shape=\"${",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            "}\"\n      size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\n    ></modus-wc-avatar>\n  `;\n};"
+          ]
+        },
+        "components-avatar--shadow-dom-parent": {
+          "id": "components-avatar--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('avatar-shadow-host')) {\n    const AvatarShadowHost = createShadowHostClass<AvatarArgs>({\n      componentTag: 'modus-wc-avatar',\n      propsMapper: (v: AvatarArgs, el: HTMLElement) => {\n        const avatarEl = el as unknown as {\n          alt: string;\n          customClass: string;\n          imgSrc: string;\n          initials: string;\n          shape: string;\n          size: string;\n        };\n        avatarEl.alt = v.alt;\n        avatarEl.customClass = v['custom-class'] || '';\n        avatarEl.imgSrc = v['img-src'];\n        avatarEl.initials = v.initials;\n        avatarEl.shape = v.shape;\n        avatarEl.size = v.size;\n      },\n    });\n    customElements.define('avatar-shadow-host', AvatarShadowHost);\n  }\n\n  return html`<avatar-shadow-host\n    .props=${{ ...{ alt: 'Example avatar', 'img-src': 'https://i.pinimg.com/474x/73/54/79/7354794bf3873c3ef2666f778da4bcac.jpg', shape: 'circle', initials: '', size: 'md' } }}\n  ></avatar-shadow-host>`;\n};"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

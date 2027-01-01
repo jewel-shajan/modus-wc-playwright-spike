@@ -1,0 +1,210 @@
+{
+  "components": {
+    "components-link": {
+      "id": "components-link",
+      "name": "modus-wc-link",
+      "path": "./src/components/modus-wc-link/modus-wc-link.stories.ts",
+      "description": "A customizable link component used to navigate to URLs.",
+      "jsDocTags": {},
+      "argTypes": {
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the link.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "tertiary",
+              "inherit",
+              "success",
+              "info",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "| 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'inherit'\n    | 'success'\n    | 'info'\n    | 'warning'\n    | 'danger'"
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            },
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the link element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "The URL to navigate to when the link is activated.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The relationship attribute for the link.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "The browsing context for the link.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "underline": {
+          "name": "underline",
+          "description": "The underline behavior of the link.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "always",
+              "hover",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'always' | 'hover' | 'none'"
+            },
+            "defaultValue": {
+              "summary": "'always'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcLinkAttributes = {\n  /** The color of the link. */\n  color?: | 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'inherit'\n    | 'success'\n    | 'info'\n    | 'warning'\n    | 'danger' = 'primary';\n  /** Custom CSS class to apply to the link element. */\n  'custom-class'?: string = '';\n  /** The URL to navigate to when the link is activated. */\n  href?: string;\n  /** The relationship attribute for the link. */\n  rel?: string;\n  /** The browsing context for the link. */\n  target?: string;\n  /** The underline behavior of the link. */\n  underline?: 'always' | 'hover' | 'none' = 'always';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcLinkProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable link component used to navigate to URLs.",
+          "name": "ModusWcLink",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "color",
+              "fieldName": "color",
+              "default": "'primary'",
+              "description": "The color of the link.",
+              "type": {
+                "text": "| 'primary'\n    | 'secondary'\n    | 'tertiary'\n    | 'inherit'\n    | 'success'\n    | 'info'\n    | 'warning'\n    | 'danger'"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the link element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "description": "The URL to navigate to when the link is activated.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "rel",
+              "fieldName": "rel",
+              "description": "The relationship attribute for the link.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "target",
+              "fieldName": "target",
+              "description": "The browsing context for the link.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "underline",
+              "fieldName": "underline",
+              "default": "'always'",
+              "description": "The underline behavior of the link.",
+              "type": {
+                "text": "'always' | 'hover' | 'none'"
+              }
+            }
+          ],
+          "tagName": "modus-wc-link",
+          "events": [],
+          "customElement": true
+        }
+      }
+    }
+  }
+}
