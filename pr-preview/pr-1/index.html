@@ -3,11 +3,9 @@
   <head>
     <meta charset="utf-8" />
 
-    <title>@storybook/core - Storybook</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>storybook - Storybook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     
     <style>
       @font-face {
@@ -46,31 +44,19 @@
     <link href="./sb-manager/runtime.js" rel="modulepreload" />
 
     
-    <link href="./sb-addons/storybook-core-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/a11y-1/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/storybook-web-components-docs-1/register-print-hole-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/essentials-controls-2/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/a11y-2/manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/essentials-actions-3/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/links-3/manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/essentials-docs-4/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/themes-4/manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/essentials-backgrounds-5/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/docs-5/manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/essentials-viewport-6/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-toolbars-7/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-measure-8/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-outline-9/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/links-10/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/themes-11/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/storybook-12/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/storybook-6/manager-bundle.js" rel="modulepreload" />
       <link rel="icon" type="image/x-icon" href="./public/favicon.ico" />
 <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
 <meta property="og:title" content="Modus Web Components Library 2.0" />
@@ -124,9 +110,21 @@
       
         
           window['FEATURES'] = {
-  "argTypeTargetsV7": true,
-  "legacyDecoratorFileOrder": false,
-  "disallowImplicitActionsInRenderV8": true
+  "actions": true,
+  "babelRemoveBugfixes": false,
+  "backgrounds": true,
+  "componentsManifest": true,
+  "experimentalChunkedPreviewRuntime": false,
+  "experimentalLiveServerSnippets": true,
+  "controls": true,
+  "docgenServer": true,
+  "highlight": true,
+  "interactions": true,
+  "measure": true,
+  "outline": true,
+  "menuOnboardingChecklist": true,
+  "sidebarOnboardingChecklist": true,
+  "viewport": true
 };
         
       
@@ -140,8 +138,7 @@
       
         
           window['DOCS_OPTIONS'] = {
-  "defaultName": "Docs",
-  "autodocs": "tag"
+  "defaultName": "Docs"
 };
         
       
@@ -150,22 +147,21 @@
         
       
         
-      
+          window['DOCGEN_STORY_PREPARED'] = false;
         
       
         
-          window['TAGS_OPTIONS'] = {
-  "dev-only": {
-    "excludeFromDocsStories": true
-  },
-  "docs-only": {
-    "excludeFromSidebar": true
-  },
-  "test-only": {
-    "excludeFromSidebar": true,
-    "excludeFromDocsStories": true
-  }
-};
+      
+        
+          window['TAGS_OPTIONS'] = {};
+        
+      
+        
+          window['STORYBOOK_BUILDER'] = "vite";
+        
+      
+        
+          window['STORYBOOK_FRAMEWORK'] = "web-components-vite";
         
       
         
@@ -173,47 +169,29 @@
         
       
         
-          window['STORYBOOK_BUILDER'] = "@storybook/web-components-vite/node_modules/@storybook/builder-vite";
-        
-      
-        
-          window['STORYBOOK_FRAMEWORK'] = "@storybook/web-components-vite";
-        
       
     </script>
     
 
     <script type="module">
       import './sb-manager/globals-runtime.js';
+
       
+        import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
       
-        import './sb-addons/storybook-core-core-server-presets-0/common-manager-bundle.js';
+        import './sb-addons/storybook-web-components-docs-1/register-print-hole-bundle.js';
       
-        import './sb-addons/a11y-1/manager-bundle.js';
+        import './sb-addons/a11y-2/manager-bundle.js';
       
-        import './sb-addons/essentials-controls-2/manager-bundle.js';
+        import './sb-addons/links-3/manager-bundle.js';
       
-        import './sb-addons/essentials-actions-3/manager-bundle.js';
+        import './sb-addons/themes-4/manager-bundle.js';
       
-        import './sb-addons/essentials-docs-4/manager-bundle.js';
+        import './sb-addons/docs-5/manager-bundle.js';
       
-        import './sb-addons/essentials-backgrounds-5/manager-bundle.js';
+        import './sb-addons/storybook-6/manager-bundle.js';
       
-        import './sb-addons/essentials-viewport-6/manager-bundle.js';
-      
-        import './sb-addons/essentials-toolbars-7/manager-bundle.js';
-      
-        import './sb-addons/essentials-measure-8/manager-bundle.js';
-      
-        import './sb-addons/essentials-outline-9/manager-bundle.js';
-      
-        import './sb-addons/links-10/manager-bundle.js';
-      
-        import './sb-addons/themes-11/manager-bundle.js';
-      
-        import './sb-addons/storybook-12/manager-bundle.js';
-      
-      
+
       import './sb-manager/runtime.js';
     </script>
   </body>

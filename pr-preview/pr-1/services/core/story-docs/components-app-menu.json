@@ -1,0 +1,64 @@
+{
+  "components": {
+    "components-app-menu": {
+      "id": "components-app-menu",
+      "name": "modus-wc-app-menu",
+      "path": "./src/components/modus-wc-app-menu/modus-wc-app-menu.stories.ts",
+      "stories": {
+        "components-app-menu--default": {
+          "id": "components-app-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n    <div style=\"min-height: 400px;\">\n      <modus-wc-app-menu\n        custom-class=${ifDefined(undefined)}\n        layout=${ifDefined('list')}\n        .apps=${[{ appName: 'trimble' }, { appName: 'siteworks' }, { appName: 'earthworks' }, { appName: 'worksmanager' }, { appName: 'connect' }, { appName: 'unity' }, { appName: 'trade_service_live' }, { appName: 'livecount' }, { appName: 'supplier_xchange' }, { appName: 'projectsight' }, { appName: 'app_xchange' }, { appName: 'sketchup' }, { appName: 'pay' }, { appName: 'copilot' }, { appName: 'stabicad' }]}\n      ></modus-wc-app-menu>\n    </div>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n    <div style=\"min-height: 400px;\">\n      <modus-wc-app-menu\n        custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n        layout=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "layout",
+              "text": "'list'"
+            },
+            ")}\n        .apps=${",
+            {
+              "kind": "code",
+              "arg": "apps",
+              "text": "[{ appName: 'trimble' }, { appName: 'siteworks' }, { appName: 'earthworks' }, { appName: 'worksmanager' }, { appName: 'connect' }, { appName: 'unity' }, { appName: 'trade_service_live' }, { appName: 'livecount' }, { appName: 'supplier_xchange' }, { appName: 'projectsight' }, { appName: 'app_xchange' }, { appName: 'sketchup' }, { appName: 'pay' }, { appName: 'copilot' }, { appName: 'stabicad' }]"
+            },
+            "}\n      ></modus-wc-app-menu>\n    </div>\n  `;\n};"
+          ]
+        },
+        "components-app-menu--grid-layout": {
+          "id": "components-app-menu--grid-layout",
+          "name": "Grid Layout",
+          "snippet": "const GridLayout = () => {\n  // prettier-ignore\n  return html`\n    <div style=\"min-height: 400px;\">\n      <modus-wc-app-menu\n        custom-class=${ifDefined(undefined)}\n        layout=${ifDefined('grid')}\n        .apps=${[{ appName: 'trimble' }, { appName: 'siteworks' }, { appName: 'earthworks' }, { appName: 'worksmanager' }, { appName: 'connect' }, { appName: 'unity' }, { appName: 'trade_service_live' }, { appName: 'livecount' }, { appName: 'supplier_xchange' }, { appName: 'projectsight' }, { appName: 'app_xchange' }, { appName: 'sketchup' }, { appName: 'pay' }, { appName: 'copilot' }, { appName: 'stabicad' }]}\n      ></modus-wc-app-menu>\n    </div>\n  `;\n};",
+          "template": [
+            "const GridLayout = () => {\n  // prettier-ignore\n  return html`\n    <div style=\"min-height: 400px;\">\n      <modus-wc-app-menu\n        custom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\n        layout=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "layout",
+              "text": "'grid'"
+            },
+            ")}\n        .apps=${",
+            {
+              "kind": "code",
+              "arg": "apps",
+              "text": "[{ appName: 'trimble' }, { appName: 'siteworks' }, { appName: 'earthworks' }, { appName: 'worksmanager' }, { appName: 'connect' }, { appName: 'unity' }, { appName: 'trade_service_live' }, { appName: 'livecount' }, { appName: 'supplier_xchange' }, { appName: 'projectsight' }, { appName: 'app_xchange' }, { appName: 'sketchup' }, { appName: 'pay' }, { appName: 'copilot' }, { appName: 'stabicad' }]"
+            },
+            "}\n      ></modus-wc-app-menu>\n    </div>\n  `;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

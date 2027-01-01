@@ -1,0 +1,251 @@
+{
+  "components": {
+    "components-tree-menu": {
+      "id": "components-tree-menu",
+      "name": "modus-wc-tree-menu",
+      "path": "./src/components/modus-wc-tree-menu/modus-wc-tree-menu.stories.ts",
+      "description": "A customizable tree menu component used to display a list of modus-wc-tree-item elements vertically or horizontally.\n\nThe component supports a `<slot>` for injecting custom modus-wc-tree-item elements inside the ul element.",
+      "jsDocTags": {},
+      "argTypes": {
+        "menuFocusout-event": {
+          "name": "menuFocusout",
+          "description": "Event emitted when the tree menu loses focus.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<FocusEvent>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<FocusEvent>"
+            },
+            "category": "events"
+          }
+        },
+        "menuSelectionChange-event": {
+          "name": "menuSelectionChange",
+          "description": "Event emitted when the selection changes in multiple selection mode. Emits the array of currently selected tree item elements.",
+          "type": {
+            "name": "other",
+            "value": "EventEmitter<{\n    selectedItems: HTMLElement[];\n  }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EventEmitter<{\n    selectedItems: HTMLElement[];\n  }>"
+            },
+            "category": "events"
+          }
+        },
+        "el": {
+          "name": "el",
+          "description": "Reference to the host element",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Indicates that the tree menu should have a border.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "custom-class": {
+          "name": "custom-class",
+          "description": "Custom CSS class to apply to the ul element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "is-sub-menu": {
+          "name": "is-sub-menu",
+          "description": "Indicates that this tree menu is a submenu (dropdown).",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "The orientation of the tree menu.",
+          "type": {
+            "name": "other",
+            "value": "Orientation"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Orientation"
+            },
+            "defaultValue": {
+              "summary": "'vertical'"
+            },
+            "category": "attributes"
+          }
+        },
+        "selection-mode": {
+          "name": "selection-mode",
+          "description": "The selection mode of the tree menu.",
+          "type": {
+            "name": "other",
+            "value": "SelectionMode"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "SelectionMode"
+            },
+            "defaultValue": {
+              "summary": "'single'"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the tree menu.",
+          "type": {
+            "name": "other",
+            "value": "ModusSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ModusSize"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type ModusWcTreeMenuAttributes = {\n  /** Indicates that the tree menu should have a border. */\n  bordered?: boolean;\n  /** Custom CSS class to apply to the ul element. */\n  'custom-class'?: string = '';\n  /** Indicates that this tree menu is a submenu (dropdown). */\n  'is-sub-menu'?: boolean;\n  /** The orientation of the tree menu. */\n  orientation?: Orientation = 'vertical';\n  /** The selection mode of the tree menu. */\n  'selection-mode'?: SelectionMode = 'single';\n  /** The size of the tree menu. */\n  size?: ModusSize = 'md';\n}\n```\n\n## Properties\n\n```\nexport type ModusWcTreeMenuProperties = {\n  /** Reference to the host element */\n  el?: HTMLElement;\n}\n```\n\n## Events\n\n```\nexport type ModusWcTreeMenuEvents = {\n  /** Event emitted when the tree menu loses focus. */\n  menuFocusout: EventEmitter<FocusEvent>;\n  /** Event emitted when the selection changes in multiple selection mode. Emits the array of currently selected tree item elements. */\n  menuSelectionChange: EventEmitter<{\n    selectedItems: HTMLElement[];\n  }>;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A customizable tree menu component used to display a list of modus-wc-tree-item elements vertically or horizontally.\n\nThe component supports a `<slot>` for injecting custom modus-wc-tree-item elements inside the ul element.",
+          "name": "ModusWcTreeMenu",
+          "members": [
+            {
+              "kind": "field",
+              "name": "el",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "description": "Reference to the host element"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "bordered",
+              "fieldName": "bordered",
+              "description": "Indicates that the tree menu should have a border.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "custom-class",
+              "fieldName": "customClass",
+              "default": "''",
+              "description": "Custom CSS class to apply to the ul element.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "is-sub-menu",
+              "fieldName": "isSubMenu",
+              "description": "Indicates that this tree menu is a submenu (dropdown).",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "orientation",
+              "fieldName": "orientation",
+              "default": "'vertical'",
+              "description": "The orientation of the tree menu.",
+              "type": {
+                "text": "Orientation"
+              }
+            },
+            {
+              "name": "selection-mode",
+              "fieldName": "selectionMode",
+              "default": "'single'",
+              "description": "The selection mode of the tree menu.",
+              "type": {
+                "text": "SelectionMode"
+              }
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "default": "'md'",
+              "description": "The size of the tree menu.",
+              "type": {
+                "text": "ModusSize"
+              }
+            }
+          ],
+          "tagName": "modus-wc-tree-menu",
+          "events": [
+            {
+              "kind": "field",
+              "name": "menuFocusout",
+              "type": {
+                "text": "EventEmitter<FocusEvent>"
+              },
+              "description": "Event emitted when the tree menu loses focus."
+            },
+            {
+              "kind": "field",
+              "name": "menuSelectionChange",
+              "type": {
+                "text": "EventEmitter<{\n    selectedItems: HTMLElement[];\n  }>"
+              },
+              "description": "Event emitted when the selection changes in multiple selection mode. Emits the array of currently selected tree item elements."
+            }
+          ],
+          "customElement": true
+        }
+      }
+    }
+  }
+}

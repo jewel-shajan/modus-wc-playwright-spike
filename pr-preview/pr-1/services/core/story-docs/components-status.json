@@ -1,0 +1,49 @@
+{
+  "components": {
+    "components-status": {
+      "id": "components-status",
+      "name": "modus-wc-status",
+      "path": "./src/components/modus-wc-status/modus-wc-status.stories.ts",
+      "stories": {
+        "components-status--default": {
+          "id": "components-status--default",
+          "name": "Default",
+          "snippet": "html`\n  <modus-wc-status\n    custom-class=\"${ifDefined(undefined)}\"\n    label=\"${ifDefined('')}\"\n    .pulse=${true}\n    variant=\"${'active'}\"\n  ></modus-wc-status>\n`",
+          "template": [
+            "html`\n  <modus-wc-status\n    custom-class=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\"\n    label=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "''"
+            },
+            ")}\"\n    .pulse=${",
+            {
+              "kind": "code",
+              "arg": "pulse",
+              "text": "true"
+            },
+            "}\n    variant=\"${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'active'"
+            },
+            "}\"\n  ></modus-wc-status>\n`"
+          ]
+        },
+        "components-status--shadow-dom-parent": {
+          "id": "components-status--shadow-dom-parent",
+          "name": "Shadow Dom Parent",
+          "snippet": "const ShadowDomParent = () => {\n  if (!customElements.get('status-shadow-host')) {\n    const StatusShadowHost = createShadowHostClass<StatusArgs>({\n      componentTag: 'modus-wc-status',\n      propsMapper: (v: StatusArgs, el: HTMLElement) => {\n        const statusEl = el as unknown as {\n          customClass: string;\n          label: string;\n          pulse: boolean;\n          variant: string;\n        };\n        statusEl.customClass = v['custom-class'] || '';\n        statusEl.label = v.label || '';\n        statusEl.pulse = v.pulse;\n        statusEl.variant = v.variant;\n      },\n    });\n    customElements.define('status-shadow-host', StatusShadowHost);\n  }\n\n  return html`<status-shadow-host\n    .props=${{ ...{ label: '', pulse: true, variant: 'active' } }}\n  ></status-shadow-host>`;\n};"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

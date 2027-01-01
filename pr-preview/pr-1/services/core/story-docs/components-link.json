@@ -1,0 +1,98 @@
+{
+  "components": {
+    "components-link": {
+      "id": "components-link",
+      "name": "modus-wc-link",
+      "path": "./src/components/modus-wc-link/modus-wc-link.stories.ts",
+      "stories": {
+        "components-link--default": {
+          "id": "components-link--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-link\ncolor=\"${'primary'}\"\ncustom-class=${ifDefined(undefined)}\nhref=${ifDefined(undefined)}\nrel=${ifDefined(undefined)}\ntarget=${ifDefined(undefined)}\ntitle=${ifDefined(undefined)}\nunderline=\"${'always'}\"\n>Click me</modus-wc-link>\n  `;\n};",
+          "template": [
+            "const Default = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-link\ncolor=\"${",
+            {
+              "kind": "code",
+              "arg": "color",
+              "text": "'primary'"
+            },
+            "}\"\ncustom-class=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "custom-class",
+              "text": "undefined"
+            },
+            ")}\nhref=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "undefined"
+            },
+            ")}\nrel=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "rel",
+              "text": "undefined"
+            },
+            ")}\ntarget=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "target",
+              "text": "undefined"
+            },
+            ")}\ntitle=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "title",
+              "text": "undefined"
+            },
+            ")}\nunderline=\"${",
+            {
+              "kind": "code",
+              "arg": "underline",
+              "text": "'always'"
+            },
+            "}\"\n>Click me</modus-wc-link>\n  `;\n};"
+          ]
+        },
+        "components-link--underline": {
+          "id": "components-link--underline",
+          "name": "Underline",
+          "snippet": "const Underline = () => {\n  const underlines: LinkArgs['underline'][] = ['always', 'hover', 'none'];\n\n  // prettier-ignore\n  return html`\n<div style=\"display: flex; flex-direction: column; gap: 8px;\">\n${underlines.map(\n  (underline) => html`\n<modus-wc-link underline=\"${underline}\">${underline}</modus-wc-link>\n`\n)}\n</div>\n  `;\n};",
+          "template": [
+            "const Underline = () => {\n  const underlines: LinkArgs['underline'][] = ['always', 'hover', 'none'];\n\n  // prettier-ignore\n  return html`\n<div style=\"display: flex; flex-direction: column; gap: 8px;\">\n${underlines.map(\n  (underline) => html`\n<modus-wc-link underline=\"${underline}\">${underline}</modus-wc-link>\n`\n)}\n</div>\n  `;\n};"
+          ]
+        },
+        "components-link--external-link": {
+          "id": "components-link--external-link",
+          "name": "External Link",
+          "snippet": "const ExternalLink = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-link\nhref=${ifDefined('https://www.trimble.com')}\ntarget=${ifDefined('_blank')}\naria-label=\"Visit Trimble website, opens in a new window\"\n>Trimble.com</modus-wc-link>\n  `;\n};",
+          "template": [
+            "const ExternalLink = () => {\n  // prettier-ignore\n  return html`\n<modus-wc-link\nhref=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'https://www.trimble.com'"
+            },
+            ")}\ntarget=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "target",
+              "text": "'_blank'"
+            },
+            ")}\naria-label=\"Visit Trimble website, opens in a new window\"\n>Trimble.com</modus-wc-link>\n  `;\n};"
+          ]
+        },
+        "components-link--inherit-color": {
+          "id": "components-link--inherit-color",
+          "name": "Inherit Color",
+          "snippet": "const InheritColor = () => {\n  // prettier-ignore\n  return html`\n<p style=\"color: var(--modus-wc-color-base-content);\">\nBody text with an\n<modus-wc-link color=\"inherit\">inherit color link</modus-wc-link>\ninline.\n</p>\n  `;\n};",
+          "template": [
+            "const InheritColor = () => {\n  // prettier-ignore\n  return html`\n<p style=\"color: var(--modus-wc-color-base-content);\">\nBody text with an\n<modus-wc-link color=\"inherit\">inherit color link</modus-wc-link>\ninline.\n</p>\n  `;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
